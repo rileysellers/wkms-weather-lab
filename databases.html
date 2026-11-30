@@ -1,107 +1,3876 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="WKMS Weather Lab Weather Intelligence Center for sixth-grade meteorological inquiry.">
-<title>Research Center | WKMS Weather Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Find weather articles, explore library databases, build searches, and evaluate sources for your weather investigation.">
+
+<title>Research Center | The Atmospheric Engine</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--night:#020914;--deep:#041522;--panel:#071d2d;--panel2:#0b2d43;--cyan:#66e6ff;--blue:#73bfff;--green:#63efb4;--amber:#ffd166;--red:#ff6b6b;--white:#f6fbff;--soft:#d0e1eb;--muted:#91adbd;--line:rgba(102,230,255,.22)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6;background:linear-gradient(180deg,#061b2a,#03111d 50%,#01070d)}
-a{color:inherit}button,input{font:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:4px solid var(--amber);outline-offset:4px}.skip{position:fixed;top:-100px;left:20px;z-index:9999;padding:12px 18px;background:var(--amber);color:#00131f;font-weight:900;border-radius:0 0 8px 8px}.skip:focus{top:0}
-.site{position:relative;min-height:100vh;overflow:hidden}.grid{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.08;background-image:linear-gradient(rgba(102,230,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(102,230,255,.2) 1px,transparent 1px);background-size:52px 52px}
-.storm{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}.cloud{position:absolute;left:-430px;width:340px;height:85px;border-radius:100px;background:linear-gradient(#8194a0,#344d5e);opacity:.25;filter:drop-shadow(0 20px 20px #0008);animation:cloud 48s linear infinite}.cloud:before,.cloud:after{content:"";position:absolute;border-radius:50%;background:inherit}.cloud:before{width:135px;height:135px;left:55px;bottom:12px}.cloud:after{width:165px;height:165px;right:35px;bottom:5px}.c1{top:8%}.c2{top:30%;transform:scale(1.3);animation-duration:67s;animation-delay:-20s}.rain{position:absolute;inset:-100px;opacity:.34;background:repeating-linear-gradient(108deg,transparent 0 26px,rgba(161,222,255,.55) 27px 29px,transparent 30px 52px);animation:rain 1.25s linear infinite}.flash{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 78% 16%,#dff8ff66,transparent 28%);animation:flash 11s infinite}
-@keyframes cloud{to{left:calc(100% + 500px)}}@keyframes rain{to{background-position:-60px 120px}}@keyframes flash{0%,87%,91%,100%{opacity:0}88%{opacity:.7}89%{opacity:.08}90%{opacity:.4}}@keyframes sweep{to{transform:translate(-50%,-50%) rotate(360deg)}}@keyframes scan{to{top:115%}}@keyframes pulse{50%{opacity:.45}}
-.wrapper{position:relative;z-index:2;width:min(1420px,100%);margin:auto;padding:24px clamp(18px,4vw,70px) 70px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #ffffff22}.crumb{font-size:.7rem;font-weight:900;letter-spacing:1.6px;color:var(--cyan)}.crumb a{text-decoration:none}.controls{display:flex;gap:8px}.control{min-height:42px;padding:8px 13px;border:1px solid var(--line);border-radius:8px;background:#ffffff0c;color:var(--white);font-weight:800;cursor:pointer}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center;min-height:590px;padding:60px 0}.eyebrow{font-size:.72rem;font-weight:900;letter-spacing:3px;color:var(--cyan)}.hero h1{margin:10px 0 20px;font-size:clamp(3.8rem,8vw,7.7rem);line-height:.82;letter-spacing:-5px;text-transform:uppercase}.hero h1 span{color:var(--cyan)}.hero p{max-width:690px;color:var(--soft);font-size:1.15rem}.hero-tag{display:inline-flex;margin-top:15px;padding:7px 11px;border:1px solid #63efb455;border-radius:999px;color:var(--green);font:800 .68rem "Courier New",monospace;letter-spacing:1px;background:#63efb40b}
-.radar-console{position:relative;min-height:430px;padding:18px;border:1px solid #66e6ff44;border-radius:18px;background:linear-gradient(145deg,#061827ee,#020b13f5);box-shadow:0 30px 70px #0008,inset 0 0 40px #66e6ff08}.console-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px;color:var(--green);font:800 .68rem "Courier New",monospace;letter-spacing:1px}.radar{position:relative;width:min(360px,90vw);aspect-ratio:1;margin:auto;border:1px solid #66e6ff66;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#0d3d45 0 2%,transparent 3%),repeating-radial-gradient(circle,transparent 0 17%,#66e6ff24 17.5% 18%),linear-gradient(#66e6ff20 1px,transparent 1px),linear-gradient(90deg,#66e6ff20 1px,transparent 1px),#03131c;background-size:auto,auto,100% 50%,50% 100%}.radar:before{content:"";position:absolute;width:140%;height:140%;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:conic-gradient(#63efb455,transparent 55deg);animation:sweep 4s linear infinite}.radar:after{content:"";position:absolute;inset:15%;border:1px dashed #66e6ff55;border-radius:50%}.echo{position:absolute;border-radius:50%;filter:blur(2px);background:#63efb4;box-shadow:0 0 15px #63efb4;transition:.6s}.e1{width:22px;height:16px;left:24%;top:35%}.e2{width:35px;height:25px;right:20%;top:25%}.e3{width:18px;height:30px;right:31%;bottom:20%}.e4{width:28px;height:18px;left:32%;bottom:23%}.radar.focused .e1,.radar.focused .e4{opacity:.12;transform:scale(.5)}.radar.focused .e2,.radar.focused .e3{transform:scale(1.5);background:var(--amber);box-shadow:0 0 20px var(--amber)}.radar-label{text-align:center;margin-top:13px;color:var(--muted);font:700 .68rem "Courier New",monospace}
-.nav{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 60px}.nav a{padding:9px 13px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--cyan);font-size:.68rem;font-weight:900;letter-spacing:1px;background:#66e6ff0a}
-.section-head{margin:70px 0 26px}.section-code{color:var(--cyan);font-size:.67rem;font-weight:900;letter-spacing:2px}.section-head h2{font-size:clamp(2rem,4vw,3.4rem);margin:4px 0 8px}.section-head p{max-width:820px;margin:0;color:var(--muted)}
-.ops-room{padding:26px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#071d2df2,#020c15f5);box-shadow:0 25px 55px #0006}.monitor-bank{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.terminal{position:relative;min-height:360px;padding:14px;border:9px solid #18252d;border-radius:10px;background:#020b11;box-shadow:inset 0 0 35px #63efb40c,0 14px 25px #0007}.terminal:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:#63efb466;box-shadow:0 0 12px #63efb4;animation:pulse 2s infinite}.terminal-screen{height:100%;padding:18px;border:1px solid #63efb433;background:linear-gradient(#071c20,#031012);font-family:"Courier New",monospace}.term-id{color:var(--green);font-size:.65rem;font-weight:900;letter-spacing:1px}.terminal h3{font-family:Arial,Helvetica,sans-serif;font-size:1.35rem;margin:18px 0 5px}.terminal p{font-family:Arial,Helvetica,sans-serif;color:#b8cbd0;font-size:.84rem}.term-status{margin:18px 0;padding:8px;border-left:3px solid var(--green);color:var(--green);font-size:.7rem}.connect{width:100%;margin-top:12px;padding:11px;border:1px solid var(--green);border-radius:5px;background:#63efb412;color:var(--green);font-weight:900;cursor:pointer}.connect:hover,.connect[aria-expanded="true"]{background:var(--green);color:#001510}.briefing{display:none;margin-top:15px;padding-top:14px;border-top:1px solid #ffffff18;font-family:Arial,Helvetica,sans-serif;font-size:.8rem;color:var(--soft)}.briefing.open{display:block}.briefing strong{color:var(--amber)}.placeholder{border-style:dashed}
-.query-lab{display:grid;grid-template-columns:1fr .85fr;gap:20px;padding:28px;border:1px solid #63efb444;border-radius:18px;background:#041522ee}.query-panel{padding:22px;background:#020c14;border:1px solid #ffffff16;border-radius:10px}.query-panel label{display:block;color:var(--cyan);font:900 .7rem "Courier New",monospace;letter-spacing:1px;margin-bottom:9px}.inputs{display:grid;grid-template-columns:1fr auto 1fr;gap:9px;align-items:center}.inputs input{min-width:0;padding:12px;border:1px solid #66e6ff44;border-radius:6px;background:#061a28;color:#fff}.and{font:900 .75rem "Courier New",monospace;color:var(--green)}.build{width:100%;margin-top:11px;padding:12px;border:0;border-radius:6px;background:var(--green);color:#00150e;font-weight:900;cursor:pointer}.query-output{min-height:52px;margin-top:13px;padding:13px;border-left:4px solid var(--green);background:#01080d;color:var(--green);font:700 .8rem "Courier New",monospace}.signal-panel{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}.signal-meter{width:100%;height:18px;border:1px solid #66e6ff55;background:#01080d;border-radius:999px;overflow:hidden}.signal-fill{height:100%;width:18%;background:linear-gradient(90deg,var(--red),var(--amber),var(--green));transition:width .6s}.signal-panel strong{margin-top:14px;font:900 1rem "Courier New",monospace;color:var(--amber)}.signal-panel p{color:var(--muted);font-size:.86rem}
-.verify-console{padding:28px;border:1px solid #66e6ff33;border-radius:18px;background:#03101a}.verify-head{display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:20px}.clearance{padding:8px 12px;border:1px solid var(--red);border-radius:6px;color:var(--red);font:900 .72rem "Courier New",monospace}.checks{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.check{min-height:220px;padding:18px;border:1px solid #ffffff18;border-radius:9px;background:#ffffff08}.check h3{margin:10px 0 6px}.check p{font-size:.8rem;color:var(--muted)}.check button{width:100%;margin-top:10px;padding:8px;border:1px solid var(--cyan);border-radius:5px;background:transparent;color:var(--cyan);font-weight:900;cursor:pointer}.check.complete{border-color:var(--green);background:#63efb40b}.check.complete button{border-color:var(--green);background:var(--green);color:#00150e}.letter{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--cyan);color:#00131f;font-weight:900}.progress{height:12px;margin-top:18px;border:1px solid #ffffff22;border-radius:99px;overflow:hidden;background:#01070c}.progress span{display:block;height:100%;width:0;background:var(--green);transition:.4s}
-.rule{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin-top:65px;padding:27px;border:1px solid #ffd16655;border-radius:14px;background:#ffd1660d}.rule-num{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:var(--amber);color:#07131e;font-weight:900}.rule small{color:var(--amber);font-weight:900;letter-spacing:1.4px}.rule h2{margin:3px 0}.rule p{margin:0;color:var(--muted)}
-.return{text-align:center;margin-top:60px}.return a{display:inline-block;padding:12px 18px;border-radius:7px;background:var(--cyan);color:#00131f;text-decoration:none;font-weight:900;font-size:.72rem;letter-spacing:1px}footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:55px;padding-top:20px;border-top:1px solid #ffffff18;color:#7895a6;font-size:.65rem;font-weight:800;letter-spacing:1px}
-body.reading{font-size:118%;background:#071827}body.reading .storm,body.reading .grid{display:none}body.paused *,body.paused *:before,body.paused *:after{animation-play-state:paused!important;transition:none!important}
-@media(max-width:1000px){.hero,.query-lab{grid-template-columns:1fr}.monitor-bank{grid-template-columns:1fr 1fr}.checks{grid-template-columns:1fr 1fr}.radar-console{max-width:620px}}@media(max-width:650px){.wrapper{padding:18px 16px 50px}.hero{min-height:auto;padding:60px 0}.hero h1{font-size:clamp(3.3rem,18vw,5rem);letter-spacing:-3px}.monitor-bank,.checks{grid-template-columns:1fr}.inputs{grid-template-columns:1fr}.and{text-align:center}.controls{width:100%}.control{flex:1}.rule{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+:root {
+  --bg: #07121f;
+  --panel: #102337;
+  --panel2: #172e45;
+  --text: #f1f7fc;
+  --muted: #bdd2e0;
+  --sky: #88dcff;
+  --green: #83e8b6;
+  --gold: #ffda85;
+  --border: #35536a;
+  --body: "Atkinson Hyperlegible", Arial, sans-serif;
+  --heading: "Space Grotesk", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: var(--body);
+  line-height: 1.6;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button, select {
+  cursor: pointer;
+}
+
+button {
+  min-height: 44px;
+  padding: 10px 15px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  background: var(--panel2);
+  font-weight: 700;
+}
+
+button:hover {
+  border-color: var(--sky);
+}
+
+button[aria-pressed="true"] {
+  background: var(--sky);
+  color: #07121f;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+a { color: var(--sky); }
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--heading);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  margin-bottom: 12px;
+}
+
+p { margin-top: 0; }
+
+[hidden] { display: none !important; }
+
+.skip {
+  position: fixed;
+  top: -150px;
+  left: 20px;
+  padding: 12px 20px;
+  background: var(--gold);
+  color: #000;
+  z-index: 999;
+}
+
+.skip:focus { top: 10px; }
+
+body.high-contrast {
+  --bg: #000;
+  --panel: #080808;
+  --panel2: #161616;
+  --text: #fff;
+  --muted: #fff;
+  --sky: #ffff66;
+  --green: #fff;
+  --gold: #ffff66;
+  --border: #fff;
+}
+
+body.high-contrast .background {
+  display: none;
+}
+
+body.high-contrast a {
+  text-decoration: underline;
+}
+
+body.no-motion *,
+body.no-motion *::before,
+body.no-motion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+html.no-motion {
+  scroll-behavior: auto;
+}
+
+@media(prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Background */
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 80% 10%,
+    #17405a80, transparent 50%),
+    linear-gradient(#0b2035,#07121f);
+}
+
+.background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .06;
+  background-image:
+    linear-gradient(#88dcff 1px,transparent 1px),
+    linear-gradient(90deg,#88dcff 1px,transparent 1px);
+  background-size: 50px 50px;
+}
+
+.cloud {
+  position: absolute;
+  width: 260px;
+  height: 65px;
+  border-radius: 100px;
+  background: #e0f6ff0b;
+  left: -350px;
+  animation: drift 60s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cloud::before {
+  width: 100px;
+  height: 100px;
+  bottom: 12px;
+  left: 35px;
+}
+
+.cloud::after {
+  width: 130px;
+  height: 130px;
+  bottom: 0;
+  right: 20px;
+}
+
+.cloud.one { top: 20%; }
+
+.cloud.two {
+  top: 65%;
+  animation-delay: -30s;
+  animation-duration: 85s;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(calc(100vw + 700px));
+  }
+}
+
+/* Navigation */
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 12px max(18px,calc((100vw - 1240px)/2));
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-family: var(--heading);
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--sky);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.controls button {
+  font-size: .84rem;
+  padding: 8px 12px;
+}
+
+.page {
+  width: min(1240px,100% - 36px);
+  margin: auto;
+}
+
+.breadcrumb {
+  color: var(--muted);
+  font-size: .9rem;
+  margin: 24px 0;
+}
+
+.breadcrumb a { text-decoration: none; }
+
+.primary, .secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 18px;
+  border-radius: 9px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.primary {
+  color: #07121f;
+  background: var(--sky);
+}
+
+.secondary {
+  color: var(--text);
+  background: var(--panel2);
+  border: 1px solid var(--border);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.eyebrow {
+  color: var(--sky);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+/* Hero */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 35px;
+  align-items: center;
+  padding: 36px 0 45px;
+}
+
+h1 {
+  font-size: clamp(3rem,7vw,5.7rem);
+  letter-spacing: -3px;
+  line-height: 1;
+  margin: 14px 0 24px;
+}
+
+h1 span { color: var(--sky); }
+
+.hero p {
+  color: var(--muted);
+  font-size: 1.13rem;
+  max-width: 54ch;
+}
+
+.radar-box {
+  border: 1px solid var(--border);
+  padding: 24px;
+  border-radius: 22px;
+  background: linear-gradient(145deg,#102c3e,#07121f);
+  text-align: center;
+}
+
+.radar-box strong {
+  color: var(--green);
+}
+
+.radar {
+  position: relative;
+  width: min(100%,300px);
+  aspect-ratio: 1;
+  margin: 22px auto;
+  border: 1px solid #51858e;
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    repeating-radial-gradient(
+      circle,
+      transparent 0 19%,
+      #83e8b62b 19.5% 20%
+    ),
+    linear-gradient(
+      90deg,
+      transparent 49.5%,
+      #83e8b62b 50%,
+      transparent 50.5%
+    ),
+    linear-gradient(
+      transparent 49.5%,
+      #83e8b62b 50%,
+      transparent 50.5%
+    ),
+    #071c24;
+}
+
+.radar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(
+    from 0deg,
+    #83e8b655,
+    transparent 70deg
+  );
+  animation: sweep 7s linear infinite;
+}
+
+@keyframes sweep {
+  to { transform: rotate(360deg); }
+}
+
+.echo {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 12px #83e8b6;
+  transition: .5s;
+}
+
+.e1 { top: 25%; left: 35%; }
+.e2 { top: 68%; left: 23%; }
+.e3 { top: 40%; left: 73%; }
+.e4 { top: 73%; left: 65%; }
+.e5 { top: 15%; left: 65%; }
+
+.radar.focused .e1,
+.radar.focused .e2,
+.radar.focused .e5 {
+  opacity: .15;
+}
+
+.radar.focused .e3,
+.radar.focused .e4 {
+  background: var(--gold);
+  transform: scale(1.4);
+}
+
+.radar-box p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* Section layouts */
+
+section { margin: 45px 0; }
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.section-head h2 { margin-bottom: 8px; }
+
+.intro {
+  color: var(--muted);
+  max-width: 75ch;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: clamp(16px,4vw,28px);
+}
+
+.jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 35px;
+}
+
+.jump-links a {
+  color: var(--text);
+  background: var(--panel);
+  padding: 9px 15px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  text-decoration: none;
+  font-size: .9rem;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+}
+
+.step {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.step-number {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: var(--sky);
+  color: #07121f;
+  font-weight: 700;
+}
+
+.step h3 { margin: 14px 0 8px; }
+
+.step p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .93rem;
+}
+
+/* Databases */
+
+.database-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+}
+
+.database {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.database-top {
+  padding: 23px;
+  background:
+    radial-gradient(
+      ellipse at 90% 10%,
+      #88dcff16,
+      transparent 70%
+    ),
+    var(--panel2);
+}
+
+.database-icon {
+  font-size: 2.4rem;
+}
+
+.database h3 {
+  font-size: 1.5rem;
+  margin: 10px 0;
+}
+
+.database-top p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.database-body {
+  padding: 22px;
+}
+
+.database-body h4 {
+  margin: 20px 0 8px;
+  color: var(--sky);
+  font-size: .95rem;
+}
+
+.database-body h4:first-child {
+  margin-top: 0;
+}
+
+.database-body p {
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.database-body ol {
+  padding-left: 20px;
+  font-size: .95rem;
+}
+
+.search-example {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 12px 0;
+}
+
+.search-example code {
+  color: var(--green);
+  overflow-wrap: anywhere;
+  font-size: .88rem;
+}
+
+.search-example button {
+  font-size: .8rem;
+}
+
+.access-box {
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: 9px;
+  padding: 18px;
+  margin-top: 18px;
+  background: var(--panel);
+}
+
+.access-box h3 { margin-top: 0; }
+
+.access-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* Article collection */
+
+.article-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 18px 0;
+}
+
+.article-filters button {
+  border-radius: 25px;
+  font-size: .9rem;
+}
+
+.article-tools {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+input[type="search"],
+input[type="text"],
+textarea,
+select {
+  width: 100%;
+  padding: 12px;
+  min-height: 46px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+
+.article-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.article-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.article-art {
+  position: relative;
+  height: 120px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  font-size: 3.6rem;
+  background: linear-gradient(145deg,#1b4a61,#102337);
+}
+
+.article-art.storms {
+  background: linear-gradient(145deg,#3a405e,#152237);
+}
+
+.article-art.oceans {
+  background: linear-gradient(145deg,#176d77,#0c3045);
+}
+
+.article-art.technology {
+  background: linear-gradient(145deg,#3e527d,#172a43);
+}
+
+.article-art::after {
+  content: "";
+  position: absolute;
+  inset: -30px;
+  border: 1px solid #ffffff15;
+  border-radius: 50%;
+  transform: scale(.8);
+}
+
+.article-content {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.article-source {
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--sky);
+}
+
+.article-card h3 {
+  font-size: 1.23rem;
+  margin: 10px 0;
+}
+
+.article-card p {
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.article-card .actions {
+  margin-top: auto;
+}
+
+.article-card button,
+.article-card .primary {
+  font-size: .82rem;
+  padding: 9px 12px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--muted);
+  font-size: .76rem;
+  margin: 3px 3px 8px 0;
+}
+
+.article-question {
+  border-left: 3px solid var(--sky);
+  padding-left: 10px;
+  margin: 12px 0 20px;
+}
+
+.article-question strong {
+  display: block;
+  color: var(--text);
+  font-size: .85rem;
+}
+
+/* Search builder */
+
+.search-lab {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 22px;
+}
+
+.search-inputs {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 10px;
+}
+
+.operator {
+  min-width: 80px;
+}
+
+.query-output {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--bg);
+  border-left: 4px solid var(--green);
+  padding: 18px;
+  margin: 18px 0;
+  border-radius: 7px;
+  color: var(--green);
+  min-height: 60px;
+}
+
+.search-help {
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.search-preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.search-preview h3 {
+  margin-top: 0;
+}
+
+.venn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 150px;
+  position: relative;
+}
+
+.circle {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border: 2px solid var(--sky);
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+  font-size: .86rem;
+  background: #88dcff20;
+}
+
+.circle.second {
+  margin-left: -35px;
+  border-color: var(--green);
+  background: #83e8b620;
+}
+
+.venn[data-mode="AND"] .circle {
+  box-shadow: inset 0 0 25px #88dcff12;
+}
+
+.venn[data-mode="OR"] .circle {
+  background: #83e8b645;
+}
+
+.venn[data-mode="NOT"] .second {
+  opacity: .3;
+  border-style: dashed;
+}
+
+.examples {
+  margin-top: 20px;
+}
+
+.examples button {
+  margin: 4px 3px 4px 0;
+  font-size: .85rem;
+}
+
+.keyword-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.keyword-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 18px;
+  border-radius: 10px;
+}
+
+.keyword-box h3 { margin: 0 0 12px; }
+
+.keyword-box button {
+  font-weight: 400;
+  font-size: .85rem;
+  margin: 3px;
+}
+
+/* Evaluation */
+
+.evaluation-grid {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.check {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  padding: 17px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.check h3 { font-size: 1.12rem; }
+
+.check p {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.check .check-icon {
+  font-size: 1.8rem;
+}
+
+.check button {
+  margin-top: auto;
+  font-size: .85rem;
+}
+
+.check.complete {
+  border-color: var(--green);
+}
+
+.check.complete button {
+  background: var(--green);
+  color: #07121f;
+}
+
+progress {
+  width: 100%;
+  height: 18px;
+  accent-color: #83e8b6;
+  margin: 16px 0 5px;
+}
+
+.source-fields {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.full-width {
+  grid-column: 1/-1;
+}
+
+.evaluation-feedback {
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* Practice */
+
+.practice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.practice-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.practice-card h3 { margin-top: 0; }
+
+.practice-card p {
+  color: var(--muted);
+}
+
+.practice-card .quote {
+  color: var(--text);
+  background: var(--panel2);
+  border-radius: 7px;
+  padding: 15px;
+}
+
+.practice-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.feedback {
+  padding: 15px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-top: 15px;
+}
+
+/* Saved resources */
+
+.saved-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.saved-row:last-child {
+  border-bottom: 0;
+}
+
+.saved-row p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.small-print {
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.status {
+  color: var(--green);
+  min-height: 24px;
+  font-size: .9rem;
+}
+
+details { margin: 15px 0; }
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--sky);
+  padding: 8px 0;
+}
+
+.next-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 45px 0;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: .85rem;
+  padding: 25px 0 40px;
+}
+
+footer p { margin-bottom: 8px; }
+
+@media(max-width:1000px) {
+
+  .hero,
+  .search-lab {
+    grid-template-columns: 1fr;
+  }
+
+  .evaluation-grid {
+    grid-template-columns: repeat(3,1fr);
+  }
+
+  .article-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .toolbar {
+    position: relative;
+  }
+
+  html {
+    scroll-padding-top: 15px;
+  }
+}
+
+@media(max-width:650px) {
+
+  .database-grid,
+  .steps,
+  .practice,
+  .keyword-grid,
+  .article-tools,
+  .source-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .evaluation-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .search-inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .article-grid {
+    grid-template-columns: 1fr;
+  }
+
+  h1 { letter-spacing: -1px; }
+
+  .controls button {
+    font-size: .8rem;
+  }
+}
+
+@media(max-width:370px) {
+
+  .evaluation-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 </style>
 </head>
-<body>
-<a class="skip" href="#main">Skip to main content</a>
-<div class="site">
-<div class="storm" aria-hidden="true"><div class="cloud c1"></div><div class="cloud c2"></div><div class="rain"></div><div class="flash"></div></div><div class="grid" aria-hidden="true"></div>
-<main class="wrapper" id="main">
-<nav class="topbar" aria-label="Weather Lab navigation"><div class="crumb"><a href="index.html">WKMS WEATHER LAB</a> / STATION 02 / WEATHER INTELLIGENCE CENTER</div><div class="controls"><button class="control" id="reading" type="button" aria-pressed="false">Aa Reading Mode</button><button class="control" id="motion" type="button" aria-pressed="false">Pause Motion</button></div></nav>
 
-<header class="hero">
-<div><div class="eyebrow">STATION 02 // RESEARCH NETWORK</div><h1>WEATHER<br><span>INTELLIGENCE</span><br>CENTER</h1><p>Information is pouring in. Your job is to find the signal in the storm. Connect to librarian-selected research systems, build stronger searches, and verify evidence before it enters your forecast.</p><span class="hero-tag">MISSION // FIND THE SIGNAL IN THE STORM</span></div>
-<aside class="radar-console" aria-label="Research radar"><div class="console-top"><span>WKMS RESEARCH RADAR</span><span id="radarStatus">SEARCH FIELD: BROAD</span></div><div class="radar" id="radar"><i class="echo e1"></i><i class="echo e2"></i><i class="echo e3"></i><i class="echo e4"></i></div><div class="radar-label" id="radarLabel">SCATTERED RETURNS // REFINE YOUR SEARCH TO LOCATE USEFUL EVIDENCE</div></aside>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="background" aria-hidden="true">
+  <div class="cloud one"></div>
+  <div class="cloud two"></div>
+</div>
+
+<header class="toolbar">
+
+  <a href="index.html" class="brand">
+    ← WEATHER LAB
+  </a>
+
+  <div class="controls"
+    role="group"
+    aria-label="Accessibility settings">
+
+    <button id="smaller"
+      aria-label="Decrease text size">A−</button>
+
+    <button id="normal"
+      aria-label="Reset text size">A</button>
+
+    <button id="larger"
+      aria-label="Increase text size">A+</button>
+
+    <button id="contrast"
+      aria-pressed="false">High contrast</button>
+
+    <button id="motion"
+      aria-pressed="false">Pause motion</button>
+
+    <button id="stopAudio">Stop audio</button>
+
+  </div>
+
 </header>
 
-<nav class="nav" aria-label="Research Center sections"><a href="#network">DATABASE TERMINALS</a><a href="#search">QUERY RADAR</a><a href="#verify">SOURCE CLEARANCE</a><a href="#rule">RESEARCH RULE</a></nav>
+<main class="page" id="main" tabindex="-1">
 
-<section id="network" aria-labelledby="networkTitle">
-<div class="section-head"><div class="section-code">OPERATIONS FLOOR // RESEARCH SYSTEMS</div><h2 id="networkTitle">Connect to the Database Network</h2><p>Each terminal will eventually connect to a verified research resource selected for this unit. Open a terminal to see what the resource is useful for, how to search it, and what kind of evidence you might find there.</p></div>
-<div class="ops-room"><div class="monitor-bank">
-<article class="terminal placeholder"><div class="terminal-screen"><div class="term-id">TERMINAL 01 // SC DISCUS</div><h3>Database Resource</h3><div class="term-status">NETWORK STATUS // RESOURCE TO BE VERIFIED</div><p>Reserved for a specific SC DISCUS database appropriate for sixth-grade weather research.</p><button class="connect" type="button" aria-expanded="false">CONNECT TO TERMINAL</button><div class="briefing"><strong>BEST FOR:</strong> Scientific background information and explanations.<br><br><strong>SEARCH STARTER:</strong> "air masses" AND weather<br><br><strong>ACCESS:</strong> Final access directions will be added after the database is verified.</div></div></article>
-<article class="terminal placeholder"><div class="terminal-screen"><div class="term-id">TERMINAL 02 // ARTICLES</div><h3>Article Research System</h3><div class="term-status">NETWORK STATUS // RESOURCE TO BE VERIFIED</div><p>Reserved for a verified article, magazine, or reference database that supports student weather questions.</p><button class="connect" type="button" aria-expanded="false">CONNECT TO TERMINAL</button><div class="briefing"><strong>BEST FOR:</strong> Articles connected to severe weather, atmospheric conditions, and hazards.<br><br><strong>SEARCH STARTER:</strong> thunderstorms AND "South Carolina"<br><br><strong>ACCESS:</strong> Final directions will be added with the selected resource.</div></div></article>
-<article class="terminal placeholder"><div class="terminal-screen"><div class="term-id">TERMINAL 03 // SCIENCE NETWORK</div><h3>Science Research Resource</h3><div class="term-status">NETWORK STATUS // RESOURCE TO BE VERIFIED</div><p>Reserved for an additional verified research system that can help students corroborate evidence.</p><button class="connect" type="button" aria-expanded="false">CONNECT TO TERMINAL</button><div class="briefing"><strong>BEST FOR:</strong> Comparing information and expanding an investigation.<br><br><strong>SEARCH STARTER:</strong> cold front AND severe weather<br><br><strong>ACCESS:</strong> Final directions will be added after verification.</div></div></article>
-</div></div>
+<nav class="breadcrumb" aria-label="Breadcrumb">
+
+  <a href="index.html">Weather Lab</a>
+  <span aria-hidden="true"> / </span>
+  <span aria-current="page">Research Center</span>
+
+</nav>
+
+<!-- INTRODUCTION -->
+
+<section class="hero" aria-labelledby="pageTitle">
+
+  <div>
+
+    <div class="eyebrow">Ask · Search · Compare</div>
+
+    <h1 id="pageTitle">
+      Research <span>Center</span>
+    </h1>
+
+    <p>
+      There is a lot of weather information online.
+      How do you know what to trust?
+    </p>
+
+    <p>
+      Start with a question. Find information that
+      helps answer it, then compare what you find
+      with another source. Good meteorologists do
+      not rely on guesses.
+    </p>
+
+    <div class="actions">
+
+      <a href="#articles" class="primary">
+        Find an article ↓
+      </a>
+
+      <a href="#databases" class="secondary">
+        Explore databases
+      </a>
+
+      <button data-read="intro">
+        🔊 Listen
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="radar-box">
+
+    <strong>Research radar</strong>
+
+    <div class="radar" id="radar"
+      aria-hidden="true">
+
+      <span class="echo e1"></span>
+      <span class="echo e2"></span>
+      <span class="echo e3"></span>
+      <span class="echo e4"></span>
+      <span class="echo e5"></span>
+
+    </div>
+
+    <p id="radarLabel">
+      A broad search can turn up all kinds
+      of information.
+    </p>
+
+    <a href="#search-builder">
+      Try narrowing your search
+    </a>
+
+    <p style="margin-top:10px;font-size:.78rem">
+      Illustrative research radar, not live weather data.
+    </p>
+
+  </div>
+
 </section>
 
-<section id="search" aria-labelledby="searchTitle">
-<div class="section-head"><div class="section-code">QUERY CONTROL // TARGET THE EVIDENCE</div><h2 id="searchTitle">Tune the Research Radar</h2><p>A broad question can create a noisy search. Pull out the strongest concepts, combine them strategically, and watch the research radar narrow toward a more useful target.</p></div>
-<div class="query-lab">
-<div class="query-panel"><label for="term1">QUERY CONSOLE // ENTER TWO IMPORTANT IDEAS</label><div class="inputs"><input id="term1" type="text" placeholder="cold fronts"><span class="and">AND</span><input id="term2" type="text" placeholder="thunderstorms"></div><button class="build" id="build" type="button">TRANSMIT SEARCH</button><div class="query-output" id="queryOutput" aria-live="polite">WAITING FOR SEARCH TERMS...</div></div>
-<div class="signal-panel"><div class="signal-meter" aria-hidden="true"><div class="signal-fill" id="signalFill"></div></div><strong id="signalText">SIGNAL QUALITY // LOW</strong><p id="signalHelp">Enter two meaningful concepts to create a more focused database search. This is a search-planning tool; it does not judge whether your evidence is trustworthy.</p></div>
+<nav class="jump-links"
+     aria-label="Research Center sections">
+
+  <a href="#databases">📚 Databases</a>
+  <a href="#articles">📰 Articles</a>
+  <a href="#search-builder">🔎 Build a search</a>
+  <a href="#evaluate">✓ Check a source</a>
+  <a href="#practice">💡 Try it</a>
+  <a href="#saved">🔖 My sources</a>
+
+</nav>
+
+<div class="steps">
+
+  <article class="step">
+    <span class="step-number">1</span>
+    <h3>Ask a question</h3>
+    <p>
+      What do you want to find out about
+      your weather event?
+    </p>
+  </article>
+
+  <article class="step">
+    <span class="step-number">2</span>
+    <h3>Find information</h3>
+    <p>
+      Try a database, a science article,
+      or an educational website.
+    </p>
+  </article>
+
+  <article class="step">
+    <span class="step-number">3</span>
+    <h3>Check what you find</h3>
+    <p>
+      Compare your sources before using
+      information in your forecast.
+    </p>
+  </article>
+
 </div>
+
+<!-- DISCUS DATABASES -->
+
+<section id="databases"
+         aria-labelledby="databaseTitle">
+
+  <div class="section-head">
+
+    <div>
+      <div class="eyebrow">South Carolina's Virtual Library</div>
+      <h2 id="databaseTitle">Explore DISCUS</h2>
+    </div>
+
+    <button data-read="discus">
+      🔊 Listen
+    </button>
+
+  </div>
+
+  <p class="intro">
+    DISCUS gives South Carolina residents access
+    to encyclopedias, magazines, reference books,
+    and other research materials. These databases
+    are a good alternative to a general internet search.
+  </p>
+
+  <div class="database-grid">
+
+    <article class="database">
+
+      <div class="database-top">
+
+        <span class="database-icon"
+          aria-hidden="true">📖</span>
+
+        <h3>Britannica School: Middle</h3>
+
+        <p>
+          Start here when you need to
+          understand a new science concept.
+        </p>
+
+      </div>
+
+      <div class="database-body">
+
+        <h4>What can I find?</h4>
+
+        <p>
+          Encyclopedia articles, definitions,
+          photographs, illustrations, and
+          background information.
+        </p>
+
+        <h4>Try this search</h4>
+
+        <div class="search-example">
+          <code>air mass</code>
+          <button data-copy="air mass">Copy</button>
+        </div>
+
+        <details>
+
+          <summary>How to search</summary>
+
+          <ol>
+            <li>Open the DISCUS resource page.</li>
+            <li>Follow the Britannica access link.</li>
+            <li>Search for a weather topic.</li>
+            <li>Choose an article about your question.</li>
+            <li>
+              Use the reading tools if you
+              need help understanding the article.
+            </li>
+          </ol>
+
+        </details>
+
+        <p class="small-print">
+          Look for read-aloud, dictionary,
+          and reading support tools.
+        </p>
+
+        <a class="primary"
+          href="https://scdiscus.org/discus-resources/britannica-school-middle"
+          target="_blank" rel="noopener noreferrer">
+
+          Open Britannica resource ↗
+
+        </a>
+
+      </div>
+
+    </article>
+
+    <article class="database">
+
+      <div class="database-top">
+
+        <span class="database-icon"
+          aria-hidden="true">📰</span>
+
+        <h3>Explora for Middle Schools</h3>
+
+        <p>
+          Find magazine articles and learn
+          about real weather events.
+        </p>
+
+      </div>
+
+      <div class="database-body">
+
+        <h4>What can I find?</h4>
+
+        <p>
+          Magazine articles, reference materials,
+          and informational texts written for
+          students.
+        </p>
+
+        <h4>Try this search</h4>
+
+        <div class="search-example">
+
+          <code>tornadoes AND radar</code>
+
+          <button data-copy="tornadoes AND radar">
+            Copy
+          </button>
+
+        </div>
+
+        <details>
+
+          <summary>How to search</summary>
+
+          <ol>
+            <li>Open Explora through DISCUS.</li>
+            <li>Enter one or two important search terms.</li>
+            <li>Look at the titles of your results.</li>
+            <li>
+              Use available filters to narrow
+              the results by date or source type.
+            </li>
+            <li>
+              Read the article and record
+              its publication information.
+            </li>
+          </ol>
+
+        </details>
+
+        <p class="small-print">
+          Text-to-speech is available for
+          supported HTML articles.
+        </p>
+
+        <a class="primary"
+          href="https://scdiscus.org/discus-resources/explora-middle"
+          target="_blank" rel="noopener noreferrer">
+
+          Open Explora resource ↗
+
+        </a>
+
+      </div>
+
+    </article>
+
+    <article class="database">
+
+      <div class="database-top">
+
+        <span class="database-icon"
+          aria-hidden="true">🔬</span>
+
+        <h3>Science Reference Source</h3>
+
+        <p>
+          Find more detailed explanations
+          about how weather works.
+        </p>
+
+      </div>
+
+      <div class="database-body">
+
+        <h4>What can I find?</h4>
+
+        <p>
+          Science reference materials,
+          articles, and information about
+          scientific concepts.
+        </p>
+
+        <h4>Try this search</h4>
+
+        <div class="search-example">
+
+          <code>"ocean currents" AND climate</code>
+
+          <button data-copy="&quot;ocean currents&quot; AND climate">
+            Copy
+          </button>
+
+        </div>
+
+        <details>
+
+          <summary>How to search</summary>
+
+          <ol>
+            <li>Open the resource through DISCUS.</li>
+            <li>Enter your science topic.</li>
+            <li>Read the descriptions of your results.</li>
+            <li>
+              Choose a source that explains
+              the concept you are investigating.
+            </li>
+            <li>
+              Compare its explanation with
+              another science source.
+            </li>
+          </ol>
+
+        </details>
+
+        <a class="primary"
+          href="https://scdiscus.org/discus-resources/science-reference-center"
+          target="_blank" rel="noopener noreferrer">
+
+          Open Science Reference Source ↗
+
+        </a>
+
+      </div>
+
+    </article>
+
+    <article class="database">
+
+      <div class="database-top">
+
+        <span class="database-icon"
+          aria-hidden="true">🌎</span>
+
+        <h3>Science Online</h3>
+
+        <p>
+          Explore science concepts and
+          make connections between topics.
+        </p>
+
+      </div>
+
+      <div class="database-body">
+
+        <h4>What can I find?</h4>
+
+        <p>
+          Science information and educational
+          materials covering different areas
+          of scientific study.
+        </p>
+
+        <h4>Try this search</h4>
+
+        <div class="search-example">
+
+          <code>Coriolis effect</code>
+
+          <button data-copy="Coriolis effect">
+            Copy
+          </button>
+
+        </div>
+
+        <details>
+
+          <summary>How to search</summary>
+
+          <ol>
+            <li>Open Science Online through DISCUS.</li>
+            <li>Search for your topic.</li>
+            <li>Explore the relevant science materials.</li>
+            <li>
+              Look for information that helps
+              explain your weather model.
+            </li>
+          </ol>
+
+        </details>
+
+        <a class="primary"
+          href="https://scdiscus.org/node/634"
+          target="_blank" rel="noopener noreferrer">
+
+          Open Science Online resource ↗
+
+        </a>
+
+      </div>
+
+    </article>
+
+  </div>
+
+  <aside class="access-box">
+
+    <h3>Can't log in?</h3>
+
+    <p>
+      You may need your school's DISCUS login
+      information when you are away from school.
+      Ask your school librarian or public library
+      for help.
+    </p>
+
+    <p>
+      You can also contact the DISCUS Office at
+      <a href="mailto:DiscusOffice@statelibrary.sc.gov">
+        DiscusOffice@statelibrary.sc.gov
+      </a>
+      or
+      <a href="tel:8035450201">803-545-0201</a>.
+    </p>
+
+    <p>
+      In the meantime, keep reading!
+      The articles below are available on
+      public websites.
+    </p>
+
+    <div class="actions">
+
+      <a href="https://scdiscus.org/middle-school"
+         class="secondary"
+         target="_blank" rel="noopener noreferrer">
+
+        All middle school resources ↗
+
+      </a>
+
+      <a href="#articles" class="primary">
+        Read free articles ↓
+      </a>
+
+    </div>
+
+  </aside>
+
 </section>
 
-<section id="verify" aria-labelledby="verifyTitle">
-<div class="section-head"><div class="section-code">SOURCE ANALYSIS // VERIFICATION CONSOLE</div><h2 id="verifyTitle">Run Source Clearance</h2><p>Completing this console means you have considered each part of the source evaluation process. It does not automatically make a source reliable—you still make that judgment and record your reasoning in your Inquiry Log.</p></div>
-<div class="verify-console">
-<div class="verify-head"><div><strong>WKMS SOURCE VERIFICATION SYSTEM</strong><div style="color:var(--muted);font-size:.82rem">Review all five checks before deciding whether evidence belongs in your forecast.</div></div><div class="clearance" id="clearance">STATUS // UNVERIFIED</div></div>
-<div class="checks">
-<article class="check"><div class="letter">A</div><h3>Authority</h3><p>Who created it? What makes that person or organization knowledgeable about weather?</p><button type="button">CHECKED</button></article>
-<article class="check"><div class="letter">C</div><h3>Currency</h3><p>When was it published or updated? Does your question require current information?</p><button type="button">CHECKED</button></article>
-<article class="check"><div class="letter">E</div><h3>Evidence</h3><p>What facts, data, observations, or sources support the information?</p><button type="button">CHECKED</button></article>
-<article class="check"><div class="letter">P</div><h3>Purpose</h3><p>Why was it created? Is its goal to inform, persuade, entertain, or sell?</p><button type="button">CHECKED</button></article>
-<article class="check"><div class="letter">C</div><h3>Corroboration</h3><p>Can the important information be confirmed with another reliable source?</p><button type="button">CHECKED</button></article>
-</div><div class="progress" aria-label="Source evaluation progress"><span id="progress"></span></div>
-</div>
+<!-- ARTICLES -->
+
+<section id="articles" aria-labelledby="articleTitle">
+
+  <div class="eyebrow">No library login needed</div>
+
+  <h2 id="articleTitle">
+    Something worth reading
+  </h2>
+
+  <p class="intro">
+    These articles can help you answer your
+    weather questions. Some explain the basics.
+    Others take a closer look at how scientists
+    study weather.
+  </p>
+
+  <div class="panel">
+
+    <div class="article-filters"
+         id="articleFilters"
+         role="group"
+         aria-label="Article topic">
+
+      <button data-topic="All"
+        aria-pressed="true">All topics</button>
+
+      <button data-topic="Weather basics"
+        aria-pressed="false">☁️ Weather basics</button>
+
+      <button data-topic="Storms"
+        aria-pressed="false">🌪️ Storms</button>
+
+      <button data-topic="Oceans"
+        aria-pressed="false">🌊 Oceans & climate</button>
+
+      <button data-topic="Technology"
+        aria-pressed="false">📡 Technology</button>
+
+    </div>
+
+    <div class="article-tools">
+
+      <div>
+
+        <label for="articleSearch">
+          Find a reading
+        </label>
+
+        <input type="search"
+          id="articleSearch"
+          placeholder="Try hurricanes, air pressure, ocean...">
+
+      </div>
+
+      <div>
+
+        <label for="articleType">
+          Source type
+        </label>
+
+        <select id="articleType">
+
+          <option value="All">Any source type</option>
+          <option value="Magazine">Magazine articles</option>
+          <option value="Journal">Science journal</option>
+          <option value="Government">Government education</option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+    <div class="actions">
+
+      <span id="articleCount"
+        role="status"
+        class="small-print"
+        style="align-self:center"></span>
+
+      <button id="resetArticles">
+        Clear filters
+      </button>
+
+    </div>
+
+  </div>
+
+  <div id="articleGrid" class="article-grid"></div>
+
+  <details class="panel">
+
+    <summary>
+      What is the difference between these sources?
+    </summary>
+
+    <p>
+      <strong>Science magazine:</strong>
+      A publication that explains science and
+      reports new discoveries for readers.
+    </p>
+
+    <p>
+      <strong>Scientific journal:</strong>
+      A publication that shares scientific
+      research or explanations written by
+      researchers and specialists.
+    </p>
+
+    <p>
+      <strong>Government education website:</strong>
+      A website created by a government agency
+      to share information with the public.
+    </p>
+
+    <p>
+      A source type tells you something about
+      where information comes from. You still
+      need to check the individual source.
+    </p>
+
+    <p>
+
+      Explore more articles in
+      <a href="https://www.snexplores.org/"
+         target="_blank" rel="noopener noreferrer">
+
+        Science News Explores
+
+      </a>
+
+      or
+
+      <a href="https://kids.frontiersin.org/"
+         target="_blank" rel="noopener noreferrer">
+
+        Frontiers for Young Minds
+
+      </a>.
+
+    </p>
+
+  </details>
+
 </section>
 
-<aside class="rule" id="rule"><div class="rule-num">02</div><div><small>METEOROLOGIST'S RESEARCH RULE</small><h2>One source is a starting point, not the whole forecast.</h2><p>Compare information, notice where sources agree or conflict, and record the evidence that changes your thinking in your Meteorologist's Inquiry Log.</p></div></aside>
-<div class="return"><a href="index.html">← RETURN TO WEATHER LAB</a></div>
-<footer><span>WKMS WEATHER LAB</span><span>STATION 02 // WEATHER INTELLIGENCE CENTER</span><span>FIND THE SIGNAL IN THE STORM</span></footer>
-</main></div>
+<!-- SEARCH BUILDER -->
+
+<section id="search-builder"
+         aria-labelledby="searchTitle">
+
+  <div class="section-head">
+
+    <h2 id="searchTitle">Build a better search</h2>
+
+    <button data-read="search">
+      🔊 Listen
+    </button>
+
+  </div>
+
+  <p class="intro">
+    You do not always need to type your entire
+    question into a database. Pick out the
+    most important words and try different
+    combinations.
+  </p>
+
+  <div class="panel search-lab">
+
+    <div>
+
+      <h3>Try your own search</h3>
+
+      <div class="search-inputs">
+
+        <div>
+
+          <label for="term1">First idea</label>
+
+          <input type="text"
+            id="term1"
+            placeholder="cold fronts">
+
+        </div>
+
+        <div>
+
+          <label for="operator">Combine</label>
+
+          <select id="operator" class="operator">
+
+            <option value="AND">AND</option>
+            <option value="OR">OR</option>
+            <option value="NOT">NOT</option>
+
+          </select>
+
+        </div>
+
+        <div>
+
+          <label for="term2">Second idea</label>
+
+          <input type="text"
+            id="term2"
+            placeholder="thunderstorms">
+
+        </div>
+
+      </div>
+
+      <label style="margin-top:16px;font-weight:400">
+
+        <input type="checkbox"
+          id="exactPhrase"
+          checked>
+
+        Keep words together as an exact phrase
+        when an idea contains multiple words.
+
+      </label>
+
+      <div class="actions" style="margin-top:15px">
+
+        <button id="buildSearch">
+          Build search
+        </button>
+
+        <button id="copyQuery" disabled>
+          Copy search
+        </button>
+
+      </div>
+
+      <output id="queryOutput"
+        class="query-output"
+        aria-live="polite">
+
+        Your search will appear here.
+
+      </output>
+
+      <p id="searchHelp"
+        class="search-help">
+
+        Add two ideas to see how combining
+        them changes your search.
+
+      </p>
+
+      <div class="actions">
+
+        <a class="secondary"
+          href="https://scdiscus.org/discus-resources/explora-middle"
+          target="_blank" rel="noopener noreferrer">
+
+          Try it in Explora ↗
+
+        </a>
+
+        <button id="webSearch" disabled>
+          Try a web search ↗
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="search-preview">
+
+      <h3>How the ideas fit together</h3>
+
+      <div class="venn" id="venn"
+        data-mode="AND" aria-hidden="true">
+
+        <div class="circle" id="circle1">
+          Cold fronts
+        </div>
+
+        <div class="circle second" id="circle2">
+          Thunderstorms
+        </div>
+
+      </div>
+
+      <p id="vennExplain">
+        AND looks for results that contain
+        both ideas.
+      </p>
+
+      <p class="small-print">
+        This is a visual explanation, not
+        an actual database results count.
+      </p>
+
+      <div class="examples">
+
+        <strong>Try an example:</strong>
+
+        <div>
+
+          <button
+            data-example-a="cold fronts"
+            data-example-b="thunderstorms"
+            data-example-op="AND">
+
+            AND example
+
+          </button>
+
+          <button
+            data-example-a="hurricanes"
+            data-example-b="cyclones"
+            data-example-op="OR">
+
+            OR example
+
+          </button>
+
+          <button
+            data-example-a="hurricanes"
+            data-example-b="sports"
+            data-example-op="NOT">
+
+            NOT example
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <details class="panel">
+
+    <summary>What do AND, OR, and NOT mean?</summary>
+
+    <p>
+      <strong>AND:</strong>
+      Find results that contain both ideas.
+      This usually narrows your search.
+    </p>
+
+    <p>
+      <strong>OR:</strong>
+      Find results that contain either idea
+      or both. This can broaden your search.
+    </p>
+
+    <p>
+      <strong>NOT:</strong>
+      Leave out results containing a certain word.
+      Be careful. You might remove helpful results.
+    </p>
+
+    <p>
+      <strong>Quotation marks:</strong>
+      Search for words together as a phrase,
+      such as "air masses."
+    </p>
+
+    <p class="small-print">
+      Search tools work differently.
+      These examples are designed for databases
+      that support Boolean searching.
+    </p>
+
+  </details>
+
+  <h3>Need a word to get started?</h3>
+
+  <p class="intro">
+    Choose any keyword below to add it
+    to your search builder.
+  </p>
+
+  <div class="keyword-grid">
+
+    <div class="keyword-box">
+
+      <h3>☁️ Weather basics</h3>
+
+      <button data-keyword="air masses">air masses</button>
+      <button data-keyword="cold fronts">cold fronts</button>
+      <button data-keyword="warm fronts">warm fronts</button>
+      <button data-keyword="air pressure">air pressure</button>
+      <button data-keyword="humidity">humidity</button>
+      <button data-keyword="precipitation">precipitation</button>
+      <button data-keyword="cloud formation">cloud formation</button>
+
+    </div>
+
+    <div class="keyword-box">
+
+      <h3>🌪️ Severe weather</h3>
+
+      <button data-keyword="thunderstorms">thunderstorms</button>
+      <button data-keyword="tornadoes">tornadoes</button>
+      <button data-keyword="hurricanes">hurricanes</button>
+      <button data-keyword="severe weather">severe weather</button>
+      <button data-keyword="storm warnings">storm warnings</button>
+      <button data-keyword="weather hazards">weather hazards</button>
+
+    </div>
+
+    <div class="keyword-box">
+
+      <h3>🌊 Oceans & climate</h3>
+
+      <button data-keyword="ocean currents">ocean currents</button>
+      <button data-keyword="Coriolis effect">Coriolis effect</button>
+      <button data-keyword="convection">convection</button>
+      <button data-keyword="global winds">global winds</button>
+      <button data-keyword="jet stream">jet stream</button>
+      <button data-keyword="unequal heating">unequal heating</button>
+      <button data-keyword="El Niño">El Niño</button>
+
+    </div>
+
+    <div class="keyword-box">
+
+      <h3>📡 Weather technology</h3>
+
+      <button data-keyword="Doppler radar">Doppler radar</button>
+      <button data-keyword="weather satellites">weather satellites</button>
+      <button data-keyword="weather forecasting">weather forecasting</button>
+      <button data-keyword="weather balloons">weather balloons</button>
+      <button data-keyword="computer models">computer models</button>
+      <button data-keyword="South Carolina">South Carolina</button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SOURCE EVALUATION -->
+
+<section id="evaluate"
+         aria-labelledby="evaluationTitle">
+
+  <div class="section-head">
+
+    <h2 id="evaluationTitle">
+      Can I trust this source?
+    </h2>
+
+    <button data-read="evaluate">
+      🔊 Listen
+    </button>
+
+  </div>
+
+  <p class="intro">
+    A professional-looking website can still
+    contain incorrect information. Take a closer
+    look before using something in your forecast.
+  </p>
+
+  <div class="panel">
+
+    <label for="sourceName">
+      What source are you checking?
+    </label>
+
+    <input id="sourceName"
+      type="text"
+      placeholder="Article title, book title, or website">
+
+    <div class="evaluation-grid">
+
+      <article class="check">
+
+        <span class="check-icon"
+          aria-hidden="true">👤</span>
+
+        <h3>Authority</h3>
+
+        <p>
+          Who wrote it? What makes that person
+          or organization knowledgeable about
+          weather?
+        </p>
+
+        <button data-check="0"
+          aria-pressed="false">
+
+          Mark reviewed
+
+        </button>
+
+      </article>
+
+      <article class="check">
+
+        <span class="check-icon"
+          aria-hidden="true">📅</span>
+
+        <h3>Currency</h3>
+
+        <p>
+          When was it written or updated?
+          Is the information recent enough
+          for your question?
+        </p>
+
+        <button data-check="1"
+          aria-pressed="false">
+
+          Mark reviewed
+
+        </button>
+
+      </article>
+
+      <article class="check">
+
+        <span class="check-icon"
+          aria-hidden="true">🔍</span>
+
+        <h3>Accuracy</h3>
+
+        <p>
+          Does the information make sense?
+          Are there facts, data, observations,
+          or references to support it?
+        </p>
+
+        <button data-check="2"
+          aria-pressed="false">
+
+          Mark reviewed
+
+        </button>
+
+      </article>
+
+      <article class="check">
+
+        <span class="check-icon"
+          aria-hidden="true">💬</span>
+
+        <h3>Purpose</h3>
+
+        <p>
+          Why was it created? Is someone
+          trying to teach, entertain,
+          persuade, or sell something?
+        </p>
+
+        <button data-check="3"
+          aria-pressed="false">
+
+          Mark reviewed
+
+        </button>
+
+      </article>
+
+      <article class="check">
+
+        <span class="check-icon"
+          aria-hidden="true">🔗</span>
+
+        <h3>Corroboration</h3>
+
+        <p>
+          Can you find another trustworthy
+          source that supports the same
+          information?
+        </p>
+
+        <button data-check="4"
+          aria-pressed="false">
+
+          Mark reviewed
+
+        </button>
+
+      </article>
+
+    </div>
+
+    <progress id="evaluationProgress"
+      value="0" max="5"
+      aria-label="Source evaluation progress">
+
+      0 of 5
+
+    </progress>
+
+    <p id="evaluationStatus"
+       class="evaluation-feedback"
+       role="status">
+
+      0 of 5 checks reviewed.
+
+    </p>
+
+    <p class="small-print">
+      Completing all five checks does not
+      automatically make a source trustworthy.
+      Think about what you discovered.
+    </p>
+
+    <div class="source-fields">
+
+      <div class="full-width">
+
+        <label for="evidence">
+          What did you learn from this source?
+        </label>
+
+        <textarea id="evidence"
+          placeholder="Write an important fact or idea in your own words."></textarea>
+
+      </div>
+
+      <div>
+
+        <label for="comparison">
+          What other source did you compare it with?
+        </label>
+
+        <textarea id="comparison"
+          placeholder="Name the other source. What was similar or different?"></textarea>
+
+      </div>
+
+      <div>
+
+        <label for="reasoning">
+          Why would you use or not use this source?
+        </label>
+
+        <textarea id="reasoning"
+          placeholder="Explain your decision."></textarea>
+
+      </div>
+
+      <div class="full-width">
+
+        <label for="decision">
+          My decision
+        </label>
+
+        <select id="decision">
+
+          <option value="">Choose one</option>
+
+          <option>
+            I can use this source as evidence.
+          </option>
+
+          <option>
+            I need to find more information.
+          </option>
+
+          <option>
+            I would not use this source as evidence.
+          </option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+    <div class="actions" style="margin-top:20px">
+
+      <button id="copyEvaluation">
+        Copy to my Inquiry Log
+      </button>
+
+      <button id="resetEvaluation">
+        Check another source
+      </button>
+
+    </div>
+
+    <p id="evaluationMessage"
+       class="status"
+       role="status"></p>
+
+    <p class="small-print">
+      Your work is saved in this browser
+      when local storage is available.
+      Copy it into your Inquiry Log before
+      starting another source.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- PRACTICE ACTIVITY -->
+
+<section id="practice"
+         aria-labelledby="practiceTitle">
+
+  <h2 id="practiceTitle">
+    Same topic. Different sources.
+  </h2>
+
+  <p class="intro">
+    Imagine you are researching whether
+    thunderstorms can produce tornadoes.
+    You come across these two examples.
+  </p>
+
+  <div class="panel">
+
+    <p class="small-print">
+      Both examples below are fictional
+      and were created for this activity.
+    </p>
+
+    <div class="practice">
+
+      <article class="practice-card">
+
+        <div class="eyebrow">Source A</div>
+
+        <h3>WeatherFan99</h3>
+
+        <p>Social media post</p>
+
+        <p class="quote">
+
+          "Every thunderstorm turns into a tornado
+          eventually. My friend told me!"
+
+        </p>
+
+        <p>
+          No author qualifications are listed.
+          No scientific evidence is provided.
+        </p>
+
+      </article>
+
+      <article class="practice-card">
+
+        <div class="eyebrow">Source B</div>
+
+        <h3>Weather science article</h3>
+
+        <p>Educational reference example</p>
+
+        <p class="quote">
+
+          "Some thunderstorms can produce tornadoes,
+          but most thunderstorms do not."
+
+        </p>
+
+        <p>
+          The article identifies its author as
+          a meteorologist and includes links
+          to scientific explanations.
+        </p>
+
+      </article>
+
+    </div>
+
+    <h3>
+      Which source would you investigate further?
+    </h3>
+
+    <div class="practice-options"
+         role="group"
+         aria-label="Choose a source">
+
+      <button data-answer="A"
+        aria-pressed="false">Source A</button>
+
+      <button data-answer="B"
+        aria-pressed="false">Source B</button>
+
+      <button data-answer="both"
+        aria-pressed="false">Both equally</button>
+
+    </div>
+
+    <div id="practiceFeedback"
+         class="feedback"
+         role="status"
+         hidden></div>
+
+    <details>
+
+      <summary>
+        Where could I check this information?
+      </summary>
+
+      <p>
+        Try comparing the example with the
+        National Oceanic and Atmospheric
+        Administration's weather education
+        resources.
+      </p>
+
+      <a href="https://www.noaa.gov/jetstream"
+         target="_blank" rel="noopener noreferrer">
+
+        Explore NOAA JetStream ↗
+
+      </a>
+
+    </details>
+
+  </div>
+
+</section>
+
+<!-- SAVED SOURCES -->
+
+<section id="saved" aria-labelledby="savedTitle">
+
+  <div class="panel">
+
+    <div class="section-head">
+
+      <div>
+        <div class="eyebrow">Keep what helps</div>
+        <h2 id="savedTitle">My saved sources</h2>
+      </div>
+
+      <strong id="savedCount">0 saved</strong>
+
+    </div>
+
+    <p class="intro">
+      Save articles that help answer your
+      research question. You can return to
+      them when writing your forecast.
+    </p>
+
+    <div id="savedList"></div>
+
+    <div class="actions" style="margin-top:20px">
+
+      <button id="copySources">
+        Copy my source list
+      </button>
+
+      <button id="clearSources">
+        Clear saved sources
+      </button>
+
+    </div>
+
+    <p id="savedMessage" class="status"
+      role="status"></p>
+
+    <p class="small-print">
+      Saved sources stay in this browser when
+      local storage is available. Your source
+      list includes titles, publications,
+      and links. Check each article for its
+      author and publication date when
+      creating your references.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- FINAL REMINDER -->
+
+<section class="panel">
+
+  <div class="eyebrow">Before you move on</div>
+
+  <h2>
+    What does your evidence tell you?
+  </h2>
+
+  <p>
+    Find at least one other trustworthy source
+    to check an important fact. If your sources
+    disagree, try to figure out why.
+  </p>
+
+  <p>
+    Record what you learned, where you found it,
+    and how it helps answer your research question
+    in your Meteorologist's Inquiry Log.
+  </p>
+
+  <div class="actions">
+
+    <a href="toolkit.html" class="primary">
+      Open Research Toolkit →
+    </a>
+
+    <a href="library.html" class="secondary">
+      Find more books
+    </a>
+
+  </div>
+
+</section>
+
+<nav class="next-links"
+     aria-label="Continue exploring">
+
+  <a href="index.html" class="secondary">
+    ← Weather Lab
+  </a>
+
+  <a href="media.html" class="primary">
+    Explore Weather Media →
+  </a>
+
+</nav>
+
+<footer>
+
+  <p>
+    <strong>
+      The Atmospheric Engine:
+      Air Masses and Wild Weather
+    </strong>
+  </p>
+
+  <p>
+    Research Center · Grade 6 Earth and Space Science
+  </p>
+
+  <p>
+    Designed by Riley Sellers, MLIS candidate,
+    University of South Carolina.
+  </p>
+
+  <p>
+    Independently developed educational resource.
+    Not an official school or library website.
+  </p>
+
+  <p>
+    Resource descriptions are based on public
+    provider information. DISCUS subscription
+    content requires authorized access.
+    School-specific subscriptions and holdings
+    have not been confirmed.
+  </p>
+
+</footer>
+
+</main>
 
 <script>
-const connectButtons=[...document.querySelectorAll('.connect')];
-connectButtons.forEach(btn=>btn.addEventListener('click',()=>{
- const briefing=btn.nextElementSibling,open=briefing.classList.toggle('open');
- btn.setAttribute('aria-expanded',String(open));btn.textContent=open?'DISCONNECT TERMINAL':'CONNECT TO TERMINAL';
-}));
-const term1=document.getElementById('term1'),term2=document.getElementById('term2'),output=document.getElementById('queryOutput'),radar=document.getElementById('radar'),radarStatus=document.getElementById('radarStatus'),radarLabel=document.getElementById('radarLabel'),fill=document.getElementById('signalFill'),signalText=document.getElementById('signalText'),signalHelp=document.getElementById('signalHelp');
-function fmt(v){v=v.trim();return v.includes(' ')?'"'+v+'"':v}
-function buildSearch(){
- const a=term1.value.trim(),b=term2.value.trim();
- if(!a&&!b){output.textContent='ENTER AT LEAST ONE IMPORTANT IDEA.';radar.classList.remove('focused');fill.style.width='18%';signalText.textContent='SIGNAL QUALITY // LOW';return}
- if(a&&b){output.textContent=fmt(a)+' AND '+fmt(b);radar.classList.add('focused');fill.style.width='82%';signalText.textContent='SEARCH FOCUS // NARROWER';radarStatus.textContent='SEARCH FIELD: TARGETED';radarLabel.textContent='CONCENTRATED RETURNS // TRY THIS QUERY IN A DATABASE';signalHelp.textContent='Two concepts can narrow a search. If the database returns too few results, broaden or substitute one term.'}
- else{output.textContent=fmt(a||b);radar.classList.remove('focused');fill.style.width='42%';signalText.textContent='SEARCH FOCUS // BROAD';radarStatus.textContent='SEARCH FIELD: BROAD';radarLabel.textContent='SCATTERED RETURNS // ADD ANOTHER IMPORTANT CONCEPT';signalHelp.textContent='One useful keyword is a start. Add another concept when you need to narrow the results.'}
+
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+/* Local storage */
+
+function store(key,value) {
+
+  try {
+    localStorage.setItem(key,value);
+  } catch(error) {
+    console.warn("Browser storage unavailable.");
+  }
 }
-document.getElementById('build').addEventListener('click',buildSearch);[term1,term2].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')buildSearch()}));
-const checks=[...document.querySelectorAll('.check')],progress=document.getElementById('progress'),clearance=document.getElementById('clearance');
-checks.forEach(card=>card.querySelector('button').addEventListener('click',()=>{
- card.classList.toggle('complete');const done=document.querySelectorAll('.check.complete').length;progress.style.width=(done/5*100)+'%';
- if(done===0){clearance.textContent='STATUS // UNVERIFIED';clearance.style.borderColor='var(--red)';clearance.style.color='var(--red)'}
- else if(done<5){clearance.textContent=`STATUS // ANALYZING ${done}/5`;clearance.style.borderColor='var(--amber)';clearance.style.color='var(--amber)'}
- else{clearance.textContent='STATUS // REVIEW COMPLETE';clearance.style.borderColor='var(--green)';clearance.style.color='var(--green)'}
-}));
-const reading=document.getElementById('reading'),motion=document.getElementById('motion');
-reading.addEventListener('click',()=>{const on=document.body.classList.toggle('reading');reading.setAttribute('aria-pressed',String(on));reading.textContent=on?'Aa Standard View':'Aa Reading Mode'});
-motion.addEventListener('click',()=>{const on=document.body.classList.toggle('paused');motion.setAttribute('aria-pressed',String(on));motion.textContent=on?'Resume Motion':'Pause Motion'});
+
+function retrieve(key,fallback = null) {
+
+  try {
+    return localStorage.getItem(key) ?? fallback;
+  } catch(error) {
+    return fallback;
+  }
+}
+
+function escapeHTML(value) {
+
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    char => ({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    })[char]
+  );
+}
+
+function normalize(value) {
+
+  return String(value)
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"");
+}
+
+/* Accessibility */
+
+let fontSize = Number(
+  retrieve("weatherFontSize",100)
+);
+
+if(!Number.isFinite(fontSize)) {
+  fontSize = 100;
+}
+
+function setFont(value) {
+
+  fontSize = Math.max(
+    90,Math.min(150,value)
+  );
+
+  document.documentElement.style.fontSize =
+    fontSize + "%";
+
+  store("weatherFontSize",fontSize);
+}
+
+setFont(fontSize);
+
+$("smaller").onclick = () =>
+  setFont(fontSize - 10);
+
+$("normal").onclick = () =>
+  setFont(100);
+
+$("larger").onclick = () =>
+  setFont(fontSize + 10);
+
+function setContrast(on) {
+
+  document.body.classList.toggle(
+    "high-contrast",on
+  );
+
+  $("contrast").setAttribute(
+    "aria-pressed",String(on)
+  );
+
+  store("weatherContrast",on);
+}
+
+setContrast(
+  retrieve("weatherContrast") === "true"
+);
+
+$("contrast").onclick = () => {
+
+  setContrast(
+    !document.body.classList.contains(
+      "high-contrast"
+    )
+  );
+};
+
+function setMotion(on) {
+
+  document.body.classList.toggle(
+    "no-motion",on
+  );
+
+  document.documentElement.classList.toggle(
+    "no-motion",on
+  );
+
+  $("motion").setAttribute(
+    "aria-pressed",String(on)
+  );
+
+  $("motion").textContent =
+    on ? "Resume motion" : "Pause motion";
+
+  store("weatherMotion",on);
+}
+
+setMotion(
+  retrieve("weatherMotion") === "true" ||
+  window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches
+);
+
+$("motion").onclick = () => {
+
+  setMotion(
+    !document.body.classList.contains("no-motion")
+  );
+};
+
+/* Read aloud */
+
+let currentUtterance = null;
+
+function speak(text,language = "en-US") {
+
+  if(!("speechSynthesis" in window)) {
+
+    alert(
+      "Read aloud is unavailable in this browser."
+    );
+
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  currentUtterance =
+    new SpeechSynthesisUtterance(text);
+
+  currentUtterance.lang = language;
+  currentUtterance.rate = .9;
+  currentUtterance.volume = 1;
+
+  const voices =
+    window.speechSynthesis.getVoices();
+
+  const voice = voices.find(item =>
+    item.lang === language
+  ) || voices.find(item =>
+    item.lang.startsWith(language.slice(0,2))
+  );
+
+  if(voice) {
+    currentUtterance.voice = voice;
+  }
+
+  currentUtterance.onerror = event => {
+
+    if(
+      event.error !== "interrupted" &&
+      event.error !== "canceled"
+    ) {
+
+      alert(
+        "Audio could not play. Check your browser's speech settings."
+      );
+    }
+  };
+
+  window.speechSynthesis.speak(
+    currentUtterance
+  );
+}
+
+function stopSpeech() {
+
+  if("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+$("stopAudio").onclick = stopSpeech;
+
+window.addEventListener(
+  "pagehide",stopSpeech
+);
+
+const readText = {
+
+  intro:
+    "Welcome to the Research Center. " +
+    "There is a lot of weather information online. " +
+    "How do you know what to trust? " +
+    "Start with a question. Find information that helps " +
+    "answer it, then compare what you find with another source.",
+
+  discus:
+    "Discus is South Carolina's virtual library. " +
+    "You can use Britannica to understand new science concepts. " +
+    "Explora helps you find magazine articles. " +
+    "Science Reference Source and Science Online help you explore science. " +
+    "Ask your librarian if you need help logging in. " +
+    "You can also read the free articles on this page.",
+
+  search:
+    "Pick out the most important words in your question. " +
+    "Use AND to find both ideas. " +
+    "Use OR to find either idea. " +
+    "Use NOT to leave out an idea. " +
+    "Quotation marks can keep words together as a phrase.",
+
+  evaluate:
+    "Check five things before using a source. " +
+    "Authority. Who wrote it? " +
+    "Currency. When was it written? " +
+    "Accuracy. What evidence supports it? " +
+    "Purpose. Why was it created? " +
+    "Corroboration. Can another trustworthy source " +
+    "confirm the information?"
+
+};
+
+/* Copy text */
+
+async function copyText(text) {
+
+  try {
+
+    await navigator.clipboard.writeText(text);
+    return true;
+
+  } catch(error) {
+
+    const area =
+      document.createElement("textarea");
+
+    area.value = text;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+
+    document.body.appendChild(area);
+    area.select();
+
+    let success = false;
+
+    try {
+      success = document.execCommand("copy");
+    } catch(error) {
+      success = false;
+    }
+
+    area.remove();
+
+    return success;
+  }
+}
+
+/* Article collection */
+
+const articles = [
+
+{
+  id: 1,
+  title: "Explainer: Winds and where they come from",
+  source: "Science News Explores",
+  type: "Magazine",
+  topic: "Weather basics",
+  icon: "💨",
+  style: "basics",
+  url: "https://www.snexplores.org/article/explainer-winds-and-where-they-come",
+  description: "Find out what makes air move and why winds blow in different directions.",
+  question: "How does moving air affect weather?",
+  keywords: "wind air pressure air movement temperature atmosphere"
+},
+
+{
+  id: 2,
+  title: "Explainer: Why a tornado forms",
+  source: "Science News Explores",
+  type: "Magazine",
+  topic: "Storms",
+  icon: "🌪️",
+  style: "storms",
+  url: "https://www.snexplores.org/article/explainer-why-tornado-forms",
+  description: "Explore the conditions that can lead to tornado formation.",
+  question: "What conditions might lead to a tornado?",
+  keywords: "tornado thunderstorms severe weather rotation funnel"
+},
+
+{
+  id: 3,
+  title: "Explainer: Hurricanes, cyclones and typhoons",
+  source: "Science News Explores",
+  type: "Magazine",
+  topic: "Storms",
+  icon: "🌀",
+  style: "storms",
+  url: "https://www.snexplores.org/article/explainer-hurricanes-cyclones-and-typhoons",
+  description: "Learn about rotating tropical storms and why they have different names around the world.",
+  question: "What conditions help tropical storms form?",
+  keywords: "hurricane typhoon cyclone warm ocean tropical weather"
+},
+
+{
+  id: 4,
+  title: "Supercell: It's the king of thunderstorms",
+  source: "Science News Explores",
+  type: "Magazine",
+  topic: "Storms",
+  icon: "⛈️",
+  style: "storms",
+  url: "https://www.snexplores.org/article/supercell-its-king-thunderstorms",
+  description: "Take a closer look at a powerful type of thunderstorm that can produce dangerous weather.",
+  question: "What makes a supercell different from other storms?",
+  keywords: "supercell thunderstorm wind rotation tornado hail"
+},
+
+{
+  id: 5,
+  title: "Predicting the Future: How Does a Weather Forecast Work?",
+  source: "Frontiers for Young Minds",
+  type: "Journal",
+  topic: "Technology",
+  icon: "📡",
+  style: "technology",
+  url: "https://kids.frontiersin.org/articles/10.3389/frym.2023.1185513",
+  description: "Learn how scientists use weather observations and computer models to make predictions.",
+  question: "Why do meteorologists need both data and computer models?",
+  keywords: "forecasting computers observations models prediction meteorology"
+},
+
+{
+  id: 6,
+  title: "How Are Earth's Ocean and Climate Connected?",
+  source: "NASA Kids Science",
+  type: "Government",
+  topic: "Oceans",
+  icon: "🌊",
+  style: "oceans",
+  url: "https://science.nasa.gov/kids/earth/how-are-earths-ocean-and-climate-connected/",
+  description: "Explore how the ocean absorbs and moves heat around Earth.",
+  question: "How can the ocean affect the climate of a region?",
+  keywords: "oceans climate heat circulation temperature currents"
+},
+
+{
+  id: 7,
+  title: "Air Masses",
+  source: "NOAA JetStream",
+  type: "Government",
+  topic: "Weather basics",
+  icon: "☁️",
+  style: "basics",
+  url: "https://www.noaa.gov/jetstream/synoptic/air-masses",
+  description: "Learn how air masses gain their temperature and moisture characteristics and what happens when they meet.",
+  question: "Why might our weather change when a new air mass arrives?",
+  keywords: "air mass fronts warm cold humidity temperature"
+},
+
+{
+  id: 8,
+  title: "How to Read Surface Weather Maps",
+  source: "NOAA JetStream",
+  type: "Government",
+  topic: "Technology",
+  icon: "🗺️",
+  style: "technology",
+  url: "https://www.noaa.gov/jetstream/wxmaps",
+  description: "Explore the symbols meteorologists use to show fronts and weather systems on maps.",
+  question: "Which symbols should you use on your forecast map?",
+  keywords: "maps fronts pressure weather symbols forecast"
+},
+
+{
+  id: 9,
+  title: "The Jet Stream",
+  source: "NOAA JetStream",
+  type: "Government",
+  topic: "Oceans",
+  icon: "🌎",
+  style: "oceans",
+  url: "https://www.noaa.gov/jetstream/global/jet-stream",
+  description: "Discover how fast-moving air high in the atmosphere helps move weather systems around Earth.",
+  question: "How do global wind patterns influence local weather?",
+  keywords: "jet stream global winds circulation rotation atmosphere"
+},
+
+{
+  id: 10,
+  title: "Weather Systems and Patterns",
+  source: "NOAA Education",
+  type: "Government",
+  topic: "Weather basics",
+  icon: "🌤️",
+  style: "basics",
+  url: "https://www.noaa.gov/education/resource-collections/weather-atmosphere/weather-systems-patterns",
+  description: "Explore how air masses, fronts, and larger weather patterns are connected.",
+  question: "How can you explain a change in weather using air masses and fronts?",
+  keywords: "weather systems patterns air masses fronts pressure wind"
+}
+
+];
+
+let articleTopic = "All";
+
+let saved = [];
+
+try {
+
+  const data = JSON.parse(
+    retrieve("weatherResearchSaved","[]")
+  );
+
+  saved = Array.isArray(data)
+    ? data.filter(id =>
+        articles.some(article => article.id === id)
+      )
+    : [];
+
+} catch(error) {
+  saved = [];
+}
+
+saved = [...new Set(saved)];
+
+function articleCard(article) {
+
+  const isSaved = saved.includes(article.id);
+
+  return `
+
+    <article class="article-card">
+
+      <div class="article-art ${article.style}"
+           aria-hidden="true">
+
+        ${article.icon}
+
+      </div>
+
+      <div class="article-content">
+
+        <span class="article-source">
+          ${escapeHTML(article.source)}
+        </span>
+
+        <h3>${escapeHTML(article.title)}</h3>
+
+        <div>
+
+          <span class="tag">
+            ${escapeHTML(article.type)}
+          </span>
+
+          <span class="tag">
+            Public website
+          </span>
+
+        </div>
+
+        <p>${escapeHTML(article.description)}</p>
+
+        <p class="article-question">
+
+          <strong>Think about:</strong>
+
+          ${escapeHTML(article.question)}
+
+        </p>
+
+        <div class="actions">
+
+          <a class="primary"
+             href="${escapeHTML(article.url)}"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            Read article ↗
+
+          </a>
+
+          <button data-listen-article="${article.id}"
+            aria-label="Listen to description of ${escapeHTML(article.title)}">
+
+            🔊 Listen
+
+          </button>
+
+          <button data-save="${article.id}"
+            aria-pressed="${isSaved}"
+            aria-label="Save ${escapeHTML(article.title)}">
+
+            ${isSaved ? "✓ Saved" : "🔖 Save"}
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </article>
+  `;
+}
+
+function renderArticles() {
+
+  const search = normalize(
+    $("articleSearch").value.trim()
+  );
+
+  const type = $("articleType").value;
+
+  const filtered = articles.filter(article => {
+
+    const searchText = normalize([
+      article.title,
+      article.source,
+      article.description,
+      article.question,
+      article.keywords,
+      article.topic
+    ].join(" "));
+
+    return (
+      articleTopic === "All" ||
+      article.topic === articleTopic
+    ) && (
+      type === "All" ||
+      article.type === type
+    ) && (
+      !search ||
+      search.split(/\s+/)
+        .every(word => searchText.includes(word))
+    );
+  });
+
+  $("articleCount").textContent =
+    "Showing " + filtered.length +
+    " of " + articles.length + " readings";
+
+  $("articleGrid").innerHTML =
+    filtered.length
+      ? filtered.map(articleCard).join("")
+      : `
+        <div class="panel"
+             style="grid-column:1/-1">
+
+          No articles found.
+          Try a different word or clear the filters.
+
+        </div>
+      `;
+}
+
+$("articleFilters").addEventListener(
+  "click",event => {
+
+    const button = event.target.closest(
+      "[data-topic]"
+    );
+
+    if(!button) return;
+
+    articleTopic = button.dataset.topic;
+
+    $("articleFilters")
+      .querySelectorAll("button")
+      .forEach(item => {
+
+        item.setAttribute(
+          "aria-pressed",
+          String(item === button)
+        );
+      });
+
+    renderArticles();
+  }
+);
+
+$("articleSearch").addEventListener(
+  "input",renderArticles
+);
+
+$("articleType").addEventListener(
+  "change",renderArticles
+);
+
+$("resetArticles").onclick = () => {
+
+  articleTopic = "All";
+
+  $("articleSearch").value = "";
+  $("articleType").value = "All";
+
+  $("articleFilters")
+    .querySelectorAll("button")
+    .forEach(button => {
+
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.topic === "All")
+      );
+    });
+
+  renderArticles();
+};
+
+/* Research shelf */
+
+function toggleSaved(id) {
+
+  if(saved.includes(id)) {
+    saved = saved.filter(item => item !== id);
+  } else {
+    saved.push(id);
+  }
+
+  store(
+    "weatherResearchSaved",
+    JSON.stringify(saved)
+  );
+
+  document.querySelectorAll("[data-save]")
+    .forEach(button => {
+
+      if(Number(button.dataset.save) === id) {
+
+        const on = saved.includes(id);
+
+        button.setAttribute(
+          "aria-pressed",String(on)
+        );
+
+        button.textContent =
+          on ? "✓ Saved" : "🔖 Save";
+      }
+    });
+
+  renderSaved();
+}
+
+function renderSaved() {
+
+  $("savedCount").textContent =
+    saved.length + " saved";
+
+  $("copySources").disabled = !saved.length;
+  $("clearSources").disabled = !saved.length;
+
+  if(!saved.length) {
+
+    $("savedList").innerHTML = `
+      <p class="small-print">
+        No sources saved yet.
+        Select Save on any article above.
+      </p>
+    `;
+
+    return;
+  }
+
+  $("savedList").innerHTML = saved.map(id => {
+
+    const article = articles.find(
+      item => item.id === id
+    );
+
+    if(!article) return "";
+
+    return `
+
+      <div class="saved-row">
+
+        <div>
+
+          <a href="${escapeHTML(article.url)}"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            <strong>
+              ${escapeHTML(article.title)}
+            </strong>
+
+          </a>
+
+          <p>${escapeHTML(article.source)}</p>
+
+        </div>
+
+        <button data-remove="${article.id}"
+          aria-label="Remove ${escapeHTML(article.title)}">
+
+          Remove
+
+        </button>
+
+      </div>
+    `;
+  }).join("");
+}
+
+$("copySources").onclick = async () => {
+
+  const text = saved.map(id =>
+    articles.find(article => article.id === id)
+  ).filter(Boolean).map(article =>
+    article.title + "\n" +
+    article.source + "\n" +
+    article.url
+  ).join("\n\n");
+
+  const copied = await copyText(text);
+
+  $("savedMessage").textContent = copied
+    ? "Source list copied. Paste it into your Inquiry Log."
+    : "Copying is unavailable. You can select the source text manually.";
+};
+
+$("clearSources").onclick = () => {
+
+  if(!confirm("Remove all saved articles?"))
+    return;
+
+  saved = [];
+
+  store(
+    "weatherResearchSaved",
+    JSON.stringify(saved)
+  );
+
+  renderArticles();
+  renderSaved();
+
+  $("savedMessage").textContent =
+    "Your saved source list is empty.";
+};
+
+/* Search builder */
+
+let currentQuery = "";
+
+function formatTerm(value) {
+
+  const clean = value.trim();
+
+  if(!clean) return "";
+
+  if(
+    $("exactPhrase").checked &&
+    /\s/.test(clean) &&
+    !(
+      clean.startsWith('"') &&
+      clean.endsWith('"')
+    )
+  ) {
+    return '"' + clean + '"';
+  }
+
+  return clean;
+}
+
+function buildSearch() {
+
+  const a = $("term1").value.trim();
+  const b = $("term2").value.trim();
+  const operator = $("operator").value;
+
+  $("circle1").textContent = a || "First idea";
+  $("circle2").textContent = b || "Second idea";
+
+  $("venn").dataset.mode = operator;
+
+  $("radar").classList.toggle(
+    "focused",
+    Boolean(a && b && operator === "AND")
+  );
+
+  if(!a && !b) {
+
+    currentQuery = "";
+
+    $("queryOutput").textContent =
+      "Enter at least one search term.";
+
+    $("copyQuery").disabled = true;
+    $("webSearch").disabled = true;
+
+    $("radarLabel").textContent =
+      "Try adding an important weather keyword.";
+
+    return;
+  }
+
+  if(a && b) {
+
+    currentQuery =
+      formatTerm(a) + " " +
+      operator + " " +
+      formatTerm(b);
+
+  } else {
+
+    currentQuery = formatTerm(a || b);
+  }
+
+  $("queryOutput").textContent = currentQuery;
+
+  $("copyQuery").disabled = false;
+  $("webSearch").disabled = false;
+
+  if(!a || !b) {
+
+    $("searchHelp").textContent =
+      "One keyword is a good start. Add another idea if your results are too broad.";
+
+    $("vennExplain").textContent =
+      "You are searching for one main idea.";
+
+    $("radarLabel").textContent =
+      "Your search focuses on one idea.";
+
+  } else if(operator === "AND") {
+
+    $("searchHelp").textContent =
+      "This search looks for both ideas. If you find too few results, remove or change one of the terms.";
+
+    $("vennExplain").textContent =
+      "AND looks for information where both ideas overlap.";
+
+    $("radarLabel").textContent =
+      "You narrowed your search to two connected ideas.";
+
+  } else if(operator === "OR") {
+
+    $("searchHelp").textContent =
+      "This search looks for either idea or both. It is useful when different words describe similar topics.";
+
+    $("vennExplain").textContent =
+      "OR includes either circle and the area where they overlap.";
+
+    $("radarLabel").textContent =
+      "Your search includes more possible results.";
+
+  } else {
+
+    $("searchHelp").textContent =
+      "This search leaves out the second idea. Be careful not to exclude useful information.";
+
+    $("vennExplain").textContent =
+      "NOT excludes results containing the second idea.";
+
+    $("radarLabel").textContent =
+      "Your search excludes a selected term.";
+  }
+}
+
+$("buildSearch").onclick = buildSearch;
+
+["term1","term2"].forEach(id => {
+
+  $(id).addEventListener("keydown",event => {
+
+    if(event.key === "Enter") {
+      buildSearch();
+    }
+  });
+
+  $(id).addEventListener("input",() => {
+
+    currentQuery = "";
+    $("copyQuery").disabled = true;
+    $("webSearch").disabled = true;
+
+    $("queryOutput").textContent =
+      "Select Build search to update your query.";
+  });
+});
+
+$("operator").onchange = buildSearch;
+$("exactPhrase").onchange = buildSearch;
+
+$("copyQuery").onclick = async () => {
+
+  if(!currentQuery) return;
+
+  const copied = await copyText(currentQuery);
+
+  $("searchHelp").textContent = copied
+    ? "Search copied. Paste it into a database search box."
+    : "Copying is unavailable. Select and copy the search manually.";
+};
+
+$("webSearch").onclick = () => {
+
+  if(!currentQuery) return;
+
+  const a = formatTerm($("term1").value);
+  const b = formatTerm($("term2").value);
+
+  let query = currentQuery;
+
+  if(a && b) {
+
+    const operator = $("operator").value;
+
+    if(operator === "AND") {
+      query = a + " " + b;
+    }
+
+    if(operator === "NOT") {
+      query = a + " -" + b;
+    }
+  }
+
+  window.open(
+    "https://www.google.com/search?q=" +
+    encodeURIComponent(query),
+    "_blank",
+    "noopener,noreferrer"
+  );
+};
+
+/* Source evaluation */
+
+let evaluation = {
+  sourceName: "",
+  evidence: "",
+  comparison: "",
+  reasoning: "",
+  decision: "",
+  checked: []
+};
+
+try {
+
+  const stored = JSON.parse(
+    retrieve("weatherSourceEvaluation","{}")
+  );
+
+  if(stored && typeof stored === "object") {
+
+    evaluation = {
+      ...evaluation,
+      ...stored
+    };
+  }
+
+} catch(error) {
+  console.warn("Unable to load saved evaluation.");
+}
+
+if(!Array.isArray(evaluation.checked)) {
+  evaluation.checked = [];
+}
+
+evaluation.checked =
+  [...new Set(evaluation.checked)]
+    .filter(n => Number.isInteger(n) && n >= 0 && n < 5);
+
+const evaluationFields = [
+  "sourceName",
+  "evidence",
+  "comparison",
+  "reasoning",
+  "decision"
+];
+
+evaluationFields.forEach(id => {
+
+  $(id).value = evaluation[id] || "";
+
+  $(id).addEventListener("input",() => {
+
+    evaluation[id] = $(id).value;
+    saveEvaluation();
+  });
+
+  $(id).addEventListener("change",() => {
+
+    evaluation[id] = $(id).value;
+    saveEvaluation();
+  });
+});
+
+function saveEvaluation() {
+
+  store(
+    "weatherSourceEvaluation",
+    JSON.stringify(evaluation)
+  );
+}
+
+function renderEvaluation() {
+
+  document.querySelectorAll("[data-check]")
+    .forEach(button => {
+
+      const id = Number(button.dataset.check);
+
+      const done = evaluation.checked.includes(id);
+
+      button.setAttribute(
+        "aria-pressed",String(done)
+      );
+
+      button.textContent = done
+        ? "✓ Reviewed"
+        : "Mark reviewed";
+
+      button.closest(".check")
+        .classList.toggle("complete",done);
+    });
+
+  const count = evaluation.checked.length;
+
+  $("evaluationProgress").value = count;
+
+  $("evaluationStatus").textContent =
+    count === 5
+      ? "All five checks reviewed. What is your decision?"
+      : count + " of 5 checks reviewed.";
+}
+
+$("copyEvaluation").onclick = async () => {
+
+  if(!$("sourceName").value.trim()) {
+
+    $("evaluationMessage").textContent =
+      "Enter the name of the source you are checking.";
+
+    $("sourceName").focus();
+
+    return;
+  }
+
+  const names = [
+    "Authority",
+    "Currency",
+    "Accuracy",
+    "Purpose",
+    "Corroboration"
+  ];
+
+  const reviewed = names.filter(
+    (_,i) => evaluation.checked.includes(i)
+  );
+
+  const text = [
+    "SOURCE EVALUATION",
+    "",
+    "Source: " + evaluation.sourceName,
+    "",
+    "Checks reviewed: " +
+      (reviewed.join(", ") || "None yet"),
+    "",
+    "What I learned: " + evaluation.evidence,
+    "",
+    "Comparison source: " + evaluation.comparison,
+    "",
+    "My reasoning: " + evaluation.reasoning,
+    "",
+    "My decision: " + evaluation.decision
+  ].join("\n");
+
+  const copied = await copyText(text);
+
+  $("evaluationMessage").textContent = copied
+    ? "Evaluation copied. Paste it into your Inquiry Log."
+    : "Copying is unavailable. Select your notes manually.";
+};
+
+$("resetEvaluation").onclick = () => {
+
+  if(!confirm(
+    "Clear this evaluation? Make sure you copied your notes first."
+  )) return;
+
+  evaluation = {
+    sourceName: "",
+    evidence: "",
+    comparison: "",
+    reasoning: "",
+    decision: "",
+    checked: []
+  };
+
+  evaluationFields.forEach(id => {
+    $(id).value = "";
+  });
+
+  saveEvaluation();
+  renderEvaluation();
+
+  $("evaluationMessage").textContent =
+    "Ready to check another source.";
+
+  $("sourceName").focus();
+};
+
+/* Practice activity */
+
+const practiceFeedback = {
+
+  A:
+    "Take another look. Source A makes a broad claim but does not provide evidence or identify a weather expert. Try checking that claim with a science source.",
+
+  B:
+    "Good choice. Source B identifies an author with relevant knowledge and provides scientific references. You should still check those references and compare the information with another trustworthy source.",
+
+  both:
+    "It is useful to compare different sources, but they do not always deserve equal trust. Source B provides a stronger starting point because it identifies relevant expertise and supporting references."
+
+};
+
+/* Page interactions */
+
+document.addEventListener(
+  "click",async event => {
+
+    const button = event.target.closest("button");
+
+    if(!button) return;
+
+    if(button.dataset.read) {
+
+      const text = readText[button.dataset.read];
+
+      if(text) speak(text);
+
+    } else if(button.dataset.copy !== undefined) {
+
+      const copied = await copyText(
+        button.dataset.copy
+      );
+
+      const original = button.textContent;
+
+      button.textContent = copied
+        ? "Copied!"
+        : "Try again";
+
+      setTimeout(() => {
+        button.textContent = original;
+      },1500);
+
+    } else if(button.dataset.listenArticle) {
+
+      const article = articles.find(
+        item => item.id ===
+          Number(button.dataset.listenArticle)
+      );
+
+      if(article) {
+
+        speak(
+          article.title + ". From " +
+          article.source + ". " +
+          article.description +
+          " Think about this question. " +
+          article.question
+        );
+      }
+
+    } else if(button.dataset.save) {
+
+      toggleSaved(Number(button.dataset.save));
+
+    } else if(button.dataset.remove) {
+
+      const id = Number(button.dataset.remove);
+
+      const index = saved.indexOf(id);
+
+      toggleSaved(id);
+
+      const remaining = $("savedList")
+        .querySelectorAll("[data-remove]");
+
+      if(remaining.length) {
+
+        remaining[
+          Math.min(index,remaining.length - 1)
+        ].focus();
+
+      } else {
+
+        $("savedTitle").setAttribute(
+          "tabindex","-1"
+        );
+
+        $("savedTitle").focus();
+      }
+
+    } else if(button.dataset.exampleA) {
+
+      $("term1").value = button.dataset.exampleA;
+      $("term2").value = button.dataset.exampleB;
+      $("operator").value = button.dataset.exampleOp;
+
+      buildSearch();
+
+    } else if(button.dataset.keyword) {
+
+      if(!$("term1").value.trim()) {
+
+        $("term1").value = button.dataset.keyword;
+
+      } else {
+
+        $("term2").value = button.dataset.keyword;
+      }
+
+      buildSearch();
+
+      $("search-builder").scrollIntoView({
+        behavior: document.body.classList.contains(
+          "no-motion"
+        ) || window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches ? "auto" : "smooth"
+      });
+
+      $("buildSearch").focus({
+        preventScroll: true
+      });
+
+    } else if(button.dataset.check !== undefined) {
+
+      const id = Number(button.dataset.check);
+
+      if(evaluation.checked.includes(id)) {
+
+        evaluation.checked =
+          evaluation.checked.filter(
+            item => item !== id
+          );
+
+      } else {
+
+        evaluation.checked.push(id);
+      }
+
+      saveEvaluation();
+      renderEvaluation();
+
+    } else if(button.dataset.answer) {
+
+      document.querySelectorAll("[data-answer]")
+        .forEach(item => {
+
+          item.setAttribute(
+            "aria-pressed",
+            String(item === button)
+          );
+        });
+
+      $("practiceFeedback").hidden = false;
+
+      $("practiceFeedback").textContent =
+        practiceFeedback[button.dataset.answer];
+    }
+  }
+);
+
+/* Initialize */
+
+renderArticles();
+renderSaved();
+renderEvaluation();
+
 </script>
+
 </body>
 </html>
