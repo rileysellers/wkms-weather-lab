@@ -1,99 +1,690 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="WKMS Weather Lab Station 06: interactive weather field van and forecast broadcast preparation.">
-<title>Field Station | WKMS Weather Lab</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weather Van | The Atmospheric Engine</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--sky:#081625;--road:#c7d4dc;--cyan:#8eeaff;--amber:#ffe59a;--red:#ff7180;--green:#8ff0d0;--white:#f8fbff;--soft:#d3e1e9;--muted:#91a9b7;--panel:#07131d}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(#07131f 0 42%,#0b1d2b 42% 55%,#101a22 55% 100%);color:var(--white);font-family:Arial,sans-serif;line-height:1.55;overflow-x:hidden}button,a{font:inherit}button:focus-visible,a:focus-visible{outline:4px solid var(--amber);outline-offset:4px}.skip{position:fixed;top:-90px;left:20px;z-index:99;background:var(--amber);color:#111;padding:10px 16px;font-weight:900}.skip:focus{top:0}
-.storm{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;background:linear-gradient(180deg,#06111d 0%,#0a2132 42%,#102838 63%,#111b22 100%)}
-.storm:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 14%,#78b7d329,transparent 23%),linear-gradient(115deg,transparent 0 42%,#bcefff0b 50%,transparent 58%);animation:winterdrift 18s ease-in-out infinite alternate}
-.storm:after{content:"";position:absolute;left:-10%;right:-10%;bottom:0;height:29%;background:linear-gradient(180deg,#344550 0 4%,#1b2931 5% 100%);clip-path:polygon(0 28%,13% 19%,26% 31%,42% 16%,57% 27%,73% 12%,87% 25%,100% 17%,100% 100%,0 100%)}
-.snowbank{position:absolute;left:-5%;right:-5%;bottom:-10%;height:22%;background:#536772;border-radius:48% 52% 0 0/18% 22% 0 0;box-shadow:0 -8px 30px #bcefff16;opacity:.78}
-.mountain{position:absolute;bottom:22%;width:0;height:0;border-left:260px solid transparent;border-right:260px solid transparent;border-bottom:330px solid #243c4b;opacity:.55}.m1{left:-90px}.m2{right:-120px;transform:scale(.84)}
-.mountain:after{content:"";position:absolute;left:-115px;top:132px;width:0;height:0;border-left:115px solid transparent;border-right:115px solid transparent;border-bottom:145px solid #718b99;transform:rotate(180deg);opacity:.7}
-.snow{position:absolute;inset:-100px;z-index:3}
-.flake{position:absolute;top:-10%;color:#dff7ff;text-shadow:0 0 7px #bcefff77;font-size:18px;opacity:.7;animation:snowfall linear infinite}
-.f1{left:5%;animation-duration:8s}.f2{left:14%;font-size:10px;animation-duration:12s;animation-delay:-5s}.f3{left:23%;font-size:25px;animation-duration:10s;animation-delay:-2s}.f4{left:33%;font-size:13px;animation-duration:7s;animation-delay:-4s}.f5{left:43%;font-size:20px;animation-duration:13s;animation-delay:-8s}.f6{left:54%;font-size:11px;animation-duration:9s;animation-delay:-3s}.f7{left:64%;font-size:27px;animation-duration:11s;animation-delay:-7s}.f8{left:73%;font-size:14px;animation-duration:8s;animation-delay:-1s}.f9{left:84%;font-size:22px;animation-duration:14s;animation-delay:-6s}.f10{left:94%;font-size:12px;animation-duration:9s;animation-delay:-4s}
-.gust{position:absolute;left:-30%;width:160%;height:90px;background:repeating-linear-gradient(170deg,transparent 0 35px,#dff7ff0d 36px 39px,transparent 40px 70px);animation:gust 5s linear infinite}.g1{top:20%}.g2{top:48%;animation-delay:-2s}
-@keyframes snowfall{to{transform:translate(80px,125vh) rotate(360deg)}}@keyframes gust{to{transform:translateX(120px)}}@keyframes winterdrift{from{transform:translateX(-3%) translateY(0)}to{transform:translateX(5%) translateY(2%)}}@keyframes beacon{50%{box-shadow:0 0 35px 14px #ffe59a88}}@keyframes scan{to{transform:rotate(360deg)}}
-.wrap{position:relative;z-index:2;width:min(1420px,100%);margin:auto;padding:24px clamp(18px,4vw,70px) 70px}.top{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #ffffff25;padding-bottom:14px}.crumb{color:var(--cyan);font-size:.7rem;font-weight:900;letter-spacing:1.5px}.crumb a{text-decoration:none}.controls{display:flex;gap:8px}.controls button{padding:9px 12px;background:#07131dcc;border:1px solid #70e7ff55;color:white;border-radius:7px;font-weight:800}
-.hero{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:center;min-height:650px}.eyebrow,.code{color:#a9efff;font-size:.68rem;font-weight:900;letter-spacing:2.5px}.hero h1{font-size:clamp(4rem,8vw,7.5rem);line-height:.82;letter-spacing:-5px;margin:10px 0 20px}.hero h1 span{color:var(--amber)}.hero p{color:#f7fbff;font-size:1.12rem;max-width:650px;text-shadow:0 2px 7px #000}.hero>div:first-child{position:relative;padding:30px;border:1px solid #9ee8ff55;border-radius:18px;background:linear-gradient(135deg,rgba(2,10,18,.97),rgba(5,24,37,.94));box-shadow:0 24px 60px #0006;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}.tag{display:inline-block;color:var(--red);border:1px solid #ff536455;background:#ff53640b;border-radius:999px;padding:6px 10px;font:900 .67rem "Courier New";letter-spacing:1px}
-.scene{position:relative;min-height:480px}.road{position:absolute;left:-10%;right:-10%;bottom:25px;height:155px;background:linear-gradient(#b7c6ce 0 18%,#35434d 19% 100%);clip-path:polygon(10% 35%,90% 35%,100% 100%,0 100%);box-shadow:0 -9px 0 #edf6f8}.road:after{content:"";position:absolute;left:15%;right:15%;top:68%;height:5px;background:repeating-linear-gradient(90deg,#ffd166 0 70px,transparent 70px 120px)}.van{position:absolute;width:min(620px,94%);height:255px;left:50%;bottom:90px;transform:translateX(-50%);background:linear-gradient(165deg,#f5fafc,#b8c9d3);border:6px solid #17242c;border-radius:32px 55px 16px 16px;box-shadow:0 30px 40px #0009}.van:before{content:"WKMS  WEATHER  FIELD  UNIT";position:absolute;left:28px;top:115px;color:#17242c;font-weight:1000;font-size:clamp(.8rem,2vw,1.25rem);letter-spacing:2px}.van:after{content:"";position:absolute;left:18px;right:20px;top:-13px;height:28px;background:#f4fbfd;border-radius:70% 55% 35% 45%;box-shadow:0 5px 8px #b9d3df66;z-index:3}.snow-tire{position:absolute;bottom:-45px;width:100%;height:18px;background:#eef7f9;border-radius:50%;filter:blur(2px);opacity:.8}
-.windshield{position:absolute;right:25px;top:20px;width:155px;height:78px;clip-path:polygon(15% 0,100% 0,100% 100%,0 100%);background:linear-gradient(135deg,#17394a,#07131c);border:3px solid #17242c}.door{position:absolute;right:36px;top:106px;width:120px;height:115px;border:3px solid #56666f}.stripe{position:absolute;left:0;right:0;top:92px;height:16px;background:var(--cyan)}.wheel{position:absolute;width:78px;height:78px;bottom:-40px;border:16px solid #0b0d0f;border-radius:50%;background:#71808a}.w1{left:80px}.w2{right:80px}.mast{position:absolute;left:160px;top:-115px;width:8px;height:120px;background:#8999a3}.dish{position:absolute;left:116px;top:-148px;width:95px;height:48px;border-radius:0 0 90px 90px;background:#d7e0e5;transform:rotate(-8deg)}.beacon{position:absolute;left:250px;top:-20px;width:30px;height:18px;border-radius:15px 15px 3px 3px;background:var(--amber);animation:beacon 1.4s infinite}.radar{position:absolute;right:40px;top:-105px;width:90px;height:90px;border:2px solid var(--green);border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 20%,#68efae28 21% 22%),conic-gradient(#68efae66,transparent 45deg)}.radar:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#68efae77,transparent 35deg);animation:scan 3s linear infinite}
-.nav{display:flex;gap:9px;flex-wrap:wrap;margin:5px 0 55px}.nav a{color:var(--cyan);border:1px solid #70e7ff45;background:#06121ccc;padding:8px 12px;border-radius:999px;text-decoration:none;font-size:.68rem;font-weight:900}
-.head{margin:70px 0 25px}.head h2{font-size:clamp(2rem,4vw,3.3rem);margin:5px 0}.head p{max-width:850px;color:#b9cbd5;margin:0}
-.van-interior{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;padding:25px;border:1px solid #70e7ff44;border-radius:18px;background:#04101af7}.console{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gear{padding:18px;border:1px solid #ffffff1c;border-radius:10px;background:#071925;color:white;text-align:left;cursor:pointer;min-height:145px}.gear:hover,.gear.active{border-color:var(--amber);background:#ffd16610}.gear b{display:block;color:var(--cyan);margin-bottom:8px}.gear small{color:#b9cbd5}.monitor{padding:25px;border:8px solid #1b2a33;border-radius:10px;background:#02090e;min-height:350px}.monitor .status{color:var(--green);font:900 .65rem "Courier New";letter-spacing:1px}.monitor h3{font-size:2rem;margin:18px 0 8px}.monitor p{color:var(--soft)}.note{margin-top:20px;padding:16px;border-left:4px solid var(--amber);background:#ffd1660b}.note strong{display:block;color:var(--amber);font:900 .68rem "Courier New"}
-.forecast{display:grid;grid-template-columns:1fr 1fr;gap:20px}.map-board{min-height:430px;padding:25px;border:10px solid #28353d;background:linear-gradient(145deg,#12364a,#07131d);position:relative;overflow:hidden}.map-board:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#70e7ff18 1px,transparent 1px),linear-gradient(90deg,#70e7ff18 1px,transparent 1px);background-size:35px 35px}.map-state{position:absolute;left:50%;top:48%;width:240px;height:190px;transform:translate(-50%,-50%) rotate(-5deg);clip-path:polygon(7% 10%,72% 4%,98% 43%,78% 92%,42% 100%,18% 72%,0 42%);background:#70e7ff13;border:2px solid var(--cyan)}.front{position:absolute;left:12%;right:10%;top:50%;height:5px;background:var(--red);transform:rotate(-12deg)}.front:after{content:"●  ●  ●  ●  ●  ●";position:absolute;top:-19px;color:var(--red);font-size:22px;letter-spacing:13px}.script{padding:28px;border:1px solid #ffd16655;border-radius:12px;background:#06121bf7}.script h3{font-size:1.8rem;margin-top:0}.script-step{padding:13px 0;border-top:1px solid #ffffff18}.script-step strong{display:block;color:var(--amber)}.script-step span{color:var(--soft);font-size:.88rem}
-.onair{padding:28px;border:1px solid #ff536455;border-radius:18px;background:#07121cf7}.onair-top{display:flex;justify-content:space-between;gap:15px;align-items:center}.light{display:inline-flex;gap:8px;align-items:center;color:#ff9ba4;font-weight:900}.light:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 15px var(--red)}.broadcast-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.check{padding:17px;border:1px solid #ffffff20;border-radius:8px;background:#ffffff08}.check input{width:20px;height:20px;accent-color:var(--green)}.check label{display:block;margin-top:7px;font-weight:800}.broadcast-status{margin-top:17px;padding:13px;background:#02090e;color:var(--green);font:900 .72rem "Courier New"}
-.rule{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin-top:65px;padding:27px;border:1px solid #ffd16655;border-radius:14px;background:#ffd1660d}.num{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:var(--amber);color:#07131e;font-weight:900}.rule small{color:var(--amber);font-weight:900}.rule h2{margin:3px 0}.rule p{margin:0;color:#b9cbd5}.return{text-align:center;margin-top:55px}.return a{display:inline-block;background:var(--cyan);color:#00131f;padding:12px 18px;border-radius:7px;text-decoration:none;font-weight:900}footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:50px;border-top:1px solid #ffffff18;padding-top:20px;color:#7895a6;font-size:.65rem;font-weight:800}
-body.reading{font-size:118%}body.reading .storm{display:none}body.paused *,body.paused *:before,body.paused *:after{animation-play-state:paused!important}
-@media(max-width:1000px){.hero,.van-interior,.forecast{grid-template-columns:1fr}.broadcast-grid{grid-template-columns:1fr 1fr}.scene{min-height:500px}}@media(max-width:650px){.wrap{padding:18px 16px 50px}.hero h1{font-size:clamp(3.5rem,17vw,5rem);letter-spacing:-3px}.console,.broadcast-grid{grid-template-columns:1fr}.van{height:220px}.van:before{font-size:.68rem}.windshield{width:105px}.wheel{width:65px;height:65px}.controls{width:100%}.controls button{flex:1}.rule{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important}}
-
-.hero>div:first-child{background:linear-gradient(135deg,rgba(2,9,16,.98),rgba(5,23,35,.96));border-color:#9ee8ff55;box-shadow:0 25px 65px #000b}
-.hero p{color:#f6fbfe;text-shadow:none}
-.head p,.monitor p,.script-step span,.rule p{color:#c8d7df}
-.van-interior,.script,.onair{box-shadow:0 22px 55px #0008}
+:root{
+  --bg:#10252c;--panel:#1d3740;--text:#f5f9f4;
+  --muted:#c4d8d5;--accent:#bbdfb5;--gold:#ffda85;--border:#54716d
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Atkinson Hyperlegible",Arial,sans-serif;line-height:1.6}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2}
+a{color:var(--accent)}
+button,input,textarea,select{font:inherit}
+button{
+  cursor:pointer;padding:10px 14px;min-height:44px;border-radius:9px;
+  border:1px solid var(--border);background:var(--panel);color:var(--text);font-weight:700
+}
+button:hover{border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--accent);color:#10252c}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+[hidden]{display:none!important}
+.skip{position:fixed;top:-100px;left:12px;padding:12px;background:var(--gold);color:#000;z-index:100}
+.skip:focus{top:12px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px max(16px,calc((100vw - 1200px)/2));border-bottom:1px solid var(--border)}
+header a{font-weight:700;text-decoration:none}
+.controls,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.controls button{font-size:.82rem}
+main{width:min(1200px,100% - 32px);margin:auto}
+section{margin:35px 0}
+.eyebrow{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--accent)}
+h1{font-size:clamp(3rem,8vw,5.8rem);letter-spacing:-2px;margin:12px 0}
+h1 span{color:var(--accent)}
+.hero{padding:20px 0}
+.hero p{max-width:70ch;color:var(--muted)}
+.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 16px;border-radius:8px;text-decoration:none;font-weight:700}
+.primary{background:var(--accent);color:#10252c}
+.secondary{border:1px solid var(--border);color:var(--text)}
+.van-scene{position:relative;border:1px solid var(--border);border-radius:20px;overflow:hidden;background:#315666;aspect-ratio:16/8}
+.van-scene svg{display:block;width:100%;height:100%}
+.hotspot{
+  position:absolute;transform:translate(-50%,-50%);
+  padding:10px;background:#10252ce8;border:1px solid #c8e5be;
+  font-size:clamp(.7rem,1.3vw,1rem)
+}
+.hotspot:hover{transform:translate(-50%,-50%) scale(1.05)}
+.rotor{animation:rotate 5s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.signal{animation:signal 3s ease-in-out infinite}
+@keyframes signal{50%{opacity:.2}}
+.panel{padding:clamp(16px,4vw,28px);background:var(--panel);border:1px solid var(--border);border-radius:15px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.card{padding:18px;background:var(--panel);border:1px solid var(--border);border-radius:12px;display:flex;flex-direction:column}
+.card .icon{font-size:2rem}
+.card h3{margin:12px 0}
+.card p{font-size:.92rem;color:var(--muted);flex:1}
+.card button,.card a{margin-top:auto}
+.small,.intro{color:var(--muted)}
+.small{font-size:.85rem}
+label{display:block;font-weight:700;margin-bottom:6px}
+input,select,textarea{
+  width:100%;min-height:46px;padding:12px;border:1px solid var(--border);
+  border-radius:8px;background:var(--bg);color:var(--text)
+}
+textarea{min-height:110px;resize:vertical}
+.field{margin:15px 0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.full{grid-column:1/-1}
+.check{display:flex;align-items:flex-start;gap:10px;border-bottom:1px solid var(--border);padding:12px 0;font-weight:400}
+.check input{width:22px;min-height:22px;flex-shrink:0}
+.note{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:15px;margin:12px 0;overflow-wrap:anywhere}
+.note p{white-space:pre-wrap}
+.safety{border-left:4px solid var(--gold);background:var(--bg);padding:15px;margin:20px 0;border-radius:6px}
+dialog{color:var(--text);background:var(--panel);border:1px solid var(--accent);border-radius:16px;padding:22px;width:min(650px,calc(100% - 24px));max-height:90vh;overflow:auto}
+dialog::backdrop{background:#000b}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+footer{border-top:1px solid var(--border);padding:25px 0;color:var(--muted);font-size:.85rem}
+body.high-contrast{--bg:#000;--panel:#111;--text:#fff;--muted:#fff;--accent:#ffff66;--gold:#ffff66;--border:#fff}
+body.simple .van-scene,body.high-contrast .van-scene{display:none}
+body.no-motion *,body.simple *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.grid,.fields{grid-template-columns:1fr}.van-scene{aspect-ratio:4/3}.hotspot{padding:5px;font-size:.65rem}}
 </style>
 </head>
-<body>
-<a class="skip" href="#main">Skip to main content</a>
-<div class="storm" aria-hidden="true"><div class="mountain m1"></div><div class="mountain m2"></div><div class="gust g1"></div><div class="gust g2"></div><div class="snow"><i class="flake f1">✦</i><i class="flake f2">●</i><i class="flake f3">❄</i><i class="flake f4">✦</i><i class="flake f5">❄</i><i class="flake f6">●</i><i class="flake f7">❄</i><i class="flake f8">✦</i><i class="flake f9">❄</i><i class="flake f10">●</i></div><div class="snowbank"></div></div>
-<main class="wrap" id="main">
-<nav class="top"><div class="crumb"><a href="index.html">WKMS WEATHER LAB</a> / STATION 06 / FIELD STATION</div><div class="controls"><button id="reading">Aa Reading Mode</button><button id="motion">Pause Motion</button></div></nav>
 
-<header class="hero">
-<div><div class="eyebrow">STATION 06 // WEATHER FIELD UNIT</div><h1>FIELD<br><span>STATION</span></h1><p>Your investigation is leaving the lab and heading into the field. Load the mobile weather unit, prepare your map, rehearse your evidence, and deliver a forecast built from the weather event and season you investigated.</p><span class="tag">FIELD TEAM // DEPLOYMENT AUTHORIZED</span></div>
-<div class="scene" aria-label="Illustrated WKMS weather field van in a snowy background"><div class="road"></div><div class="van"><div class="mast"></div><div class="dish"></div><div class="beacon"></div><div class="radar"></div><div class="stripe"></div><div class="windshield"></div><div class="door"></div><div class="wheel w1"></div><div class="wheel w2"></div><div class="snow-tire"></div></div></div>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <a href="index.html">← Explore the Library</a>
+  <div class="controls">
+    <button id="smaller" aria-label="Decrease text size">A−</button>
+    <button id="normal" aria-label="Reset text size">A</button>
+    <button id="larger" aria-label="Increase text size">A+</button>
+    <button id="contrast" aria-pressed="false">High contrast</button>
+    <button id="motion" aria-pressed="false">Pause motion</button>
+    <button id="simple" aria-pressed="false">Simple view</button>
+    <button id="stop">Stop audio</button>
+  </div>
 </header>
 
-<nav class="nav"><a href="#van">ENTER THE VAN</a><a href="#forecast">FORECAST BOARD</a><a href="#broadcast">GO ON AIR</a></nav>
+<main id="main" tabindex="-1">
 
-<section id="van"><div class="head"><div class="code">MOBILE UNIT // EQUIPMENT CONSOLE</div><h2>Climb Inside the Field Van</h2><p>The snowy scene is this station's backdrop; your investigation can focus on any weather event or season. Select the field equipment to see how each piece supports an evidence-based forecast.</p></div>
-<div class="van-interior"><div class="console">
-<button type="button" class="gear active" data-gear="radar" aria-pressed="true" onclick="showGear('radar',this)"><b>RADAR DISPLAY</b><small>Examine precipitation patterns and movement.</small></button>
-<button type="button" class="gear" data-gear="map" aria-pressed="false" onclick="showGear('map',this)"><b>FORECAST MAP</b><small>Show the weather story visually.</small></button>
-<button type="button" class="gear" data-gear="log" aria-pressed="false" onclick="showGear('log',this)"><b>INQUIRY LOG</b><small>Bring the evidence trail with you.</small></button>
-<button type="button" class="gear" data-gear="script" aria-pressed="false" onclick="showGear('script',this)"><b>BROADCAST SCRIPT</b><small>Turn research into an explanation.</small></button>
-</div><div class="monitor"><div class="status">FIELD CONSOLE // ACTIVE</div><h3 id="gearName">Radar Display</h3><p id="gearText">Use radar evidence when it helps answer your question about where precipitation is occurring, how intense it is, or where it is moving. Explain what that pattern contributes to your forecast.</p><div class="note"><strong>FIELD QUESTION</strong><span id="gearPrompt">What does the radar pattern show, and what can you reasonably conclude from that evidence?</span></div></div></div></section>
+<section class="hero">
+  <div class="eyebrow">Field Toolkit</div>
+  <h1>Weather <span>Van</span></h1>
+  <p>
+    Weather science happens beyond the classroom.
+    Meteorologists use instruments, technology,
+    observations, and information from people
+    around the world to understand the atmosphere.
+  </p>
+  <p>
+    Open the van's compartments to discover
+    tools you can use for your own investigation.
+  </p>
+  <button id="listenIntro">🔊 Listen</button>
+</section>
 
-<section id="forecast"><div class="head"><div class="code">FORECAST DESK // BUILD THE VISUAL STORY</div><h2>Set the Weather Map</h2><p>Your map is part of the evidence you communicate. Use the map to show the atmospheric evidence your audience needs to understand your chosen weather event. Your map should match the season, location, and weather conditions you investigated.</p></div>
-<div class="forecast"><div class="map-board" aria-label="Simulated forecast map"><div class="map-state"></div><div class="front"></div><div style="position:absolute;left:34%;top:28%;width:190px;height:110px;border-radius:50%;background:radial-gradient(ellipse,#dff8ff99,#8eeaff33 55%,transparent 72%);filter:blur(4px);transform:rotate(-18deg)"></div><div style="position:absolute;left:41%;top:36%;font:900 .72rem Courier New;color:#fff;letter-spacing:1px">WEATHER SYSTEM</div></div>
-<div class="script"><h3>Broadcast Run of Show</h3><div class="script-step"><strong>01 // OPEN</strong><span>Introduce the location, season, and weather situation you investigated.</span></div><div class="script-step"><strong>02 // SHOW THE MAP</strong><span>Point out the atmospheric features your audience needs to understand.</span></div><div class="script-step"><strong>03 // EXPLAIN THE EVIDENCE</strong><span>Connect your researched evidence to the weather pattern and forecast.</span></div><div class="script-step"><strong>04 // FORECAST</strong><span>Explain what conditions you expect and why your evidence supports that conclusion.</span></div><div class="script-step"><strong>05 // SAFETY / IMPACT</strong><span>When appropriate, explain relevant hazards, impacts, or preparedness information supported by your research.</span></div><div class="script-step"><strong>06 // SOURCES</strong><span>Submit the typed script with the required references alongside your Inquiry Log and reflection.</span></div></div></div></section>
+<div class="van-scene">
 
-<section id="broadcast"><div class="head"><div class="code">FIELD CAMERA // FINAL READINESS CHECK</div><h2>Ready to Go On Air?</h2><p>Complete the field check before performing the forecast. The presentation is the visible end of the investigation; your map, script, references, Inquiry Log, and reflection show the research behind it.</p></div>
-<div class="onair"><div class="onair-top"><div><div class="code">WKMS LIVE TRUCK // CAMERA 1</div><h3>Broadcast Readiness</h3></div><span class="light">LIVE // STANDBY</span></div>
-<div class="broadcast-grid">
-<div class="check"><input id="c1" type="checkbox"><label for="c1">Map supports my explanation</label></div>
-<div class="check"><input id="c2" type="checkbox"><label for="c2">Typed script is complete</label></div>
-<div class="check"><input id="c3" type="checkbox"><label for="c3">References are included</label></div>
-<div class="check"><input id="c4" type="checkbox"><label for="c4">Inquiry Log is ready</label></div>
-<div class="check"><input id="c5" type="checkbox"><label for="c5">Final reflection is ready</label></div>
-<div class="check"><input id="c6" type="checkbox"><label for="c6">I rehearsed my forecast</label></div>
-</div><div class="broadcast-status" id="status" aria-live="polite">FIELD STATUS // 0 OF 6 CHECKS COMPLETE</div></div></section>
+  <svg viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x2="0" y2="1">
+        <stop stop-color="#19364e"/>
+        <stop offset="1" stop-color="#8eafb1"/>
+      </linearGradient>
+    </defs>
 
-<aside class="rule"><div class="num">06</div><div><small>METEOROLOGIST'S FIELD RULE</small><h2>Don't just tell the forecast. Show how you know.</h2><p>Your audience should be able to follow the evidence from the weather map and research to the explanation you give on air.</p></div></aside>
-<div class="return"><a href="index.html">← RETURN TO WEATHER LAB</a></div>
-<footer><span>WKMS WEATHER LAB</span><span>STATION 06 // WEATHER FIELD UNIT</span><span>FIELD STATION</span></footer>
+    <rect width="1000" height="500" fill="url(#sky)"/>
+    <circle cx="865" cy="80" r="43" fill="#ffda85"/>
+
+    <path d="M0 285 L130 170 L220 250 L390 145 L520 245 L670 180 L830 255 L1000 170 V420 H0Z" fill="#42666d"/>
+    <path d="M0 320 Q200 270 400 320 T800 320 T1000 320 V500 H0Z" fill="#567763"/>
+    <rect y="388" width="1000" height="112" fill="#46575a"/>
+    <path d="M0 470 H1000" stroke="#ffda85" stroke-width="3" stroke-dasharray="35 25"/>
+
+    <!-- Main van body -->
+    <rect x="100" y="218" width="585" height="170" rx="24" fill="#e0e7dd" stroke="#fff" stroke-width="3"/>
+    <path d="M685 237 H790 L876 315 V388 H685Z" fill="#e0e7dd" stroke="#fff" stroke-width="3"/>
+    <path d="M706 251 H780 L841 308 H706Z" fill="#284e62"/>
+    <rect x="709" y="325" width="53" height="8" rx="4" fill="#7e9195"/>
+    <rect x="122" y="242" width="545" height="37" rx="4" fill="#315c68"/>
+    <text x="394" y="267" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="bold" font-size="21">THE WEATHER LAB</text>
+
+    <!-- Storage compartments -->
+    <g fill="#a4bab9" stroke="#54716d" stroke-width="2">
+      <rect x="127" y="289" width="168" height="78" rx="6"/>
+      <rect x="307" y="289" width="168" height="78" rx="6"/>
+      <rect x="487" y="289" width="168" height="78" rx="6"/>
+    </g>
+
+    <g stroke="#35565e" stroke-width="4">
+      <path d="M180 300 H240 M360 300 H420 M540 300 H600"/>
+    </g>
+
+    <circle cx="235" cy="390" r="42" fill="#122329"/>
+    <circle cx="235" cy="390" r="18" fill="#9fadb0"/>
+    <circle cx="770" cy="390" r="42" fill="#122329"/>
+    <circle cx="770" cy="390" r="18" fill="#9fadb0"/>
+
+    <!-- Anemometer -->
+    <path d="M185 218 V98" stroke="#dce7e3" stroke-width="7"/>
+    <g transform="translate(185 95)">
+      <g class="rotor">
+        <path d="M-37 0 H37 M0 -37 V37" stroke="#e0ebe6" stroke-width="4"/>
+        <circle cx="-37" r="10" fill="#e0ebe6"/>
+        <circle cx="37" r="10" fill="#e0ebe6"/>
+        <circle cy="-37" r="10" fill="#e0ebe6"/>
+        <circle cy="37" r="10" fill="#e0ebe6"/>
+      </g>
+    </g>
+
+    <!-- Satellite dish -->
+    <g transform="translate(535 192)">
+      <path d="M0 25 V-28" stroke="#dce7e3" stroke-width="7"/>
+      <path d="M-58 -40 Q0 45 58 -40Z" fill="#b7cece" stroke="#e3f1ed" stroke-width="3"/>
+      <path d="M0 -8 L28 -63" stroke="#e3f1ed" stroke-width="5"/>
+      <circle cx="28" cy="-63" r="6" fill="#ffda85"/>
+      <g class="signal" fill="none" stroke="#c0eddb" stroke-width="3">
+        <path d="M30 -82 Q60 -80 65 -49"/>
+        <path d="M29 -98 Q78 -98 84 -48"/>
+      </g>
+    </g>
+
+    <!-- Field equipment -->
+    <rect x="900" y="347" width="65" height="45" rx="5" fill="#b6a887" stroke="#e5d8b9" stroke-width="2"/>
+    <path d="M920 347 V333 H946 V347" fill="none" stroke="#e5d8b9" stroke-width="4"/>
+    <rect x="85" y="382" width="65" height="47" rx="5" fill="#7f9984" stroke="#c2d8bf" stroke-width="2"/>
+  </svg>
+
+  <button class="hotspot" style="left:21%;top:65%" data-area="instruments">Weather instruments</button>
+  <button class="hotspot" style="left:39%;top:65%" data-area="equipment">Project equipment</button>
+  <button class="hotspot" style="left:57%;top:65%" data-area="digital">Digital tools</button>
+  <button class="hotspot" style="left:55%;top:24%" data-area="community">Local experts</button>
+  <button class="hotspot" style="left:78%;top:68%" data-area="observations">Field observations</button>
+
+</div>
+
+<p class="small" style="text-align:center">
+  Select a compartment or use the directory below.
+</p>
+
+<section>
+  <h2>What's inside the van?</h2>
+  <div id="compartments" class="grid"></div>
+</section>
+
+<!-- WEATHER INSTRUMENTS -->
+
+<section id="instruments">
+  <div class="eyebrow">Scientific equipment</div>
+  <h2>What do meteorologists use?</h2>
+  <p class="intro">
+    Different instruments help scientists
+    measure different parts of the atmosphere.
+    Select a tool to learn what it does.
+  </p>
+  <div id="instrumentGrid" class="grid"></div>
+</section>
+
+<!-- PROJECT EQUIPMENT -->
+
+<section id="equipment" class="panel">
+  <h2>Pack for your weather broadcast</h2>
+  <p>
+    You do not need expensive equipment to create
+    a clear and interesting weather forecast.
+    Check with your teacher or librarian about
+    available school technology.
+  </p>
+
+  <div id="equipmentList"></div>
+
+  <p id="equipmentStatus" class="small" role="status"></p>
+
+  <p class="small">
+    This is a suggested equipment list,
+    not an inventory of equipment confirmed at WKMS.
+  </p>
+</section>
+
+<!-- DIGITAL TOOLS -->
+
+<section id="digital">
+  <h2>Build your weather broadcast</h2>
+  <p class="intro">
+    Choose a tool that helps you communicate
+    your findings clearly. Use school-approved
+    accounts and follow your teacher's directions.
+  </p>
+  <div id="digitalGrid" class="grid"></div>
+</section>
+
+<!-- FIELD OBSERVATION NOTEBOOK -->
+
+<section id="observations" class="panel">
+  <h2>My field observations</h2>
+  <p>
+    Observe ordinary weather conditions from a
+    safe location. Record what you notice,
+    when you noticed it, and how you know.
+  </p>
+
+  <div class="safety">
+    <strong>Observe safely.</strong>
+    <p>
+      Never go outside to observe lightning,
+      tornadoes, flooding or other dangerous weather.
+      Use official weather data and imagery
+      during severe weather.
+    </p>
+  </div>
+
+  <form id="observationForm">
+
+    <div class="fields">
+      <div class="field">
+        <label for="place">General location</label>
+        <input id="place" placeholder="School grounds, Lexington..." required>
+      </div>
+      <div class="field">
+        <label for="date">Date and time</label>
+        <input id="date" placeholder="November 30, 10:00 AM" required>
+      </div>
+      <div class="field">
+        <label for="clouds">Cloud cover</label>
+        <select id="clouds">
+          <option>Not recorded</option>
+          <option>Clear</option>
+          <option>Partly cloudy</option>
+          <option>Mostly cloudy</option>
+          <option>Overcast</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="precipitation">Precipitation</label>
+        <select id="precipitation">
+          <option>Not recorded</option>
+          <option>None</option>
+          <option>Rain</option>
+          <option>Snow</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="temperature">Temperature and units, if measured</label>
+        <input id="temperature" placeholder="68 °F">
+      </div>
+      <div class="field">
+        <label for="wind">Wind observation or measurement</label>
+        <input id="wind" placeholder="Light breeze, west wind, 5 mph...">
+      </div>
+      <div class="field full">
+        <label for="method">How did I observe or measure this?</label>
+        <input id="method" placeholder="Thermometer, visual observation, rain gauge...">
+      </div>
+      <div class="field full">
+        <label for="notes">Other observations</label>
+        <textarea id="notes"></textarea>
+      </div>
+    </div>
+
+    <button class="primary" type="submit">Save observation</button>
+  </form>
+
+  <h3>My observation notebook</h3>
+  <div id="observationList"></div>
+
+  <div class="actions">
+    <button id="copyObservations">Copy observations</button>
+    <button id="clearObservations">Clear observations</button>
+  </div>
+
+  <p id="observationStatus" role="status"></p>
+
+  <p class="small">
+    Record general locations rather than your
+    home address or personal identifying information.
+    Observations are stored locally when browser
+    storage is available.
+  </p>
+</section>
+
+<!-- COMMUNITY RESOURCES -->
+
+<section id="community">
+  <div class="eyebrow">Weather in our community</div>
+  <h2>Meet the people behind the forecast</h2>
+  <p class="intro">
+    Scientists, librarians, broadcasters and
+    emergency managers all help people find
+    and understand important weather information.
+  </p>
+  <div class="grid" id="communityGrid"></div>
+</section>
+
+<section class="panel">
+  <h2>What would you ask a meteorologist?</h2>
+  <p>
+    Imagine you could interview someone who
+    studies or reports the weather.
+    What would you want to find out?
+  </p>
+
+  <div class="field">
+    <label for="expertQuestion">My question for an expert</label>
+    <textarea id="expertQuestion" placeholder="How do you know when a storm might become dangerous?"></textarea>
+  </div>
+
+  <button id="copyQuestion">Copy my question</button>
+
+  <p class="small">
+    Ask your teacher or librarian before contacting
+    an expert. Classroom visits and interviews
+    depend on the organization's availability.
+  </p>
+</section>
+
+<section class="actions">
+  <a class="secondary" href="index.html">← Explore the Library</a>
+  <a class="primary" href="toolkit.html">Research Satellite Lab →</a>
+</section>
+
+<footer>
+  <p>The Atmospheric Engine: Air Masses and Wild Weather</p>
+  <p>Designed by Riley Sellers, MLIS candidate, University of South Carolina.</p>
+  <p>Independent educational resource. Community visits and school equipment availability have not been confirmed.</p>
+</footer>
+
 </main>
+
+<dialog id="toolDialog" aria-labelledby="dialogTitle">
+  <div class="dialog-head">
+    <h2 id="dialogTitle">About this tool</h2>
+    <button id="closeDialog">✕ Close</button>
+  </div>
+  <div id="dialogContent"></div>
+</dialog>
+
 <script>
-const gear={
-radar:['Radar Display','Use radar evidence when it helps answer your question about where precipitation is occurring, how intense it is, or where it is moving. Explain what that pattern contributes to your forecast.','What does the radar pattern show, and what can you reasonably conclude from that evidence?'],
-map:['Forecast Map','Your map should contain the features you actually plan to explain. Labels and symbols help the audience follow your weather story.','Which map features are evidence for your forecast, and how will you explain each one?'],
-log:['Inquiry Log','Your Inquiry Log is the record of how your question, sources, evidence, and thinking developed across the unit.','Which entry best shows how your thinking changed during the investigation?'],
-script:['Broadcast Script','Your typed script organizes the evidence into a clear forecast for an audience and travels with the required references.','Can a listener hear the connection between your evidence and your forecast?']
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+function get(k,d){try{return localStorage.getItem(k)??d}catch{return d}}
+function set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}}
+
+const compartments=[
+ ["instruments","🌡️","Weather instruments","Discover how scientists measure the atmosphere."],
+ ["equipment","🎥","Project equipment","Prepare the materials you need for your forecast."],
+ ["digital","💻","Digital tools","Create maps, models, visuals and presentations."],
+ ["observations","📋","Field observations","Record your own safe weather observations."],
+ ["community","📡","Community resources","Explore local experts, libraries and weather organizations."]
+];
+
+$("compartments").innerHTML=compartments.map(c=>`
+  <article class="card">
+    <span class="icon" aria-hidden="true">${c[1]}</span>
+    <h3>${esc(c[2])}</h3>
+    <p>${esc(c[3])}</p>
+    <button data-area="${c[0]}">Open compartment</button>
+  </article>`).join("");
+
+const instruments=[
+ {
+  name:"Thermometer",icon:"🌡️",measures:"Temperature",
+  desc:"Measures how warm or cold the air is.",
+  use:"Compare temperatures before and after a weather front passes.",
+  units:"Degrees Fahrenheit or Celsius"
+ },
+ {
+  name:"Barometer",icon:"◉",measures:"Air pressure",
+  desc:"Measures atmospheric pressure.",
+  use:"Observe changes in pressure as weather systems move through an area.",
+  units:"Hectopascals or millibars"
+ },
+ {
+  name:"Anemometer",icon:"💨",measures:"Wind speed",
+  desc:"Measures how fast the wind is moving.",
+  use:"Compare wind speeds under different weather conditions.",
+  units:"Miles per hour, meters per second or knots"
+ },
+ {
+  name:"Wind vane",icon:"🧭",measures:"Wind direction",
+  desc:"Shows the direction from which the wind is blowing.",
+  use:"Look for changes in wind direction as a weather system approaches.",
+  units:"Compass directions or degrees"
+ },
+ {
+  name:"Rain gauge",icon:"🌧️",measures:"Precipitation",
+  desc:"Collects rainfall so its amount can be measured.",
+  use:"Compare rainfall totals at different times or locations.",
+  units:"Inches or millimeters"
+ },
+ {
+  name:"Hygrometer",icon:"💧",measures:"Humidity",
+  desc:"Measures moisture in the air.",
+  use:"Investigate how humidity relates to cloud formation and weather conditions.",
+  units:"Relative humidity percentage, depending on instrument"
+ },
+ {
+  name:"Weather balloon",icon:"🎈",measures:"Upper-atmosphere conditions",
+  desc:"Carries instruments that measure temperature, humidity, pressure and other atmospheric conditions.",
+  use:"Help meteorologists understand conditions above Earth's surface.",
+  units:"Multiple measurements"
+ },
+ {
+  name:"Doppler radar",icon:"📡",measures:"Precipitation and radial motion",
+  desc:"Detects precipitation and measures movement toward or away from the radar.",
+  use:"Monitor storm movement and identify patterns that may indicate dangerous weather.",
+  units:"Reflectivity in dBZ and radial velocity"
+ },
+ {
+  name:"Weather satellite",icon:"🛰️",measures:"Conditions observed from space",
+  desc:"Collects imagery and measurements of Earth and its atmosphere.",
+  use:"Observe cloud patterns, tropical storms and large weather systems.",
+  units:"Varies by instrument and observation"
+ }
+];
+
+$("instrumentGrid").innerHTML=instruments.map((t,i)=>`
+  <article class="card">
+    <span class="icon" aria-hidden="true">${t.icon}</span>
+    <h3>${esc(t.name)}</h3>
+    <p>${esc(t.measures)}</p>
+    <button data-instrument="${i}">Explore instrument</button>
+  </article>`).join("");
+
+let lastFocus;
+function openInstrument(i){
+  const t=instruments[i];
+  lastFocus=document.activeElement;
+  $("dialogTitle").textContent=t.name;
+  $("dialogContent").innerHTML=`
+    <div style="font-size:3rem" aria-hidden="true">${t.icon}</div>
+    <h3>What does it measure?</h3>
+    <p>${esc(t.measures)}</p>
+    <p>${esc(t.desc)}</p>
+    <div class="note"><strong>Common units</strong><p>${esc(t.units)}</p></div>
+    <h3>How can it help?</h3>
+    <p>${esc(t.use)}</p>
+    <button data-read="${i}">🔊 Listen</button>
+    <p><a href="data.html">Explore weather data →</a></p>`;
+  $("toolDialog").showModal();
+}
+$("closeDialog").onclick=()=>$("toolDialog").close();
+$("toolDialog").onclose=()=>{stop();if(lastFocus)lastFocus.focus()};
+
+const equipment=[
+ "Computer, Chromebook or tablet",
+ "Internet access for research and weather data",
+ "Meteorologist's Inquiry Log or digital research notes",
+ "Presentation or digital map-making software",
+ "Microphone or headset, if available",
+ "Camera or webcam, if needed for an approved recording",
+ "Display or projector for the live forecast",
+ "Optional handmade weather prop or visual aid",
+ "My script, citations and reference list"
+];
+
+let checked=[];
+try{checked=JSON.parse(get("weatherVanEquipment","[]"))}catch{}
+if(!Array.isArray(checked))checked=[];
+
+function renderEquipment(){
+  $("equipmentList").innerHTML=equipment.map((t,i)=>`
+    <label class="check">
+      <input type="checkbox" data-equipment="${i}" ${checked.includes(i)?"checked":""}>
+      <span>${esc(t)}</span>
+    </label>`).join("");
+  $("equipmentStatus").textContent=checked.length+" of "+equipment.length+" suggested items checked.";
+}
+$("equipmentList").onchange=e=>{
+  if(e.target.dataset.equipment===undefined)return;
+  const i=Number(e.target.dataset.equipment);
+  checked=e.target.checked?[...new Set([...checked,i])]:checked.filter(x=>x!==i);
+  set("weatherVanEquipment",JSON.stringify(checked));
+  $("equipmentStatus").textContent=checked.length+" of "+equipment.length+" suggested items checked.";
 };
-function showGear(key,button){
-  const d=gear[key];
-  if(!d) return;
-  document.querySelectorAll('.gear').forEach(function(x){
-    x.classList.remove('active');
-    x.setAttribute('aria-pressed','false');
-  });
-  button.classList.add('active');
-  button.setAttribute('aria-pressed','true');
-  document.getElementById('gearName').textContent=d[0];
-  document.getElementById('gearText').textContent=d[1];
-  document.getElementById('gearPrompt').textContent=d[2];
+
+const digital=[
+ ["Google Slides","📊","Create a digital weather map, add weather symbols, and organize your forecast visuals.","https://slides.google.com/"],
+ ["Google Drawings","🗺️","Draw and label weather fronts, pressure systems and circulation models.","https://drawings.google.com/"],
+ ["Canva","🎨","Design a clear weather graphic or broadcast visual using approved school access.","https://www.canva.com/education/"],
+ ["Google Docs","📝","Organize your Inquiry Log, write your forecast script, and prepare references.","https://docs.google.com/"],
+ ["Google Sheets","📈","Organize observations into tables and create graphs to identify patterns.","https://sheets.google.com/"],
+ ["Research Satellite Lab","🛰️","Organize your findings, compare sources and prepare a cited outline.","toolkit.html"]
+];
+
+$("digitalGrid").innerHTML=digital.map(d=>`
+  <article class="card">
+    <span class="icon" aria-hidden="true">${d[1]}</span>
+    <h3>${esc(d[0])}</h3><p>${esc(d[2])}</p>
+    <a class="primary" href="${d[3]}" ${d[3].startsWith("https")?'target="_blank" rel="noopener noreferrer"':""}>Explore tool →</a>
+  </article>`).join("");
+
+const community=[
+ ["National Weather Service Columbia","📡","Explore official local forecasts and learn about the meteorologists who serve the Midlands.","https://www.weather.gov/cae/"],
+ ["NWS Community Outreach","🎙️","Teachers can explore outreach and educational opportunities with the Columbia forecast office.","https://www.weather.gov/cae/office.html"],
+ ["South Carolina State Climatology Office","🌡️","Investigate historical weather and climate observations from across South Carolina.","https://dnr.sc.gov/climate/sco/Observations/obs.php"],
+ ["CoCoRaHS","🌧️","Learn how volunteers collect and share rainfall observations. Participation should involve an adult or teacher.","https://www.cocorahs.org/"],
+ ["South Carolina ETV","📺","Explore South Carolina educational media and learn how information is communicated to the public.","https://www.scetv.org/education/learningresources"],
+ ["Lexington County Public Library","📚","Ask a librarian for help finding additional weather books, databases and digital resources.","https://lexcolibrary.com/"],
+ ["South Carolina Emergency Management Division","🛟","Find official preparedness information for severe weather and other emergencies.","https://www.scemd.org/"],
+ ["National Weather Service Weather Safety","⚠️","Learn how to prepare for different weather hazards using official safety guidance.","https://www.weather.gov/safety/"],
+ ["White Knoll Middle School Library","🏫","Search your school library catalog and ask your librarian for research assistance.","https://destiny.lexington1.net/portal/portal?app=Destiny%20Discover&appId=destiny-MD2H-SGBP&siteGuid=FEF06714-59CC-4805-967D-4475E109AB79"]
+];
+
+$("communityGrid").innerHTML=community.map(c=>`
+  <article class="card">
+    <span class="icon" aria-hidden="true">${c[1]}</span>
+    <h3>${esc(c[0])}</h3><p>${esc(c[2])}</p>
+    <a class="primary" href="${esc(c[3])}" target="_blank" rel="noopener noreferrer">Explore resource ↗</a>
+  </article>`).join("");
+
+let observations=[];
+try{observations=JSON.parse(get("weatherVanObservations","[]"))}catch{}
+if(!Array.isArray(observations))observations=[];
+
+const obsFields=["place","date","clouds","precipitation","temperature","wind","method","notes"];
+
+function renderObservations(){
+  $("observationList").innerHTML=observations.map((o,i)=>`
+    <article class="note">
+      <strong>Observation ${i+1} — ${esc(o.place)}</strong>
+      <p class="small">${esc(o.date)}</p>
+      <p>Cloud cover: ${esc(o.clouds)}<br>
+      Precipitation: ${esc(o.precipitation)}<br>
+      Temperature: ${esc(o.temperature||"Not measured")}<br>
+      Wind: ${esc(o.wind||"Not recorded")}<br>
+      Method: ${esc(o.method||"Not recorded")}</p>
+      <p>${esc(o.notes)}</p>
+      <button data-delete-observation="${i}">Remove</button>
+    </article>`).join("")||'<p class="small">No observations recorded yet.</p>';
+}
+
+$("observationForm").onsubmit=e=>{
+  e.preventDefault();
+  const o={};
+  obsFields.forEach(id=>o[id]=$(id).value.trim());
+  if(!o.place||!o.date)return;
+  observations.push(o);
+  const saved=set("weatherVanObservations",JSON.stringify(observations));
+  $("observationForm").reset();
+  renderObservations();
+  $("observationStatus").textContent=saved?"Observation saved on this device.":"Observation recorded for this session. Copy it before leaving.";
+};
+
+function observationText(){
+  return observations.map((o,i)=>[
+    "FIELD OBSERVATION "+(i+1),
+    "Location: "+o.place,
+    "Date/time: "+o.date,
+    "Cloud cover: "+o.clouds,
+    "Precipitation: "+o.precipitation,
+    "Temperature: "+o.temperature,
+    "Wind: "+o.wind,
+    "Method: "+o.method,
+    "Other observations: "+o.notes,
+    "Source: My own field observation."
+  ].join("\n")).join("\n\n");
+}
+
+async function copy(t){
+  if(!t.trim())return alert("Enter some information first.");
+  try{await navigator.clipboard.writeText(t);alert("Copied. Paste into your Inquiry Log.")}
+  catch{alert("Copy unavailable. Select the text manually.")}
+}
+
+$("copyObservations").onclick=()=>copy(observationText());
+$("clearObservations").onclick=()=>{
+  if(confirm("Clear all your observations?")){
+    observations=[];set("weatherVanObservations","[]");renderObservations();
+  }
+};
+$("expertQuestion").value=get("weatherExpertQuestion","");
+$("expertQuestion").oninput=()=>set("weatherExpertQuestion",$("expertQuestion").value);
+$("copyQuestion").onclick=()=>copy($("expertQuestion").value);
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.area){
+    $(b.dataset.area).scrollIntoView({
+      behavior:document.body.classList.contains("no-motion")||matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"
+    });
+    const h=$(b.dataset.area).querySelector("h2");
+    if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+  }
+  else if(b.dataset.instrument!==undefined)openInstrument(Number(b.dataset.instrument));
+  else if(b.dataset.read!==undefined){
+    const t=instruments[b.dataset.read];
+    speak(t.name+". "+t.desc+" "+t.use);
+  }
+  else if(b.dataset.deleteObservation!==undefined){
+    if(confirm("Remove this observation?")){
+      observations.splice(Number(b.dataset.deleteObservation),1);
+      set("weatherVanObservations",JSON.stringify(observations));renderObservations();
+    }
+  }
+});
+
+let size=Number(get("weatherFontSize",100))||100;
+function font(n){size=Math.max(90,Math.min(150,n));document.documentElement.style.fontSize=size+"%";set("weatherFontSize",size)}
+font(size);
+$("smaller").onclick=()=>font(size-10);
+$("normal").onclick=()=>font(100);
+$("larger").onclick=()=>font(size+10);
+[["contrast","high-contrast","weatherContrast"],["motion","no-motion","weatherMotion"],["simple","simple","weatherSimple"]].forEach(([id,cls,key])=>{
+  function apply(on){document.body.classList.toggle(cls,on);$(id).setAttribute("aria-pressed",String(on));set(key,on);if(id==="motion")$(id).textContent=on?"Resume motion":"Pause motion"}
+  apply(get(key,"false")==="true"||(id==="motion"&&matchMedia("(prefers-reduced-motion:reduce)").matches));
+  $(id).onclick=()=>apply(!document.body.classList.contains(cls));
+});
+let utterance;
+function speak(t){if(!("speechSynthesis"in window))return alert("Read aloud unavailable.");speechSynthesis.cancel();utterance=new SpeechSynthesisUtterance(t);utterance.rate=.9;speechSynthesis.speak(utterance)}
+function stop(){if("speechSynthesis"in window)speechSynthesis.cancel()}
+$("stop").onclick=stop;
+$("listenIntro").onclick=()=>speak("Welcome to the Weather Van. Explore weather instruments, equipment for your presentation, digital tools, safe field observations, and community resources. Choose any compartment to get started.");
+window.addEventListener("pagehide",stop);
+
+renderEquipment();
+renderObservations();
+</script>
+</body>
+</html>
