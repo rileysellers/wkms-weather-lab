@@ -3,3979 +3,1388 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Plan, investigate, create, and review your weather forecast using the Weather Lab Research Toolkit.">
-<title>Research Toolkit | The Atmospheric Engine</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research Satellite Lab | The Atmospheric Engine</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --bg:#07121f;
-  --panel:#102337;
-  --panel2:#172e45;
-  --text:#f1f7fc;
-  --muted:#bdd2e0;
-  --sky:#88dcff;
-  --green:#83e8b6;
-  --gold:#ffda85;
-  --border:#35536a;
-  --heading:"Space Grotesk",Arial,sans-serif;
-  --body:"Atkinson Hyperlegible",Arial,sans-serif;
+  --bg:#0a1428;--panel:#172943;--text:#f1f6ff;
+  --muted:#c5d4e8;--accent:#a6cbff;--gold:#ffda85;
+  --green:#92e6b8;--border:#455f80
 }
-
 *{box-sizing:border-box}
-
-html{scroll-behavior:smooth}
-
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:var(--body);
-  line-height:1.65;
-}
-
-button,input,textarea,select{font:inherit}
-
-button,select,summary{cursor:pointer}
-
-button{
-  min-height:44px;
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:10px 16px;
-  background:var(--panel2);
-  color:var(--text);
-  font-weight:700;
-}
-
-button:hover{border-color:var(--sky)}
-
-button[aria-pressed="true"]{
-  background:var(--sky);
-  color:#07121f;
-}
-
-a{color:var(--sky)}
-
-:focus-visible{
-  outline:3px solid var(--gold);
-  outline-offset:4px;
-}
-
-h1,h2,h3,h4{
-  font-family:var(--heading);
-  line-height:1.2;
-}
-
-h2{font-size:clamp(1.8rem,4vw,2.8rem)}
-
-p{margin-top:0}
-
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Atkinson Hyperlegible",Arial,sans-serif;line-height:1.6}
+h1,h2,h3,h4{font-family:"Space Grotesk",sans-serif;line-height:1.2}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;min-height:44px;padding:10px 14px;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:9px;font-weight:700}
+button:hover{border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--accent);color:#0a1428}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 [hidden]{display:none!important}
-
-.skip{
-  position:fixed;
-  left:20px;
-  top:-150px;
-  background:var(--gold);
-  color:#000;
-  padding:12px 20px;
-  z-index:999;
-}
-
+.skip{position:fixed;top:-100px;left:12px;z-index:100;background:var(--gold);color:#000;padding:12px}
 .skip:focus{top:12px}
-
-/* Accessibility */
-
-body.high-contrast{
-  --bg:#000;
-  --panel:#080808;
-  --panel2:#161616;
-  --text:#fff;
-  --muted:#fff;
-  --sky:#ffff66;
-  --green:#fff;
-  --gold:#ffff66;
-  --border:#fff;
-}
-
-body.high-contrast .atmosphere{display:none}
-body.high-contrast a{text-decoration:underline}
-
-body.no-motion *,
-body.no-motion *::before,
-body.no-motion *::after{
-  animation:none!important;
-  transition:none!important;
-  scroll-behavior:auto!important;
-}
-
-html.no-motion{scroll-behavior:auto}
-
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{
-    animation:none!important;
-    transition:none!important;
-  }
-}
-
-/* Animated weather background */
-
-.atmosphere{
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  overflow:hidden;
-  pointer-events:none;
-  background:
-    radial-gradient(ellipse at 85% 10%,#17405a99,transparent 50%),
-    linear-gradient(#0b2035,#07121f);
-}
-
-.wind{
-  position:absolute;
-  left:-55%;
-  width:50%;
-  height:2px;
-  background:linear-gradient(90deg,transparent,#88dcff35,transparent);
-  animation:wind 12s linear infinite;
-}
-
-.wind:nth-child(1){top:18%}
-.wind:nth-child(2){top:38%;animation-delay:-4s}
-.wind:nth-child(3){top:68%;animation-delay:-8s}
-.wind:nth-child(4){top:85%;animation-delay:-10s}
-
-@keyframes wind{
-  to{transform:translateX(210vw)}
-}
-
-/* Header */
-
-.toolbar{
-  padding:12px max(18px,calc((100vw - 1240px)/2));
-  background:var(--bg);
-  border-bottom:1px solid var(--border);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:12px;
-}
-
-.brand{
-  color:var(--sky);
-  font-family:var(--heading);
-  font-weight:700;
-  text-decoration:none;
-}
-
-.controls{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-}
-
-.controls button{
-  font-size:.84rem;
-  padding:8px 12px;
-}
-
-.page{
-  width:min(1240px,100% - 36px);
-  margin:auto;
-}
-
-.breadcrumb{
-  color:var(--muted);
-  margin:24px 0;
-  font-size:.9rem;
-}
-
-.eyebrow{
-  text-transform:uppercase;
-  letter-spacing:2px;
-  color:var(--sky);
-  font-size:.78rem;
-  font-weight:700;
-}
-
-.primary,.secondary{
-  min-height:44px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:9px;
-  padding:11px 18px;
-  font-weight:700;
-  text-decoration:none;
-}
-
-.primary{
-  background:var(--sky);
-  color:#07121f;
-}
-
-.secondary{
-  border:1px solid var(--border);
-  background:var(--panel2);
-  color:var(--text);
-}
-
-.actions{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:9px;
-}
-
-.small-print{
-  color:var(--muted);
-  font-size:.85rem;
-}
-
-.intro{
-  color:var(--muted);
-  max-width:75ch;
-}
-
-/* Hero */
-
-.hero{
-  display:grid;
-  grid-template-columns:1.2fr .8fr;
-  gap:32px;
-  align-items:center;
-  padding:30px 0 40px;
-}
-
-h1{
-  font-size:clamp(3rem,7vw,5.6rem);
-  line-height:1;
-  letter-spacing:-3px;
-  margin:12px 0 22px;
-}
-
-h1 span{color:var(--sky)}
-
-.hero p{
-  color:var(--muted);
-  font-size:1.12rem;
-  max-width:55ch;
-}
-
-.broadcast-art{
-  position:relative;
-  border:1px solid var(--border);
-  border-radius:20px;
-  padding:20px;
-  background:linear-gradient(145deg,#183a50,#102337);
-  overflow:hidden;
-}
-
-.screen{
-  background:#081724;
-  border:5px solid #385466;
-  border-radius:14px;
-  padding:16px;
-}
-
-.screen-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  color:#88dcff;
-  font-size:.8rem;
-  font-weight:700;
-}
-
-.recording{
-  display:inline-flex;
-  gap:7px;
-  align-items:center;
-}
-
-.recording::before{
-  content:"";
-  width:9px;
-  height:9px;
-  background:#ff9b85;
-  border-radius:50%;
-}
-
-.art-map{
-  position:relative;
-  height:180px;
-  margin:15px 0;
-  overflow:hidden;
-  background:
-    linear-gradient(90deg,#88dcff0d 1px,transparent 1px),
-    linear-gradient(#88dcff0d 1px,transparent 1px);
-  background-size:35px 35px;
-  border:1px solid #35536a;
-  border-radius:8px;
-}
-
-.art-map svg{
-  width:100%;
-  height:100%;
-}
-
-.art-banner{
-  background:#23465f;
-  border-left:4px solid #88dcff;
-  color:#f1f7fc;
-  padding:10px;
-  font-family:var(--heading);
-  font-size:1.1rem;
-}
-
-.art-caption{
-  color:var(--muted);
-  margin:14px 0 0;
-  text-align:center;
-  font-size:.82rem;
-}
-
-/* Progress */
-
-.progress-panel{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:22px;
-  margin-bottom:24px;
-}
-
-.progress-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:8px;
-}
-
-progress{
-  width:100%;
-  height:15px;
-  accent-color:#83e8b6;
-  margin:12px 0;
-}
-
-.stage-nav{
-  display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:8px;
-  margin:20px 0 26px;
-}
-
-.stage-button{
-  text-align:left;
-  padding:15px;
-  position:relative;
-}
-
-.stage-button strong{
-  display:block;
-  font-family:var(--heading);
-}
-
-.stage-button .number{
-  display:block;
-  font-size:1.25rem;
-  margin-bottom:6px;
-}
-
-.stage-button .stage-status{
-  display:block;
-  font-size:.75rem;
-  font-weight:400;
-  margin-top:6px;
-}
-
-.stage-button.complete{
-  border-color:var(--green);
-}
-
-.stage-button[aria-current="step"]{
-  background:var(--sky);
-  color:#07121f;
-}
-
-/* Workspace */
-
-.workspace{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 290px;
-  gap:22px;
-  align-items:start;
-}
-
-.panel{
-  padding:clamp(18px,4vw,30px);
-  border-radius:18px;
-  background:var(--panel);
-  border:1px solid var(--border);
-}
-
-.stage{
-  animation:appear .3s ease;
-}
-
-@keyframes appear{
-  from{opacity:.3;transform:translateY(5px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-.stage-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-bottom:22px;
-}
-
-.stage-header h2{margin:10px 0}
-
-.sidebar{
-  position:sticky;
-  top:20px;
-}
-
-.sidebar h3{margin:8px 0 15px}
-
-.sidebar-card{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:18px;
-  margin-bottom:14px;
-}
-
-.sidebar-card a{
-  display:block;
-  padding:10px 0;
-  border-bottom:1px solid var(--border);
-}
-
-.sidebar-card a:last-child{border-bottom:0}
-
-.status{
-  color:var(--green);
-  font-size:.85rem;
-  min-height:24px;
-  margin-top:10px;
-}
-
-label{
-  display:block;
-  font-weight:700;
-  margin-bottom:7px;
-}
-
-.field{
-  margin-bottom:20px;
-}
-
-.field-help{
-  display:block;
-  color:var(--muted);
-  font-size:.88rem;
-  margin-bottom:10px;
-}
-
-input[type="text"],
-input[type="url"],
-textarea,
-select{
-  width:100%;
-  background:var(--bg);
-  color:var(--text);
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:12px;
-  min-height:46px;
-}
-
-textarea{
-  min-height:110px;
-  resize:vertical;
-}
-
-input::placeholder,textarea::placeholder{
-  color:var(--muted);
-}
-
-.field-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
-}
-
-.field-grid .field{margin-bottom:12px}
-
-.full-width{grid-column:1/-1}
-
-.subpanel{
-  background:var(--bg);
-  border:1px solid var(--border);
-  padding:18px;
-  border-radius:12px;
-  margin:20px 0;
-}
-
-.subpanel h3{margin-top:0}
-
-.question-picks{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
-  margin:15px 0;
-}
-
-.question-picks button{
-  text-align:left;
-  font-weight:400;
-  padding:16px;
-}
-
-.question-picks strong{
-  display:block;
-  margin-bottom:5px;
-  color:var(--sky);
-}
-
-.question-picks button[aria-pressed="true"] strong{
-  color:#07121f;
-}
-
-details{
-  margin:16px 0;
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:12px 15px;
-}
-
-summary{
-  color:var(--sky);
-  font-weight:700;
-}
-
-details p{margin:14px 0 8px}
-
-.starters{
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-  margin:12px 0;
-}
-
-.starters button{
-  font-size:.85rem;
-  font-weight:400;
-  text-align:left;
-}
-
-.tip{
-  border-left:4px solid var(--gold);
-  padding:12px 16px;
-  background:var(--panel2);
-  border-radius:5px 10px 10px 5px;
-  margin:18px 0;
-}
-
-.tip strong{
-  color:var(--gold);
-  display:block;
-  margin-bottom:6px;
-}
-
-.stage-footer{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
-  border-top:1px solid var(--border);
-  margin-top:28px;
-  padding-top:20px;
-}
-
-/* Evidence cards */
-
-.evidence-card{
-  background:var(--bg);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:18px;
-  margin-bottom:18px;
-}
-
-.evidence-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin-bottom:15px;
-}
-
-.evidence-header h3{margin:0}
-
-.evidence-header button{font-size:.82rem}
-
-.evidence-card textarea{min-height:90px}
-
-/* Weather map guide */
-
-.symbol-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:10px;
-  margin:18px 0;
-}
-
-.symbol-card{
-  border:1px solid var(--border);
-  background:var(--bg);
-  border-radius:10px;
-  padding:12px;
-  text-align:center;
-}
-
-.symbol-card svg{
-  display:block;
-  width:100%;
-  height:55px;
-}
-
-.symbol-card strong{
-  display:block;
-  font-size:.94rem;
-}
-
-.symbol-card p{
-  color:var(--muted);
-  font-size:.8rem;
-  margin:5px 0 0;
-}
-
-/* Circulation demonstration */
-
-.model-demo{
-  border:1px solid var(--border);
-  background:var(--bg);
-  border-radius:12px;
-  padding:16px;
-  margin:20px 0;
-}
-
-.model-demo svg{
-  display:block;
-  width:100%;
-  max-width:570px;
-  margin:auto;
-}
-
-.flow-arrow{
-  stroke-dasharray:10 8;
-  animation:flow 3s linear infinite;
-}
-
-@keyframes flow{
-  to{stroke-dashoffset:-54}
-}
-
-/* Forecast editor */
-
-.broadcast-preview{
-  border-radius:12px;
-  overflow:hidden;
-  background:var(--bg);
-  border:1px solid var(--border);
-  margin:20px 0;
-}
-
-.preview-top{
-  background:var(--panel2);
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  padding:12px 16px;
-  color:var(--sky);
-  font-size:.85rem;
-  font-weight:700;
-}
-
-.preview-content{
-  padding:20px;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  font-size:1.05rem;
-  min-height:130px;
-}
-
-.script-meter{
-  display:flex;
-  gap:15px;
-  flex-wrap:wrap;
-  color:var(--muted);
-  font-size:.9rem;
-  margin:12px 0;
-}
-
-.script-meter strong{color:var(--sky)}
-
-/* Practice timer */
-
-.timer{
-  border:1px solid var(--border);
-  background:var(--bg);
-  border-radius:12px;
-  padding:20px;
-  text-align:center;
-  margin-top:20px;
-}
-
-.timer-time{
-  display:block;
-  font-family:var(--heading);
-  font-size:clamp(2.5rem,7vw,4.5rem);
-  color:var(--sky);
-  font-variant-numeric:tabular-nums;
-}
-
-.timer .actions{justify-content:center}
-
-/* Checklist */
-
-.check-group{
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:18px;
-  background:var(--bg);
-  margin:18px 0;
-}
-
-.check-group legend{
-  font-family:var(--heading);
-  font-weight:700;
-  color:var(--sky);
-  padding:0 8px;
-}
-
-.check-row{
-  display:flex;
-  gap:12px;
-  align-items:flex-start;
-  padding:12px 0;
-  border-bottom:1px solid var(--border);
-  font-weight:400;
-}
-
-.check-row:last-child{border-bottom:0}
-
-.check-row input{
-  width:22px;
-  height:22px;
-  flex-shrink:0;
-  accent-color:#83e8b6;
-}
-
-.check-row span{flex:1}
-
-.review-progress{
-  color:var(--green);
-  font-weight:700;
-}
-
-/* Export */
-
-.export-panel{
-  margin:28px 0;
-}
-
-.export-preview{
-  background:var(--bg);
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:18px;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  max-height:400px;
-  overflow-y:auto;
-  font-size:.9rem;
-}
-
-.next-links{
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:12px;
-  margin:40px 0;
-}
-
-footer{
-  border-top:1px solid var(--border);
-  color:var(--muted);
-  font-size:.85rem;
-  padding:25px 0 40px;
-}
-
-footer p{margin-bottom:8px}
-
-@media(max-width:1000px){
-  .hero,.workspace{grid-template-columns:1fr}
-  .sidebar{position:static}
-  .sidebar{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:12px;
-  }
-  .stage-nav{
-    grid-template-columns:repeat(3,minmax(0,1fr));
-  }
-}
-
-@media(max-width:650px){
-  .field-grid,.question-picks,.sidebar{
-    grid-template-columns:1fr;
-  }
-  .stage-nav{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-  .symbol-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-  h1{letter-spacing:-1px}
-  .controls button{font-size:.8rem}
-}
-
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px max(16px,calc((100vw - 1250px)/2));border-bottom:1px solid var(--border)}
+header a{font-weight:700;text-decoration:none}
+.controls,.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.controls button{font-size:.8rem}
+main{width:min(1250px,100% - 32px);margin:auto}
+section{margin:30px 0}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center;padding:20px 0}
+.eyebrow{font-size:.77rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--accent)}
+h1{font-size:clamp(2.8rem,7vw,5.4rem);margin:12px 0;letter-spacing:-2px}
+h1 span{color:var(--accent)}
+.hero p,.intro{color:var(--muted)}
+.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 16px;border-radius:8px;text-decoration:none;font-weight:700}
+.primary{background:var(--accent);color:#0a1428}
+.secondary{border:1px solid var(--border);color:var(--text)}
+.satellite-art{
+  background:radial-gradient(ellipse at 50% 100%,#32628a,#101d37 70%);
+  border:1px solid var(--border);border-radius:20px;overflow:hidden
+}
+.satellite-art svg{width:100%;display:block}
+.signal{animation:signal 3s ease-in-out infinite}
+@keyframes signal{50%{opacity:.25}}
+.tool-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0}
+.tool{
+  text-align:left;padding:17px;min-height:130px;display:flex;flex-direction:column;
+  background:linear-gradient(135deg,var(--panel),#1c3658)
+}
+.tool span{font-size:1.6rem;margin-bottom:8px}
+.tool small{font-weight:400;color:var(--muted);margin-top:5px}
+.tool[aria-current=page]{border:2px solid var(--accent);background:#28496e}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:start}
+.panel{padding:clamp(16px,4vw,28px);background:var(--panel);border:1px solid var(--border);border-radius:16px}
+.workspace .panel{margin:0}
+.sidebar{position:sticky;top:15px}
+.sidebar .panel{margin-bottom:12px;padding:17px}
+.sidebar a{display:block;padding:8px 0}
+.small{font-size:.85rem;color:var(--muted)}
+.note{
+  background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;margin:14px 0;
+  overflow-wrap:anywhere
+}
+.tip{border-left:4px solid var(--gold);padding:14px 17px;background:var(--bg);border-radius:7px;margin:18px 0}
+.tip strong{color:var(--gold)}
+label{display:block;font-weight:700;margin-bottom:6px}
+input,select,textarea{width:100%;min-height:46px;padding:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:8px}
+textarea{min-height:100px;resize:vertical}
+.field{margin:14px 0}
+.fields,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.full{grid-column:1/-1}
+.branch{border-left:2px solid var(--accent);padding-left:20px;margin:15px 0}
+.branch-row{display:flex;gap:8px;align-items:end;margin-bottom:12px}
+.branch-row label{flex:1}
+.branch-row input{display:block;margin-top:6px}
+.record{
+  background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:17px;margin:12px 0;overflow-wrap:anywhere
+}
+.record h3{margin:7px 0}
+.record p{white-space:pre-wrap}
+.record .actions button{font-size:.84rem}
+.tag{display:inline-block;padding:4px 8px;border:1px solid var(--border);border-radius:5px;color:var(--muted);font-size:.75rem}
+.essential{border-left:5px solid var(--green)}
+.supporting{border-left:5px solid var(--gold)}
+.review{border-left:5px solid var(--accent)}
+.preview{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--border);padding:18px;border-radius:9px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{padding:12px;border:1px solid var(--border);border-radius:8px;text-align:center}
+.stat strong{display:block;font-size:1.7rem;color:var(--accent)}
+.stat small{color:var(--muted)}
+details{margin:16px 0}
+summary{cursor:pointer;color:var(--accent);font-weight:700}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--accent);border-radius:15px;padding:22px;width:min(740px,calc(100% - 24px));max-height:90vh;overflow:auto}
+dialog::backdrop{background:#000b}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border);font-weight:400}
+.check input{width:22px;min-height:22px;flex-shrink:0}
+.timer{font-family:"Space Grotesk",sans-serif;font-size:3rem;color:var(--accent)}
+footer{border-top:1px solid var(--border);padding:25px 0;font-size:.85rem;color:var(--muted)}
+body.high-contrast{--bg:#000;--panel:#111;--text:#fff;--muted:#fff;--accent:#ffff66;--gold:#ffff66;--green:#fff;--border:#fff}
+body.high-contrast .satellite-art,body.simple .satellite-art{display:none}
+body.high-contrast .tool{background:#111}
+body.simple .hero{grid-template-columns:1fr}
+body.no-motion *,body.simple *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:900px){.hero,.workspace{grid-template-columns:1fr}.sidebar{position:static}.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.fields,.grid{grid-template-columns:1fr}.tool{min-height:115px}}
 @media print{
-  body{
-    background:#fff!important;
-    color:#000!important;
-  }
-
-  .toolbar,.hero,.progress-panel,.stage-nav,
-  .workspace,.next-links,footer,.breadcrumb,
-  .atmosphere,.export-panel .actions{
-    display:none!important;
-  }
-
-  .export-panel{
-    background:#fff;
-    color:#000;
-    border:0;
-    padding:0;
-  }
-
-  .export-preview{
-    background:#fff;
-    color:#000;
-    border:0;
-    max-height:none;
-    overflow:visible;
-  }
-
-  .export-panel details{
-    border:0;
-    display:block;
-  }
-
-  .export-panel summary{display:none}
+  header,.hero,.tool-grid,.workspace,footer,.export .actions,.export .small{display:none!important}
+  body,.export,.preview{background:#fff!important;color:#000!important}
+  .export,.preview{border:0;padding:0}
 }
 </style>
 </head>
-
 <body>
 
-<a href="#main" class="skip">Skip to main content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="atmosphere" aria-hidden="true">
-  <div class="wind"></div>
-  <div class="wind"></div>
-  <div class="wind"></div>
-  <div class="wind"></div>
+<header>
+<a href="index.html">← Explore the Library</a>
+<div class="controls">
+  <button id="smaller" aria-label="Decrease text size">A−</button>
+  <button id="normal" aria-label="Reset text size">A</button>
+  <button id="larger" aria-label="Increase text size">A+</button>
+  <button id="contrast" aria-pressed="false">High contrast</button>
+  <button id="motion" aria-pressed="false">Pause motion</button>
+  <button id="simple" aria-pressed="false">Simple view</button>
+  <button id="stop">Stop audio</button>
 </div>
-
-<header class="toolbar">
-
-  <a class="brand" href="index.html">
-    ← WEATHER LAB
-  </a>
-
-  <div class="controls" role="group"
-       aria-label="Accessibility settings">
-
-    <button id="smaller"
-      aria-label="Decrease text size">A−</button>
-
-    <button id="normal"
-      aria-label="Reset text size">A</button>
-
-    <button id="larger"
-      aria-label="Increase text size">A+</button>
-
-    <button id="contrast"
-      aria-pressed="false">High contrast</button>
-
-    <button id="motion"
-      aria-pressed="false">Pause motion</button>
-
-    <button id="stopAudio">Stop audio</button>
-
-  </div>
-
 </header>
 
-<main class="page" id="main" tabindex="-1">
-
-<nav class="breadcrumb" aria-label="Breadcrumb">
-
-  <a href="index.html">Weather Lab</a>
-  <span aria-hidden="true"> / </span>
-  <span aria-current="page">Research Toolkit</span>
-
-</nav>
+<main id="main" tabindex="-1">
 
 <section class="hero">
-
   <div>
-
-    <div class="eyebrow">
-      From your first question to your final forecast
-    </div>
-
-    <h1>Research <span>Toolkit</span></h1>
-
+    <div class="eyebrow">Research assistance</div>
+    <h1>Research <span>Satellite Lab</span></h1>
     <p>
-      Every weather forecast starts somewhere.
-      This is where you can collect your ideas,
-      make sense of your research, and prepare
-      to share what you know.
+      Ever found something useful online and
+      forgotten where you saw it?
+      Keep your research in one place, connect
+      your findings to their sources, and figure
+      out what matters most.
     </p>
-
-    <p>
-      Work at your own pace. You can move between
-      sections, change your answers, and come back
-      to your work later.
-    </p>
-
     <div class="actions">
-
-      <button class="primary" id="startWork">
-        Open my workspace ↓
-      </button>
-
-      <button data-read="welcome">
-        🔊 Listen
-      </button>
-
+      <button class="primary" data-tool="question">Build a question</button>
+      <button data-tool="organizer">Organize my research</button>
+      <button id="introAudio">🔊 Listen</button>
     </div>
-
   </div>
 
-  <div class="broadcast-art" aria-hidden="true">
-
-    <div class="screen">
-
-      <div class="screen-top">
-
-        <span>WEATHER DESK</span>
-
-        <span class="recording">Practice preview</span>
-
-      </div>
-
-      <div class="art-map">
-
-        <svg viewBox="0 0 360 180">
-
-          <path
-            d="M60 25 L100 32 L145 22 L200 38
-               L254 33 L303 63 L278 92 L249 121
-               L220 155 L182 143 L160 118
-               L122 98 L95 65 Z"
-            fill="#245269"
-            stroke="#88dcff"
-            stroke-width="2"/>
-
-          <path d="M35 20 Q130 80 310 130"
-            fill="none"
-            stroke="#68b7ff"
-            stroke-width="4"/>
-
-          <g fill="#68b7ff">
-            <polygon points="77,39 96,46 80,60"/>
-            <polygon points="142,67 160,76 143,88"/>
-            <polygon points="210,96 230,105 211,119"/>
-          </g>
-
-          <path d="M175 18 Q230 45 340 50"
-            fill="none"
-            stroke="#ff9b85"
-            stroke-width="4"/>
-
-          <g fill="#ff9b85">
-            <path d="M207 30 A11 11 0 0 1 229 37 Z"/>
-            <path d="M267 43 A11 11 0 0 1 289 47 Z"/>
-          </g>
-
-          <text x="65" y="119"
-            font-size="32" fill="#88dcff"
-            font-weight="bold">H</text>
-
-          <text x="270" y="95"
-            font-size="32" fill="#ff9b85"
-            font-weight="bold">L</text>
-
-          <circle cx="210" cy="125"
-            r="29"
-            fill="#ffda8533"
-            stroke="#ffda85"
-            stroke-width="2"
-            stroke-dasharray="5 4"/>
-
-        </svg>
-
-      </div>
-
-      <div class="art-banner">
-        Your South Carolina forecast
-      </div>
-
-    </div>
-
-    <p class="art-caption">
-      Illustrative map, not an actual weather forecast.
-    </p>
-
+  <div class="satellite-art" aria-hidden="true">
+    <svg viewBox="0 0 600 330">
+      <g fill="#d8eaff" opacity=".6">
+        <circle cx="50" cy="35" r="2"/><circle cx="180" cy="70" r="2"/>
+        <circle cx="520" cy="50" r="2"/><circle cx="450" cy="115" r="2"/>
+      </g>
+      <circle cx="300" cy="570" r="310" fill="#326e91" stroke="#8bcfff" stroke-width="4"/>
+      <path d="M70 350 Q200 235 275 285 L320 340Z" fill="#5c9a91"/>
+      <g transform="translate(300 125) rotate(-18)">
+        <rect x="-220" y="-30" width="160" height="60" rx="3" fill="#294c86" stroke="#aacbff" stroke-width="2"/>
+        <rect x="60" y="-30" width="160" height="60" rx="3" fill="#294c86" stroke="#aacbff" stroke-width="2"/>
+        <g stroke="#aacbff">
+          <path d="M-180 -30 V30 M-140 -30 V30 M-100 -30 V30 M100 -30 V30 M140 -30 V30 M180 -30 V30"/>
+          <path d="M-220 0 H-60 M60 0 H220"/>
+        </g>
+        <rect x="-60" y="-48" width="120" height="96" rx="9" fill="#cedee7" stroke="#f1f9ff" stroke-width="3"/>
+        <rect x="-35" y="-26" width="70" height="46" rx="6" fill="#284b65"/>
+        <path d="M-38 56 Q0 138 38 56Z" fill="#d3e5ef" stroke="#fff" stroke-width="2"/>
+        <path d="M0 88 V56" stroke="#fff" stroke-width="4"/>
+        <g class="signal" fill="none" stroke="#a6cbff" stroke-width="3">
+          <path d="M-32 122 Q0 150 32 122"/>
+          <path d="M-52 144 Q0 190 52 144"/>
+        </g>
+      </g>
+    </svg>
   </div>
-
 </section>
 
-<!-- PROGRESS -->
+<div class="stats">
+  <div class="stat"><strong id="sourceCount">0</strong><small>Sources</small></div>
+  <div class="stat"><strong id="noteCount">0</strong><small>Individual findings</small></div>
+  <div class="stat"><strong id="essentialCount">0</strong><small>Essential findings</small></div>
+</div>
 
-<section class="progress-panel" id="workspace">
-
-  <div class="progress-header">
-
-    <div>
-
-      <strong>My project progress</strong>
-
-      <div class="small-print">
-        Mark each section complete when you feel ready.
-      </div>
-
-    </div>
-
-    <strong id="progressText" role="status">
-      0 of 5 sections complete
-    </strong>
-
-  </div>
-
-  <progress id="projectProgress"
-    value="0" max="5"
-    aria-label="Project sections completed"></progress>
-
-  <div id="saveStatus" class="small-print" role="status">
-    Your work is stored in this browser when available.
-  </div>
-
-</section>
-
-<nav class="stage-nav" id="stageNav"
-     aria-label="Research toolkit sections">
-
-  <button class="stage-button" data-stage="0">
-
-    <span class="number" aria-hidden="true">💭</span>
-
-    <strong>Ask</strong>
-
-    <span class="stage-status">Not marked complete</span>
-
-  </button>
-
-  <button class="stage-button" data-stage="1">
-
-    <span class="number" aria-hidden="true">🔎</span>
-
-    <strong>Investigate</strong>
-
-    <span class="stage-status">Not marked complete</span>
-
-  </button>
-
-  <button class="stage-button" data-stage="2">
-
-    <span class="number" aria-hidden="true">🌎</span>
-
-    <strong>Connect</strong>
-
-    <span class="stage-status">Not marked complete</span>
-
-  </button>
-
-  <button class="stage-button" data-stage="3">
-
-    <span class="number" aria-hidden="true">🎙️</span>
-
-    <strong>Create</strong>
-
-    <span class="stage-status">Not marked complete</span>
-
-  </button>
-
-  <button class="stage-button" data-stage="4">
-
-    <span class="number" aria-hidden="true">✓</span>
-
-    <strong>Reflect</strong>
-
-    <span class="stage-status">Not marked complete</span>
-
-  </button>
-
+<nav class="tool-grid" id="toolNav" aria-label="Research tools">
+  <button class="tool" data-tool="question"><span>💭</span>Question Builder<small>Ask and narrow your question.</small></button>
+  <button class="tool" data-tool="organizer"><span>🗂️</span>Research Organizer<small>Connect findings to sources.</small></button>
+  <button class="tool" data-tool="priority"><span>⚖️</span>Evidence Gauge<small>Compare and prioritize evidence.</small></button>
+  <button class="tool" data-tool="synthesis"><span>🧩</span>Connect the Dots<small>Group ideas and find patterns.</small></button>
+  <button class="tool" data-tool="citation"><span>🔖</span>Citation Stamp<small>Give credit to each source.</small></button>
+  <button class="tool" data-tool="vocabulary"><span>🔍</span>Weather Decoder<small>Build a personal glossary.</small></button>
+  <button class="tool" data-tool="outline"><span>📝</span>Forecast Organizer<small>Put your evidence in order.</small></button>
+  <button class="tool" data-tool="broadcast"><span>🎙️</span>Broadcast Mic<small>Review and practice presenting.</small></button>
 </nav>
 
-<div class="workspace">
-
+<div class="workspace" id="workspace">
 <div>
 
-<!-- STAGE 1: ASK -->
+<!-- QUESTION BUILDER -->
 
-<section class="panel stage" id="stage0">
+<section class="panel tool-panel" id="questionPanel">
 
-  <div class="stage-header">
-
-    <div>
-
-      <div class="eyebrow">01 / Ask</div>
-
-      <h2 tabindex="-1">
-        What are you wondering?
-      </h2>
-
-    </div>
-
-    <button data-read="ask">🔊 Listen</button>
-
-  </div>
-
-  <p class="intro">
-    Think about a weather event or pattern you want
-    to understand. A good research question gives
-    you something to investigate, not just a word
-    to look up.
-  </p>
-
-  <h3>What interests you?</h3>
-
-  <p class="small-print">
-    Choose a starting point or write your own idea below.
-  </p>
-
-  <div class="question-picks">
-
-    <button data-topic="Air masses and fronts">
-
-      <strong>💨 Changing weather</strong>
-
-      What happens when different air masses meet?
-
-    </button>
-
-    <button data-topic="Thunderstorms and tornadoes">
-
-      <strong>🌪️ Severe storms</strong>
-
-      Why do some thunderstorms become dangerous?
-
-    </button>
-
-    <button data-topic="Hurricanes">
-
-      <strong>🌀 Hurricanes</strong>
-
-      How does warm ocean water affect hurricanes?
-
-    </button>
-
-    <button data-topic="Atmospheric and ocean circulation">
-
-      <strong>🌊 Oceans and climate</strong>
-
-      How does moving air and water affect our climate?
-
-    </button>
-
-    <button data-topic="Weather forecasting technology">
-
-      <strong>📡 Weather technology</strong>
-
-      How do meteorologists predict dangerous weather?
-
-    </button>
-
-    <button data-topic="">
-
-      <strong>💡 My own idea</strong>
-
-      Something else about weather interests me.
-
-    </button>
-
-  </div>
-
-  <div class="field">
-
-    <label for="topic">My weather topic</label>
-
-    <input type="text" id="topic" data-field
-      placeholder="What would you like to investigate?">
-
-  </div>
-
-  <div class="field">
-
-    <label for="priorKnowledge">
-      What do I already know?
-    </label>
-
-    <textarea id="priorKnowledge" data-field
-      placeholder="Think about what you have learned or experienced."></textarea>
-
-  </div>
-
-  <div class="field">
-
-    <label for="question">My research question</label>
-
-    <textarea id="question" data-field
-      placeholder="How...? Why...? What causes...?"></textarea>
-
-    <details>
-
-      <summary>Help me get started</summary>
-
-      <p>
-        Try starting with one of these ideas.
-        Finish the question in your own words.
-      </p>
-
-      <div class="starters">
-
-        <button data-insert="question"
-          data-text="How does ">
-          How does...
-        </button>
-
-        <button data-insert="question"
-          data-text="What causes ">
-          What causes...
-        </button>
-
-        <button data-insert="question"
-          data-text="Why do ">
-          Why do...
-        </button>
-
-        <button data-insert="question"
-          data-text="What happens when ">
-          What happens when...
-        </button>
-
-      </div>
-
-    </details>
-
-  </div>
-
-  <div class="field">
-
-    <label for="keywords">Words I can search for</label>
-
-    <span class="field-help">
-      Pick out the most important words in your question.
-      Think of other words that might mean the same thing.
-    </span>
-
-    <textarea id="keywords" data-field
-      placeholder="cold fronts, thunderstorms, air pressure..."></textarea>
-
-  </div>
-
-  <div class="tip">
-
-    <strong>Try a smaller question</strong>
-
-    Instead of asking "What is weather?",
-    try asking "Why does a cold front sometimes
-    bring thunderstorms?"
-
-    A more specific question makes it easier
-    to find useful evidence.
-
-  </div>
-
-  <a href="databases.html" class="secondary">
-    Practice building a search →
-  </a>
-
-  <div class="stage-footer">
-
-    <button data-complete="0">
-      Mark section complete
-    </button>
-
-    <button class="primary" data-stage="1">
-      Investigate →
-    </button>
-
-  </div>
-
-</section>
-
-<!-- STAGE 2: INVESTIGATE -->
-
-<section class="panel stage" id="stage1" hidden>
-
-  <div class="stage-header">
-
-    <div>
-
-      <div class="eyebrow">02 / Investigate</div>
-
-      <h2 tabindex="-1">
-        Collect your evidence
-      </h2>
-
-    </div>
-
-    <button data-read="investigate">
-      🔊 Listen
-    </button>
-
-  </div>
-
-  <p class="intro">
-    Look for information that helps answer your
-    research question. Books, articles, maps,
-    videos, and weather data can all be useful.
-    Keep track of where each piece of information
-    comes from.
-  </p>
-
-  <div class="subpanel">
-
-    <strong>My research question</strong>
-
-    <p id="questionReminder"
-       style="margin:8px 0 0"></p>
-
-  </div>
-
-  <div class="actions">
-
-    <a href="library.html" class="secondary">
-      📚 Find books
-    </a>
-
-    <a href="databases.html" class="secondary">
-      📰 Find articles
-    </a>
-
-    <a href="media.html" class="secondary">
-      ▶ Watch & listen
-    </a>
-
-    <a href="data.html" class="secondary">
-      📊 Explore weather data
-    </a>
-
-  </div>
-
-  <h3>My source notes</h3>
-
-  <p class="small-print">
-    Start with two sources. Add more as needed.
-    Write what you learned in your own words.
-  </p>
-
-  <div id="evidenceList"></div>
-
-  <button id="addEvidence">
-    + Add another source
-  </button>
-
-  <div class="tip">
-
-    <strong>Check before you trust</strong>
-
-    Who created your source? When was it updated?
-    What evidence does it provide? Why was it made?
-    Can another trustworthy source confirm it?
-
-    <p style="margin:10px 0 0">
-
-      <a href="databases.html#evaluate">
-        Use the source evaluation activity
-      </a>
-
-    </p>
-
-  </div>
-
-  <div class="field">
-
-    <label for="agreement">
-      What do my sources agree on?
-    </label>
-
-    <textarea id="agreement" data-field
-      placeholder="Both sources explain that..."></textarea>
-
-  </div>
-
-  <div class="field">
-
-    <label for="differences">
-      Do my sources disagree or leave me with more questions?
-    </label>
-
-    <textarea id="differences" data-field
-      placeholder="One source says..., but another source..."></textarea>
-
-  </div>
-
-  <div class="stage-footer">
-
-    <button data-stage="0">← Ask</button>
-
-    <button data-complete="1">
-      Mark section complete
-    </button>
-
-    <button class="primary" data-stage="2">
-      Connect →
-    </button>
-
-  </div>
-
-</section>
-
-<!-- STAGE 3: CONNECT -->
-
-<section class="panel stage" id="stage2" hidden>
-
-  <div class="stage-header">
-
-    <div>
-
-      <div class="eyebrow">03 / Connect</div>
-
-      <h2 tabindex="-1">
-        Make sense of the weather
-      </h2>
-
-    </div>
-
-    <button data-read="connect">🔊 Listen</button>
-
-  </div>
-
-  <p class="intro">
-    Now that you have collected some information,
-    think about how the ideas fit together.
-    What is happening in the atmosphere?
-    What is causing it?
-    What might happen next?
-  </p>
-
-  <div class="field">
-
-    <label for="claim">
-      What does my research tell me?
-    </label>
-
-    <textarea id="claim" data-field
-      placeholder="Based on my research, I think..."></textarea>
-
-  </div>
-
-  <div class="field">
-
-    <label for="supportingEvidence">
-      What evidence supports my explanation?
-    </label>
-
-    <textarea id="supportingEvidence" data-field
-      placeholder="Data, observations, or information from my sources..."></textarea>
-
-  </div>
-
-  <div class="field">
-
-    <label for="reasoning">
-      How does this evidence support my explanation?
-    </label>
-
-    <textarea id="reasoning" data-field
-      placeholder="This matters because..."></textarea>
-
-    <details>
-
-      <summary>Help me connect my ideas</summary>
-
-      <div class="starters">
-
-        <button data-insert="reasoning"
-          data-text="When warm air and cold air meet, ">
-          When warm and cold air meet...
-        </button>
-
-        <button data-insert="reasoning"
-          data-text="The weather data suggests that ">
-          The weather data suggests...
-        </button>
-
-        <button data-insert="reasoning"
-          data-text="This evidence supports my explanation because ">
-          This evidence supports my explanation...
-        </button>
-
-      </div>
-
-    </details>
-
-  </div>
-
-  <!-- WEATHER MAP PLANNING -->
-
-  <div class="subpanel">
-
-    <div class="eyebrow">Visualize your evidence</div>
-
-    <h3>Plan your weather map</h3>
-
-    <p>
-      Meteorologists use symbols to show weather
-      conditions without covering a map in words.
-      Use this guide when making your own digital
-      South Carolina weather map.
-    </p>
-
-    <div class="symbol-grid">
-
-      <div class="symbol-card">
-
-        <svg viewBox="0 0 130 55" aria-hidden="true">
-
-          <path d="M8 18 H122"
-            stroke="#68b7ff" stroke-width="4"/>
-
-          <g fill="#68b7ff">
-            <polygon points="20,18 38,18 29,34"/>
-            <polygon points="57,18 75,18 66,34"/>
-            <polygon points="94,18 112,18 103,34"/>
-          </g>
-
-        </svg>
-
-        <strong>Cold front</strong>
-
-        <p>Cold air advances in the direction of the triangles.</p>
-
-      </div>
-
-      <div class="symbol-card">
-
-        <svg viewBox="0 0 130 55" aria-hidden="true">
-
-          <path d="M8 35 H122"
-            stroke="#ff9b85" stroke-width="4"/>
-
-          <g fill="#ff9b85">
-            <path d="M18 35 A11 11 0 0 1 40 35 Z"/>
-            <path d="M54 35 A11 11 0 0 1 76 35 Z"/>
-            <path d="M90 35 A11 11 0 0 1 112 35 Z"/>
-          </g>
-
-        </svg>
-
-        <strong>Warm front</strong>
-
-        <p>Warm air advances in the direction of the semicircles.</p>
-
-      </div>
-
-      <div class="symbol-card">
-
-        <svg viewBox="0 0 130 55" aria-hidden="true">
-
-          <path d="M8 27 H122"
-            stroke="#88dcff" stroke-width="3"/>
-
-          <g fill="#68b7ff">
-            <polygon points="15,27 35,27 25,43"/>
-            <polygon points="75,27 95,27 85,43"/>
-          </g>
-
-          <g fill="#ff9b85">
-            <path d="M40 27 A12 12 0 0 1 64 27 Z"/>
-            <path d="M100 27 A12 12 0 0 1 124 27 Z"/>
-          </g>
-
-        </svg>
-
-        <strong>Stationary front</strong>
-
-        <p>A boundary that is moving very little.</p>
-
-      </div>
-
-      <div class="symbol-card">
-
-        <svg viewBox="0 0 130 55" aria-hidden="true">
-
-          <text x="65" y="43"
-            text-anchor="middle"
-            font-size="44"
-            fill="#88dcff"
-            font-weight="bold">H</text>
-
-        </svg>
-
-        <strong>High pressure</strong>
-
-        <p>Often associated with sinking air and clearer skies.</p>
-
-      </div>
-
-      <div class="symbol-card">
-
-        <svg viewBox="0 0 130 55" aria-hidden="true">
-
-          <text x="65" y="43"
-            text-anchor="middle"
-            font-size="44"
-            fill="#ff9b85"
-            font-weight="bold">L</text>
-
-        </svg>
-
-        <strong>Low pressure</strong>
-
-        <p>Often associated with rising air, clouds, and precipitation.</p>
-
-      </div>
-
-      <div class="symbol-card">
-
-        <svg viewBox="0 0 130 55" aria-hidden="true">
-
-          <ellipse cx="65" cy="27"
-            rx="36" ry="20"
-            fill="#ffda8520"
-            stroke="#ffda85"
-            stroke-width="3"
-            stroke-dasharray="6 4"/>
-
-          <text x="65" y="35"
-            text-anchor="middle"
-            font-size="24"
-            fill="#ffda85">!</text>
-
-        </svg>
-
-        <strong>Area of concern</strong>
-
-        <p>A custom marker for your forecast. Explain it in your map legend.</p>
-
-      </div>
-
-    </div>
-
-    <div class="field">
-
-      <label for="mapLocation">
-        Which part of South Carolina am I forecasting for?
-      </label>
-
-      <input type="text" id="mapLocation" data-field
-        placeholder="Midlands, Lexington, Lowcountry...">
-
-    </div>
-
-    <div class="field">
-
-      <label for="mapFeatures">
-        What will I show on my weather map?
-      </label>
-
-      <textarea id="mapFeatures" data-field
-        placeholder="Air masses, fronts, pressure systems, and areas that may experience severe weather..."></textarea>
-
-    </div>
-
-    <div class="field">
-
-      <label for="mapEvidence">
-        What information will I use to place these features?
-      </label>
-
-      <textarea id="mapEvidence" data-field
-        placeholder="Weather maps, temperature readings, radar observations..."></textarea>
-
-    </div>
-
-    <a href="data.html" class="secondary">
-      Explore maps and weather data →
-    </a>
-
-  </div>
-
-  <!-- CIRCULATION MODEL -->
-
-  <div class="subpanel">
-
-    <div class="eyebrow">Think in systems</div>
-
-    <h3>Plan your circulation model</h3>
-
-    <p>
-      Earth's surface heats unevenly. Differences
-      in temperature and density help move air
-      and water. Earth's rotation also influences
-      the direction of large-scale circulation.
-    </p>
-
-    <div class="model-demo">
-
-      <svg viewBox="0 0 500 290"
-           role="img"
-           aria-labelledby="modelTitle modelDesc">
-
-        <title id="modelTitle">
-          Simplified convection circulation model
-        </title>
-
-        <desc id="modelDesc">
-          Warm fluid rises on the left, moves across
-          the top, cools and sinks on the right,
-          then returns along the bottom.
-        </desc>
-
-        <defs>
-
-          <marker id="warmArrow"
-            markerWidth="8" markerHeight="8"
-            refX="6" refY="3"
-            orient="auto">
-
-            <path d="M0 0 L6 3 L0 6 Z"
-                  fill="#ff9b85"/>
-
-          </marker>
-
-          <marker id="coolArrow"
-            markerWidth="8" markerHeight="8"
-            refX="6" refY="3"
-            orient="auto">
-
-            <path d="M0 0 L6 3 L0 6 Z"
-                  fill="#88dcff"/>
-
-          </marker>
-
-        </defs>
-
-        <rect x="30" y="40"
-          width="440" height="200"
-          rx="18"
-          fill="#102337"
-          stroke="#35536a"/>
-
-        <ellipse cx="120" cy="218"
-          rx="85" ry="16"
-          fill="#ff9b8540"/>
-
-        <ellipse cx="380" cy="55"
-          rx="85" ry="16"
-          fill="#88dcff30"/>
-
-        <g fill="none"
-          stroke-width="5"
-          stroke-linecap="round">
-
-          <path class="flow-arrow"
-            d="M120 195 Q80 130 130 70"
-            stroke="#ff9b85"
-            marker-end="url(#warmArrow)"/>
-
-          <path class="flow-arrow"
-            d="M155 70 Q250 40 350 70"
-            stroke="#ff9b85"
-            marker-end="url(#warmArrow)"/>
-
-          <path class="flow-arrow"
-            d="M370 85 Q420 140 370 195"
-            stroke="#88dcff"
-            marker-end="url(#coolArrow)"/>
-
-          <path class="flow-arrow"
-            d="M340 205 Q245 235 150 205"
-            stroke="#88dcff"
-            marker-end="url(#coolArrow)"/>
-
-        </g>
-
-        <g font-family="Arial,sans-serif"
-           font-size="17"
-           font-weight="bold"
-           text-anchor="middle">
-
-          <text x="115" y="25"
-                fill="#ff9b85">Warm side</text>
-
-          <text x="385" y="25"
-                fill="#88dcff">Cool side</text>
-
-          <text x="120" y="135"
-                fill="#f1f7fc">Rises</text>
-
-          <text x="380" y="135"
-                fill="#f1f7fc">Sinks</text>
-
-          <text x="250" y="270"
-                fill="#bdd2e0">Unequal heating</text>
-
-        </g>
-
-      </svg>
-
-      <p class="small-print">
-        This simplified convection model shows
-        how heating and cooling can move fluid.
-        It does not show every force that affects
-        Earth's atmosphere or oceans. Your model
-        should also explain the role of Earth's rotation.
-      </p>
-
-    </div>
-
-    <div class="field">
-
-      <label for="heating">
-        How will my model show unequal heating?
-      </label>
-
-      <textarea id="heating" data-field
-        placeholder="Where is more heat absorbed? Where is less heat absorbed?"></textarea>
-
-    </div>
-
-    <div class="field">
-
-      <label for="circulation">
-        How will I show the movement of air and ocean water?
-      </label>
-
-      <textarea id="circulation" data-field
-        placeholder="Arrows, colors, labels, moving air, ocean currents..."></textarea>
-
-    </div>
-
-    <div class="field">
-
-      <label for="rotation">
-        How does Earth's rotation influence these patterns?
-      </label>
-
-      <textarea id="rotation" data-field
-        placeholder="Think about the Coriolis effect and the direction of large-scale movement."></textarea>
-
-    </div>
-
-    <div class="field">
-
-      <label for="regionalClimate">
-        How can these patterns affect a region's climate?
-      </label>
-
-      <textarea id="regionalClimate" data-field
-        placeholder="How might the movement of heat through air and water affect a region over time?"></textarea>
-
-    </div>
-
-  </div>
-
-  <div class="stage-footer">
-
-    <button data-stage="1">
-      ← Investigate
-    </button>
-
-    <button data-complete="2">
-      Mark section complete
-    </button>
-
-    <button class="primary" data-stage="3">
-      Create →
-    </button>
-
-  </div>
-
-</section>
-
-<!-- STAGE 4: CREATE -->
-
-<section class="panel stage" id="stage3" hidden>
-
-  <div class="stage-header">
-
-    <div>
-
-      <div class="eyebrow">04 / Create</div>
-
-      <h2 tabindex="-1">
-        You're the meteorologist
-      </h2>
-
-    </div>
-
-    <button data-read="create">🔊 Listen</button>
-
-  </div>
-
-  <p class="intro">
-    Your audience needs to understand what weather
-    is expected, why it is happening, and what
-    they can do to stay safe.
-    Use your research to prepare a two-to-three-minute
-    forecast and weather hazard report.
-  </p>
-
-  <div class="tip">
-
-    <strong>Talk to your audience</strong>
-
-    Imagine that someone in South Carolina
-    is deciding whether it is safe to travel
-    or spend time outside.
-
-    What would they need to know?
-
-  </div>
-
-  <h3>Build your broadcast script</h3>
-
-  <p class="small-print">
-    Use these sections to organize your ideas.
-    You can write your script in your own style.
-  </p>
-
-  <div class="field">
-
-    <label for="scriptIntro">
-      1. Introduce your forecast
-    </label>
-
-    <span class="field-help">
-      Tell your audience where you are reporting
-      from and what they can expect.
-    </span>
-
-    <textarea id="scriptIntro" data-field
-      data-script
-      placeholder="Good afternoon, South Carolina..."></textarea>
-
-    <details>
-
-      <summary>Need an opening line?</summary>
-
-      <div class="starters">
-
-        <button data-insert="scriptIntro"
-          data-text="Here's what you need to know about the weather in ">
-          Here's what you need to know...
-        </button>
-
-        <button data-insert="scriptIntro"
-          data-text="We are watching a weather system that could ">
-          We are watching a weather system...
-        </button>
-
-      </div>
-
-    </details>
-
-  </div>
-
-  <div class="field">
-
-    <label for="scriptConditions">
-      2. Explain the weather conditions
-    </label>
-
-    <span class="field-help">
-      Describe your map, air masses, fronts,
-      and pressure systems. Explain how they interact.
-    </span>
-
-    <textarea id="scriptConditions" data-field
-      data-script
-      placeholder="Looking at our weather map, we can see..."></textarea>
-
-  </div>
-
-  <div class="field">
-
-    <label for="scriptEvidence">
-      3. Explain what your evidence shows
-    </label>
-
-    <span class="field-help">
-      Use the weather data and research
-      you collected to support your prediction.
-    </span>
-
-    <textarea id="scriptEvidence" data-field
-      data-script
-      placeholder="The weather data shows that..."></textarea>
-
-    <details>
-
-      <summary>How do I mention my sources?</summary>
-
-      <p>
-        You can identify a source while speaking.
-        Your written script should also include
-        citations and a reference list.
-      </p>
-
-      <div class="starters">
-
-        <button data-insert="scriptEvidence"
-          data-text="According to ">
-          According to...
-        </button>
-
-        <button data-insert="scriptEvidence"
-          data-text="Observations from ">
-          Observations from...
-        </button>
-
-        <button data-insert="scriptEvidence"
-          data-text="The data supports this prediction because ">
-          The data supports this prediction because...
-        </button>
-
-      </div>
-
-    </details>
-
-  </div>
-
-  <div class="field">
-
-    <label for="scriptHazard">
-      4. Explain the weather hazard
-    </label>
-
-    <span class="field-help">
-      Describe which area may be affected and
-      what the possible impacts could be.
-    </span>
-
-    <textarea id="scriptHazard" data-field
-      data-script
-      placeholder="People in this area may experience..."></textarea>
-
-  </div>
-
-  <div class="field">
-
-    <label for="scriptTechnology">
-      5. Explain how technology helps
-    </label>
-
-    <span class="field-help">
-      Choose a weather technology and explain
-      how it helps people prepare for or reduce
-      the effects of dangerous weather.
-    </span>
-
-    <textarea id="scriptTechnology" data-field
-      data-script
-      placeholder="Meteorologists use... This helps people because..."></textarea>
-
-  </div>
-
-  <div class="field">
-
-    <label for="scriptSafety">
-      6. Give your audience useful advice
-    </label>
-
-    <span class="field-help">
-      Use reliable safety information.
-      Explain what people should do, not just
-      what they should be worried about.
-    </span>
-
-    <textarea id="scriptSafety" data-field
-      data-script
-      placeholder="To prepare for these conditions..."></textarea>
-
-  </div>
-
-  <div class="field">
-
-    <label for="scriptClosing">
-      7. Wrap up your forecast
-    </label>
-
-    <textarea id="scriptClosing" data-field
-      data-script
-      placeholder="That's your weather update. Remember to..."></textarea>
-
-  </div>
-
-  <div class="field">
-
-    <label for="references">
-      My references
-    </label>
-
-    <span class="field-help">
-      Include the sources you used in your
-      written forecast. Follow your teacher's
-      citation directions.
-    </span>
-
-    <textarea id="references" data-field
-      placeholder="Paste or type your references here."></textarea>
-
-    <div class="actions" style="margin-top:10px">
-
-      <a href="library.html#saved" class="secondary">
-        My saved book references
-      </a>
-
-      <a href="databases.html#saved" class="secondary">
-        My saved articles
-      </a>
-
-    </div>
-
-  </div>
-
-  <!-- LIVE SCRIPT PREVIEW -->
-
-  <div class="broadcast-preview">
-
-    <div class="preview-top">
-
-      <span>YOUR FORECAST</span>
-
-      <span>Script preview</span>
-
-    </div>
-
-    <div id="scriptPreview"
-         class="preview-content">
-      Your script will appear here as you write.
-    </div>
-
-  </div>
-
-  <div class="script-meter">
-
-    <span>
-      <strong id="wordCount">0</strong> words
-    </span>
-
-    <span>
-      Estimated speaking time:
-      <strong id="speakingTime">0:00</strong>
-    </span>
-
-  </div>
-
-  <p class="small-print">
-    The estimate uses 130 words per minute.
-    Your actual time will depend on your pace,
-    pauses, and how you explain your visuals.
-    Practice with a timer.
-  </p>
-
-  <div class="actions">
-
-    <button id="copyScript">
-      Copy my script
-    </button>
-
-    <button id="listenScript">
-      🔊 Listen to my script
-    </button>
-
-  </div>
-
-  <!-- PRACTICE TIMER -->
-
-  <div class="timer">
-
-    <div class="eyebrow">Practice your broadcast</div>
-
-    <h3>How long does your forecast take?</h3>
-
-    <span class="timer-time" id="timerTime">0:00</span>
-
-    <p id="timerFeedback" class="small-print">
-      Your presentation should last two to three minutes.
-    </p>
-
-    <div class="actions">
-
-      <button id="timerStart">Start</button>
-
-      <button id="timerPause">Pause</button>
-
-      <button id="timerReset">Reset</button>
-
-    </div>
-
-    <p class="small-print" style="margin-top:12px">
-      This timer is only for practice. It does not record you.
-    </p>
-
-  </div>
-
-  <div class="stage-footer">
-
-    <button data-stage="2">
-      ← Connect
-    </button>
-
-    <button data-complete="3">
-      Mark section complete
-    </button>
-
-    <button class="primary" data-stage="4">
-      Reflect →
-    </button>
-
-  </div>
-
-</section>
-
-<!-- STAGE 5: REFLECT -->
-
-<section class="panel stage" id="stage4" hidden>
-
-  <div class="stage-header">
-
-    <div>
-
-      <div class="eyebrow">05 / Reflect</div>
-
-      <h2 tabindex="-1">
-        Ready to share your forecast?
-      </h2>
-
-    </div>
-
-    <button data-read="reflect">
-      🔊 Listen
-    </button>
-
-  </div>
-
-  <p class="intro">
-    Take a moment to look over your work.
-    Is your forecast clear? Can you explain
-    the science behind it? Did you check
-    where your information came from?
-  </p>
+  <div class="eyebrow">Question Builder</div>
+  <h2 tabindex="-1">What are you wondering?</h2>
 
   <p>
-    Use this checklist to help prepare for
-    your presentation.
+    Start with an idea that interests you.
+    Choose a question below or write your own.
   </p>
 
-  <div id="reviewChecklist"></div>
-
-  <progress id="reviewProgress"
-    value="0" max="1"
-    aria-label="Presentation preparation checklist"></progress>
-
-  <p id="reviewStatus"
-     class="review-progress"
-     role="status"></p>
-
-  <p class="small-print">
-    This is a preparation checklist, not your
-    teacher's grading rubric. Checking a box
-    does not automatically earn a grade.
-  </p>
-
-  <h3>Think about your research</h3>
-
-  <div class="field">
-
-    <label for="reflectionLearning">
-      What did I learn that I did not know before?
-    </label>
-
-    <textarea id="reflectionLearning" data-field
-      placeholder="Before this project, I thought... Now I know..."></textarea>
-
+  <div class="grid">
+    <button data-question="How do air masses cause changes in weather?">💨 Changing weather</button>
+    <button data-question="Why do some thunderstorms become dangerous?">🌪️ Severe storms</button>
+    <button data-question="How does warm ocean water affect hurricanes?">🌀 Hurricanes</button>
+    <button data-question="How does moving air and water affect regional climate?">🌊 Oceans and climate</button>
+    <button data-question="How can meteorologists predict dangerous weather?">📡 Weather technology</button>
+    <button data-question="">💡 My own question</button>
   </div>
 
   <div class="field">
-
-    <label for="reflectionSources">
-      Which source was most helpful? Why?
-    </label>
-
-    <textarea id="reflectionSources" data-field
-      placeholder="This source helped me because..."></textarea>
-
+    <label for="question">My main research question</label>
+    <textarea id="question" data-field placeholder="How...? Why...? What causes...?"></textarea>
   </div>
 
   <div class="field">
-
-    <label for="reflectionChallenge">
-      What was challenging about finding or using information?
-    </label>
-
-    <textarea id="reflectionChallenge" data-field
-      placeholder="One challenge I faced was..."></textarea>
-
-  </div>
-
-  <div class="field">
-
-    <label for="reflectionNext">
-      What would I do differently next time?
-    </label>
-
-    <textarea id="reflectionNext" data-field
-      placeholder="Next time I would..."></textarea>
-
-  </div>
-
-  <div class="field">
-
-    <label for="newQuestion">
-      What am I still wondering about?
-    </label>
-
-    <textarea id="newQuestion" data-field
-      placeholder="After completing my research, I still wonder..."></textarea>
-
+    <label for="known">What do I already know?</label>
+    <textarea id="known" data-field></textarea>
   </div>
 
   <div class="tip">
-
-    <strong>Research does not end with one answer.</strong>
-
-    Finding new information often leads to
-    more questions. That is part of learning
-    how to investigate.
-
+    <strong>Make your question manageable.</strong>
+    <p>
+      Instead of "What is weather?", try
+      "Why do cold fronts sometimes bring thunderstorms?"
+    </p>
   </div>
 
-  <div class="stage-footer">
+  <h3>Break your question into smaller pieces</h3>
+  <p>
+    Think of the smaller questions you need to answer
+    before answering your main question.
+  </p>
 
-    <button data-stage="3">
-      ← Create
-    </button>
-
-    <button data-complete="4">
-      Mark section complete
-    </button>
-
-    <button class="primary" id="viewExport">
-      Review my work ↓
-    </button>
-
+  <div class="note">
+    <strong>Example: Why do cold fronts sometimes bring thunderstorms?</strong>
+    <p>↳ What happens when warm and cold air meet?</p>
+    <p>↳ What conditions are needed for thunderstorms?</p>
+    <p>↳ How do meteorologists predict severe storms?</p>
   </div>
 
+  <div class="branch" id="branches"></div>
+  <button id="addBranch">+ Add smaller question</button>
+
+  <h3>Keyword Wrench</h3>
+  <p>Pick out the important words. Think of synonyms or related terms.</p>
+
+  <div class="field">
+    <label for="keywords">My search keywords</label>
+    <textarea id="keywords" data-field placeholder="air masses, cold fronts, thunderstorms"></textarea>
+  </div>
+
+  <div class="actions">
+    <button data-keyword="air masses">air masses</button>
+    <button data-keyword="air pressure">air pressure</button>
+    <button data-keyword="humidity">humidity</button>
+    <button data-keyword="ocean currents">ocean currents</button>
+    <button data-keyword="Coriolis effect">Coriolis effect</button>
+  </div>
+
+  <p><a href="databases.html#search-builder">Build a database search →</a></p>
+
+  <button class="primary" data-tool="organizer">Organize my research →</button>
+</section>
+
+<!-- ORGANIZER -->
+
+<section class="panel tool-panel" id="organizerPanel" hidden>
+
+  <div class="eyebrow">Research Organizer</div>
+  <h2 tabindex="-1">Give every finding a home</h2>
+
+  <p>
+    Record each source once. Then make a separate
+    note for each useful piece of information.
+    Connect every note to the source it came from.
+  </p>
+
+  <div class="note">
+    <span class="tag">SOURCE 01</span>
+    <h3>Air Masses — NOAA</h3>
+    <p><strong>Note 01:</strong> Air masses have different temperature and moisture characteristics.</p>
+    <p><strong>Note 02:</strong> The region where an air mass forms influences its characteristics.</p>
+    <p class="small">Illustrative paraphrased notes, not direct quotations.</p>
+  </div>
+
+  <div class="tip">
+    <strong>One source can give you many notes.</strong>
+    <p>
+      Keeping the notes separate makes it easier
+      to organize information by topic, select the
+      strongest evidence, and cite it later.
+    </p>
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="addSource">+ Add source</button>
+    <a class="secondary" href="library.html">Find books</a>
+    <a class="secondary" href="databases.html">Find articles</a>
+    <a class="secondary" href="media.html">Find videos</a>
+  </div>
+
+  <h3>My source collection</h3>
+  <div id="sourceList"></div>
+
+  <details>
+    <summary>Different kinds of research notes</summary>
+    <p><strong>Quotation:</strong> Exact words. Record the page or timestamp.</p>
+    <p><strong>Paraphrase:</strong> Information explained in your own words.</p>
+    <p><strong>Data:</strong> Measurements with units, dates and locations.</p>
+    <p><strong>Observation:</strong> Something you observed yourself.</p>
+    <p><strong>Interpretation:</strong> Your explanation of what evidence means.</p>
+  </details>
+
+  <h3>My individual findings</h3>
+
+  <div class="actions">
+    <button class="primary" id="addNote">+ Add research note</button>
+    <button id="copyNotes">Copy itemized findings</button>
+  </div>
+
+  <div class="fields">
+    <div class="field">
+      <label for="noteSearch">Search notes</label>
+      <input id="noteSearch" type="search" placeholder="Search my findings">
+    </div>
+    <div class="field">
+      <label for="noteFilter">Priority</label>
+      <select id="noteFilter">
+        <option value="All">All notes</option>
+        <option>Unsorted</option>
+        <option>Essential</option>
+        <option>Supporting</option>
+        <option>Needs checking</option>
+        <option>Set aside</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="noteList"></div>
+  <button class="primary" data-tool="priority">Choose my strongest evidence →</button>
+</section>
+
+<!-- EVIDENCE GAUGE -->
+
+<section class="panel tool-panel" id="priorityPanel" hidden>
+
+  <div class="eyebrow">Evidence Gauge</div>
+  <h2 tabindex="-1">Which information is worth using?</h2>
+  <p>
+    A source can be accurate and still be unhelpful
+    for your particular question. Think about
+    usefulness and reliability separately.
+  </p>
+
+  <div class="grid">
+    <div class="note"><strong>Relevance</strong><p>Does this information help answer my question?</p></div>
+    <div class="note"><strong>Authority</strong><p>Does the author have relevant knowledge?</p></div>
+    <div class="note"><strong>Accuracy</strong><p>What evidence supports the claim?</p></div>
+    <div class="note"><strong>Currency</strong><p>Is it recent enough for this question?</p></div>
+    <div class="note"><strong>Purpose</strong><p>Why was this information created?</p></div>
+    <div class="note"><strong>Corroboration</strong><p>Can another trustworthy source support it?</p></div>
+  </div>
+
+  <div class="tip">
+    <strong>Newer does not always mean better.</strong>
+    <p>An older science book may explain basic air pressure well. Yesterday's forecast, however, may not describe today's conditions.</p>
+  </div>
+
+  <h3>Practice sorting evidence</h3>
+  <p><strong>Question:</strong> Why do cold fronts sometimes bring thunderstorms?</p>
+  <div id="practice"></div>
+
+  <h3>Compare two of your own sources</h3>
+  <div class="fields">
+    <div class="field"><label for="compareA">First source</label><select id="compareA" data-field></select></div>
+    <div class="field"><label for="compareB">Second source</label><select id="compareB" data-field></select></div>
+  </div>
+  <div class="grid" id="comparison"></div>
+
+  <div class="field">
+    <label for="agreement">What do they agree on?</label>
+    <textarea id="agreement" data-field></textarea>
+  </div>
+  <div class="field">
+    <label for="difference">What is different or missing?</label>
+    <textarea id="difference" data-field></textarea>
+  </div>
+  <div class="field">
+    <label for="decision">Which would I prioritize, and why?</label>
+    <textarea id="decision" data-field></textarea>
+  </div>
+
+  <button id="saveComparison">Save comparison</button>
+  <div id="savedComparisons"></div>
+
+  <h3>Sort your own findings</h3>
+
+  <div class="note">
+    <p><strong>Essential:</strong> Directly supports your explanation.</p>
+    <p><strong>Supporting:</strong> Adds background or context.</p>
+    <p><strong>Needs checking:</strong> Requires more verification.</p>
+    <p><strong>Set aside:</strong> Does not help answer your question.</p>
+  </div>
+
+  <div id="priorityList"></div>
+
+  <button class="primary" data-tool="synthesis">Connect my findings →</button>
+</section>
+
+<!-- SYNTHESIS -->
+
+<section class="panel tool-panel" id="synthesisPanel" hidden>
+
+  <div class="eyebrow">Connect the Dots</div>
+  <h2 tabindex="-1">Turn information into understanding</h2>
+
+  <div class="grid">
+    <div class="note">
+      <h3>Summary</h3>
+      <p>One source explains that cold fronts can lift warmer air. Another explains that thunderstorms need favorable atmospheric conditions.</p>
+    </div>
+    <div class="note">
+      <h3>Synthesis</h3>
+      <p>Cold fronts can provide the lift needed for thunderstorms when sufficient moisture and atmospheric instability are present.</p>
+    </div>
+  </div>
+
+  <p>
+    Synthesis means using information from
+    different places to form an explanation
+    of your own.
+  </p>
+
+  <h3>My findings grouped by topic</h3>
+  <div id="themes"></div>
+
+  <div class="field">
+    <label for="patterns">What patterns do I notice?</label>
+    <textarea id="patterns" data-field placeholder="Several of my sources explain that..."></textarea>
+  </div>
+
+  <div class="field">
+    <label for="missing">What information do I still need?</label>
+    <textarea id="missing" data-field></textarea>
+  </div>
+
+  <h3>Claim, evidence and reasoning</h3>
+
+  <div class="field">
+    <label for="claim">My claim — what do I think is happening?</label>
+    <textarea id="claim" data-field></textarea>
+  </div>
+
+  <div class="field">
+    <label for="evidence">My evidence — which findings support my claim?</label>
+    <textarea id="evidence" data-field placeholder="Note 01 from Source 02..."></textarea>
+  </div>
+
+  <div class="field">
+    <label for="reasoning">My reasoning — how does the evidence support my claim?</label>
+    <textarea id="reasoning" data-field></textarea>
+  </div>
+
+  <button class="primary" data-tool="citation">Give credit to my sources →</button>
+</section>
+
+<!-- CITATION STAMP -->
+
+<section class="panel tool-panel" id="citationPanel" hidden>
+
+  <div class="eyebrow">Citation Stamp</div>
+  <h2 tabindex="-1">Show where your information came from</h2>
+
+  <p>
+    A citation connects information to the person
+    or organization that created it.
+    A reference helps your reader find the source.
+  </p>
+
+  <div class="note">
+    <strong>In your writing</strong>
+    <p>Cold fronts can lift warmer air (Author, Year).</p>
+    <strong>In your reference list</strong>
+    <p>Author, A. A. (Year). <em>Book title.</em> Publisher.</p>
+  </div>
+
+  <div class="tip">
+    <strong>Even paraphrased information needs credit.</strong>
+    <p>Direct quotations also need quotation marks and a page number, paragraph number or timestamp.</p>
+  </div>
+
+  <label for="citationNote">Choose one of my findings</label>
+  <select id="citationNote"></select>
+  <div class="preview" id="citationPreview" style="margin-top:12px"></div>
+  <button id="copyCitation" style="margin-top:12px">Copy cited finding</button>
+
+  <h3>Reference templates</h3>
+  <label for="citationType">Source type</label>
+  <select id="citationType">
+    <option>Book</option>
+    <option>Website</option>
+    <option>Magazine article</option>
+    <option>Journal article</option>
+    <option>Video</option>
+    <option>Data set</option>
+  </select>
+  <div id="template" class="preview" style="margin-top:12px"></div>
+
+  <h3>My reference drafts</h3>
+  <div id="references"></div>
+  <div class="actions">
+    <button id="copyReferences">Copy all references</button>
+    <button id="copyUsedReferences">Copy outline references</button>
+  </div>
+  <p class="small">
+    Reference drafts need to be checked against the original publication.
+    Use n.d. when a date cannot be found. Do not invent missing details.
+    Italicize the appropriate titles in your final document.
+  </p>
+</section>
+
+<!-- VOCABULARY -->
+
+<section class="panel tool-panel" id="vocabularyPanel" hidden>
+
+  <div class="eyebrow">Weather Decoder</div>
+  <h2 tabindex="-1">Make sense of science words</h2>
+  <p>
+    Look up unfamiliar words. Then try explaining
+    them as if you were helping a friend.
+  </p>
+
+  <label for="vocabSearch">Find a term</label>
+  <input id="vocabSearch" type="search" placeholder="Coriolis, humidity, convection...">
+  <div class="grid" id="vocabBank"></div>
+
+  <h3>My personal glossary</h3>
+
+  <div class="field"><label for="word">Word</label><input id="word"></div>
+  <div class="field"><label for="definition">Definition in my own words</label><textarea id="definition"></textarea></div>
+  <div class="field"><label for="wordExample">Example or connection</label><textarea id="wordExample"></textarea></div>
+  <div class="field"><label for="wordSource">Source of definition</label><select id="wordSource"></select></div>
+
+  <button id="addWord">Save vocabulary word</button>
+  <div id="glossary"></div>
+</section>
+
+<!-- FORECAST OUTLINE -->
+
+<section class="panel tool-panel" id="outlinePanel" hidden>
+
+  <div class="eyebrow">Forecast Organizer</div>
+  <h2 tabindex="-1">Give your strongest evidence some order</h2>
+
+  <p>
+    You do not need to use every fact you collected.
+    Choose the essential and supporting findings
+    that will help your audience understand the weather.
+  </p>
+
+  <div class="field"><label for="outlineNote">Choose a finding</label><select id="outlineNote"></select></div>
+  <div class="field">
+    <label for="outlineGroup">Where does it belong?</label>
+    <select id="outlineGroup">
+      <option value="conditions">What's happening?</option>
+      <option value="causes">Why is it happening?</option>
+      <option value="prediction">What's likely to happen next?</option>
+      <option value="impacts">Why does it matter?</option>
+      <option value="technology">What can help?</option>
+    </select>
+  </div>
+  <button class="primary" id="addOutline">Add to outline</button>
+
+  <div id="outlineBoard"></div>
+
+  <button id="copyOutline">Copy cited outline</button>
+
+  <div class="field">
+    <label for="script">My forecast script</label>
+    <textarea id="script" data-field style="min-height:220px" placeholder="Write your forecast in your own words."></textarea>
+  </div>
+
+  <p id="scriptLength" class="small"></p>
+
+  <div class="actions">
+    <button id="copyScript">Copy script</button>
+    <button id="listenScript">🔊 Listen to script</button>
+    <button class="primary" data-tool="broadcast">Practice presenting →</button>
+  </div>
+</section>
+
+<!-- BROADCAST -->
+
+<section class="panel tool-panel" id="broadcastPanel" hidden>
+
+  <div class="eyebrow">Broadcast Mic</div>
+  <h2 tabindex="-1">Ready to share what you know?</h2>
+
+  <p>
+    Prepare your two-to-three-minute weather
+    forecast and hazard report.
+  </p>
+
+  <div id="checklist"></div>
+
+  <p><a href="data.html#symbols">Review weather map symbols →</a></p>
+
+  <div class="note">
+    <h3>Practice timer</h3>
+    <div class="timer" id="time">0:00</div>
+    <div class="actions">
+      <button id="startTimer">Start</button>
+      <button id="pauseTimer">Pause</button>
+      <button id="resetTimer">Reset</button>
+    </div>
+    <p class="small">Aim for two to three minutes. This timer does not record you.</p>
+  </div>
+
+  <h3>Reflect on your research</h3>
+  <div class="field">
+    <label for="reflection">What did I learn about finding and using information?</label>
+    <textarea id="reflection" data-field></textarea>
+  </div>
+  <div class="field">
+    <label for="bestSource">Which source was most useful, and why?</label>
+    <textarea id="bestSource" data-field></textarea>
+  </div>
+  <div class="field">
+    <label for="nextTime">What would I do differently next time?</label>
+    <textarea id="nextTime" data-field></textarea>
+  </div>
+  <a class="primary" href="#export">Review my research notebook ↓</a>
 </section>
 
 </div>
 
 <!-- SIDEBAR -->
 
-<aside class="sidebar" aria-label="Research help">
-
-  <div class="sidebar-card">
-
-    <div class="eyebrow">Need information?</div>
-
-    <h3>Explore the Weather Lab</h3>
-
-    <a href="library.html">
-      📚 Weather Library
-    </a>
-
-    <a href="databases.html">
-      🔎 Research Center
-    </a>
-
-    <a href="media.html">
-      ▶ Weather Media
-    </a>
-
-    <a href="data.html">
-      📊 Weather Data
-    </a>
-
-    <a href="field-station.html">
-      🌎 Beyond the classroom
-    </a>
-
+<aside class="sidebar">
+  <div class="panel">
+    <div class="eyebrow">Keep your focus</div>
+    <h3>My question</h3>
+    <p id="sideQuestion">No question entered yet.</p>
+    <button data-tool="question">Edit question</button>
   </div>
-
-  <div class="sidebar-card">
-
-    <div class="eyebrow">Your work</div>
-
-    <h3>Keep a copy</h3>
-
-    <p class="small-print">
-      Your notes are stored on this device
-      when browser storage is available.
-      Copy your work into your Inquiry Log
-      so you do not lose it.
-    </p>
-
-    <button id="sidebarCopy"
-      style="width:100%">
-      Copy all my notes
-    </button>
-
-    <p id="sidebarStatus"
-       class="status"
-       role="status"></p>
-
+  <div class="panel">
+    <h3>Find information</h3>
+    <a href="library.html">🌊 Ocean of Books</a>
+    <a href="databases.html">🌧️ Research Rain</a>
+    <a href="media.html">🌪️ Media Tornado</a>
+    <a href="data.html">📡 Weather Observatory</a>
+    <a href="field-station.html">🚐 Weather Van</a>
   </div>
-
-  <div class="sidebar-card">
-
-    <div class="eyebrow">Learning support</div>
-
-    <h3>Work your way</h3>
-
-    <p class="small-print">
-      You can type short notes before writing
-      complete sentences.
-    </p>
-
-    <p class="small-print">
-      If your device supports dictation,
-      you can also use speech-to-text.
-    </p>
-
-    <p class="small-print">
-      Use the Listen buttons to hear directions.
-      Ask your teacher or librarian whenever
-      you need help.
-    </p>
-
+  <div class="panel">
+    <h3>Your research</h3>
+    <p class="small" id="saveStatus" role="status">Notes are saved in this browser when possible.</p>
+    <button id="quickCopy">Copy my notebook</button>
   </div>
-
 </aside>
 
 </div>
 
 <!-- EXPORT -->
 
-<section class="panel export-panel" id="export">
+<section class="panel export" id="export">
 
-  <div class="eyebrow">Keep your research</div>
-
-  <h2>My project notebook</h2>
-
-  <p class="intro">
-    Everything you entered in the toolkit
-    can be collected here.
-    Copy your notes into your Meteorologist's
-    Inquiry Log or save a copy for later.
+  <h2>My research notebook</h2>
+  <p>
+    Keep a copy of your research. You can paste
+    the information into your Meteorologist's
+    Inquiry Log or use it to prepare your forecast.
   </p>
 
   <div class="actions">
-
-    <button class="primary" id="copyNotebook">
-      Copy all my work
-    </button>
-
-    <button id="downloadNotebook">
-      Save as text file
-    </button>
-
-    <button id="printNotebook">
-      Print my work
-    </button>
-
+    <button class="primary" id="copyNotebook">Copy notebook</button>
+    <button id="download">Save as text file</button>
+    <button id="print">Print</button>
+    <button id="clearAll">Start over</button>
   </div>
 
-  <details id="notebookDetails">
-
-    <summary>Preview my notebook</summary>
-
-    <div class="export-preview" id="notebookPreview"></div>
-
+  <p id="status" role="status"></p>
+  <details id="previewDetails">
+    <summary>Preview notebook</summary>
+    <div id="notebook" class="preview"></div>
   </details>
 
-  <p id="exportStatus"
-     class="status"
-     role="status"></p>
-
-  <p class="small-print">
-    This toolkit helps you prepare your work.
-    It does not submit assignments to your teacher.
-    No account is required, and this page does not
-    send your written notes to a server.
+  <p class="small">
+    This toolkit uses local browser storage.
+    It does not submit your work to your teacher.
+    Save a separate copy before switching devices.
   </p>
-
-  <details>
-
-    <summary>Clear my workspace</summary>
-
-    <p>
-      This will remove your saved toolkit notes
-      from this browser. Copy or save your work first.
-    </p>
-
-    <button id="clearWorkspace">
-      Clear all toolkit notes
-    </button>
-
-  </details>
-
 </section>
 
-<nav class="next-links" aria-label="Continue exploring">
-
-  <a href="index.html" class="secondary">
-    ← Weather Lab
-  </a>
-
-  <a href="field-station.html" class="primary">
-    Beyond the classroom →
-  </a>
-
-</nav>
-
 <footer>
-
-  <p>
-    <strong>
-      The Atmospheric Engine:
-      Air Masses and Wild Weather
-    </strong>
-  </p>
-
-  <p>
-    Research Toolkit · Grade 6 Earth and Space Science
-  </p>
-
-  <p>
-    Designed by Riley Sellers, MLIS candidate,
-    University of South Carolina.
-  </p>
-
-  <p>
-    Independently developed educational resource.
-    Not an official school or library website.
-  </p>
-
-  <p>
-    Weather illustrations are simplified learning
-    aids and are not live forecasts.
-    For actual weather emergencies, follow official
-    National Weather Service guidance.
-  </p>
-
+  <p>The Atmospheric Engine: Air Masses and Wild Weather</p>
+  <p>Designed by Riley Sellers, MLIS candidate, University of South Carolina.</p>
+  <p>Independent educational resource. Citation templates are instructional aids.</p>
 </footer>
 
 </main>
 
+<!-- SOURCE EDITOR -->
+
+<dialog id="sourceDialog" aria-labelledby="sourceTitle">
+  <div class="dialog-head">
+    <h2 id="sourceTitle">Source record</h2>
+    <button data-close="sourceDialog">✕ Close</button>
+  </div>
+
+  <form id="sourceForm">
+    <div class="fields">
+      <div class="field full"><label for="sTitle">Title</label><input id="sTitle" required></div>
+      <div class="field"><label for="sAuthor">Author or organization</label><input id="sAuthor"></div>
+      <div class="field"><label for="sShort">Last name or organization for citation</label><input id="sShort"></div>
+      <div class="field"><label for="sYear">Year or publication date</label><input id="sYear" placeholder="Year or n.d."></div>
+      <div class="field">
+        <label for="sType">Source type</label>
+        <select id="sType">
+          <option>Book</option><option>Website</option><option>Magazine article</option>
+          <option>Journal article</option><option>Video</option><option>Data set</option><option>Other</option>
+        </select>
+      </div>
+      <div class="field full"><label for="sPublisher">Publisher, publication or platform</label><input id="sPublisher"></div>
+      <div class="field full"><label for="sDetails">Edition, volume, issue or page range</label><input id="sDetails"></div>
+      <div class="field full"><label for="sURL">Link or catalog information</label><input id="sURL"></div>
+      <div class="field full"><label for="sTopic">What is this source about?</label><input id="sTopic"></div>
+    </div>
+
+    <details>
+      <summary>Evaluate this source</summary>
+      <div class="field"><label for="sAuthority">What makes the author knowledgeable?</label><textarea id="sAuthority"></textarea></div>
+      <div class="field"><label for="sAccuracy">What evidence supports the information?</label><textarea id="sAccuracy"></textarea></div>
+      <div class="field"><label for="sCurrency">Is it recent enough for my question?</label><textarea id="sCurrency"></textarea></div>
+      <div class="field"><label for="sPurpose">Why was it created?</label><textarea id="sPurpose"></textarea></div>
+      <div class="field"><label for="sCorroboration">What other source supports it?</label><textarea id="sCorroboration"></textarea></div>
+      <div class="field"><label for="sUsefulness">How does it help answer my question?</label><textarea id="sUsefulness"></textarea></div>
+    </details>
+
+    <div class="field">
+      <label for="sJudgment">My decision</label>
+      <select id="sJudgment">
+        <option>Not reviewed</option>
+        <option>Strong source</option>
+        <option>Useful background</option>
+        <option>Needs checking</option>
+        <option>Set aside</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sReference">Completed reference, if you have one</label>
+      <textarea id="sReference" placeholder="Paste a citation you have checked, or leave blank for a draft."></textarea>
+    </div>
+
+    <button class="primary" type="submit">Save source</button>
+  </form>
+</dialog>
+
+<!-- NOTE EDITOR -->
+
+<dialog id="noteDialog" aria-labelledby="noteTitle">
+  <div class="dialog-head">
+    <h2 id="noteTitle">Research finding</h2>
+    <button data-close="noteDialog">✕ Close</button>
+  </div>
+
+  <form id="noteForm">
+
+    <div class="field">
+      <label for="nSource">Where did this information come from?</label>
+      <select id="nSource"></select>
+    </div>
+
+    <div class="fields">
+      <div class="field">
+        <label for="nType">Information type</label>
+        <select id="nType">
+          <option>Paraphrase</option><option>Quotation</option><option>Data</option>
+          <option>Observation</option><option>Interpretation</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="nTheme">Topic or category</label>
+        <input id="nTheme" placeholder="Air masses">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="nText">One important piece of information</label>
+      <textarea id="nText" required></textarea>
+    </div>
+
+    <div class="field">
+      <label for="nLocator">Page, paragraph, timestamp or observation details</label>
+      <input id="nLocator" placeholder="p. 12, para. 4, 2:14...">
+    </div>
+
+    <div class="field">
+      <label for="nRelevance">How does this help answer my question?</label>
+      <textarea id="nRelevance"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="nPriority">Priority</label>
+      <select id="nPriority">
+        <option>Unsorted</option><option>Essential</option><option>Supporting</option>
+        <option>Needs checking</option><option>Set aside</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="nReason">Why did I choose this priority?</label>
+      <textarea id="nReason"></textarea>
+    </div>
+
+    <p id="noteError" role="status"></p>
+    <button type="submit" class="primary">Save finding</button>
+  </form>
+</dialog>
+
 <script>
 "use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+function get(k,d){try{return localStorage.getItem(k)??d}catch{return d}}
+function set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}}
 
-const $ = id => document.getElementById(id);
-
-const STORAGE_KEY = "weatherToolkitV1";
-
-/* Storage */
-
-function retrieve(key,fallback=null){
-  try{
-    return localStorage.getItem(key) ?? fallback;
-  }catch(error){
-    return fallback;
-  }
-}
-
-function store(key,value){
-  try{
-    localStorage.setItem(key,value);
-    return true;
-  }catch(error){
-    return false;
-  }
-}
-
-function escapeHTML(value){
-  return String(value ?? "").replace(
-    /[&<>"']/g,
-    char=>({
-      "&":"&amp;",
-      "<":"&lt;",
-      ">":"&gt;",
-      '"':"&quot;",
-      "'":"&#39;"
-    })[char]
-  );
-}
-
-function scrollBehavior(){
-
-  return document.body.classList.contains("no-motion")
-    || window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ? "auto"
-    : "smooth";
-}
-
-/* Accessibility */
-
-let fontSize=Number(retrieve("weatherFontSize",100));
-
-if(!Number.isFinite(fontSize)){
-  fontSize=100;
-}
-
-function setFont(value){
-
-  fontSize=Math.max(90,Math.min(150,value));
-
-  document.documentElement.style.fontSize=
-    fontSize+"%";
-
-  store("weatherFontSize",fontSize);
-}
-
-setFont(fontSize);
-
-$("smaller").onclick=()=>setFont(fontSize-10);
-$("normal").onclick=()=>setFont(100);
-$("larger").onclick=()=>setFont(fontSize+10);
-
-function setContrast(on){
-
-  document.body.classList.toggle("high-contrast",on);
-
-  $("contrast").setAttribute("aria-pressed",String(on));
-
-  store("weatherContrast",on);
-}
-
-setContrast(retrieve("weatherContrast")==="true");
-
-$("contrast").onclick=()=>{
-
-  setContrast(
-    !document.body.classList.contains("high-contrast")
-  );
+const KEY="weatherSatelliteLabV1";
+const groups={
+ conditions:"What's happening?",
+ causes:"Why is it happening?",
+ prediction:"What's likely to happen next?",
+ impacts:"Why does it matter?",
+ technology:"What can help?"
 };
 
-function setMotion(on){
-
-  document.body.classList.toggle("no-motion",on);
-
-  document.documentElement.classList.toggle("no-motion",on);
-
-  $("motion").setAttribute("aria-pressed",String(on));
-
-  $("motion").textContent=
-    on?"Resume motion":"Pause motion";
-
-  store("weatherMotion",on);
-}
-
-setMotion(
-  retrieve("weatherMotion")==="true" ||
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches
-);
-
-$("motion").onclick=()=>{
-
-  setMotion(
-    !document.body.classList.contains("no-motion")
-  );
-};
-
-/* Read aloud */
-
-let currentUtterance=null;
-
-function speak(text){
-
-  if(!("speechSynthesis" in window)){
-
-    alert("Read aloud is unavailable in this browser.");
-    return;
-  }
-
-  window.speechSynthesis.cancel();
-
-  currentUtterance=new SpeechSynthesisUtterance(text);
-
-  currentUtterance.lang="en-US";
-  currentUtterance.rate=.9;
-
-  const voices=window.speechSynthesis.getVoices();
-
-  const voice=voices.find(item=>item.lang==="en-US")
-    || voices.find(item=>item.lang.startsWith("en"));
-
-  if(voice){
-    currentUtterance.voice=voice;
-  }
-
-  currentUtterance.onerror=event=>{
-
-    if(
-      event.error!=="interrupted" &&
-      event.error!=="canceled"
-    ){
-      alert("Audio could not play. Check your browser's speech settings.");
-    }
-  };
-
-  window.speechSynthesis.speak(currentUtterance);
-}
-
-function stopSpeech(){
-
-  if("speechSynthesis" in window){
-    window.speechSynthesis.cancel();
-  }
-}
-
-$("stopAudio").onclick=stopSpeech;
-
-window.addEventListener("pagehide",stopSpeech);
-
-const readingText={
-
-  welcome:
-    "Welcome to the Research Toolkit. " +
-    "Use this space to collect ideas, investigate weather, " +
-    "and prepare your forecast. " +
-    "You can work at your own pace and return to your notes later.",
-
-  ask:
-    "Think about a weather event or pattern that interests you. " +
-    "Write what you already know. Then develop a research question. " +
-    "Choose important keywords to help you find information.",
-
-  investigate:
-    "Look for information that helps answer your research question. " +
-    "Record the title, author, and date of each source. " +
-    "Write what you learned in your own words. " +
-    "Compare your sources and look for evidence that supports your ideas.",
-
-  connect:
-    "Think about how your evidence fits together. " +
-    "Explain what is happening in the atmosphere and why. " +
-    "Plan your South Carolina weather map. " +
-    "Then plan a model showing how unequal heating and Earth's rotation " +
-    "influence the movement of air and ocean water.",
-
-  create:
-    "Prepare a two to three minute weather forecast. " +
-    "Introduce the location. Explain the weather conditions and evidence. " +
-    "Describe the hazard, the technology that helps people prepare, " +
-    "and useful safety advice. " +
-    "Practice your script using the timer.",
-
-  reflect:
-    "Review your work before presenting. " +
-    "Make sure your forecast is supported by evidence. " +
-    "Check your map, model, script, and references. " +
-    "Think about what you learned and what you would do differently next time."
-
-};
-
-/* Notebook state */
-
-function newEvidence(){
-
+function fresh(){
   return {
-    title:"",
-    author:"",
-    date:"",
-    url:"",
-    type:"",
-    evidence:"",
-    interpretation:"",
-    evaluation:""
+    fields:{},branches:["","",""],sources:[],notes:[],comparisons:[],glossary:[],
+    outline:{conditions:[],causes:[],prediction:[],impacts:[],technology:[]},
+    checks:[],nextSource:1,nextNote:1,tool:"question"
   };
 }
+let state=fresh();
+try{state={...fresh(),...JSON.parse(get(KEY,"{}"))}}catch{}
 
-function freshState(){
-
-  return {
-    fields:{},
-    evidence:[newEvidence(),newEvidence()],
-    completed:[],
-    checked:[],
-    currentStage:0
-  };
+function save(){
+  const ok=set(KEY,JSON.stringify(state));
+  $("saveStatus").textContent=ok?"Research saved on this device.":"Storage unavailable. Copy your notebook.";
+}
+function source(id){return state.sources.find(s=>String(s.id)===String(id))}
+function note(id){return state.notes.find(n=>String(n.id)===String(id))}
+function pad(n){return String(n).padStart(2,"0")}
+function sourceLabel(id){
+  const s=source(id);
+  return s?"Source "+pad(s.id)+" — "+s.title:id==="own"?"My own observation or interpretation":"Source not recorded";
+}
+function shortName(s){return s.short||s.author||s.title}
+function year(s){return (s.year||"").match(/\b\d{4}\b/)?.[0]||"n.d."}
+function cite(n){
+  const s=source(n.source);
+  if(!s)return n.source==="own"?"(My "+n.type.toLowerCase()+(n.locator?", "+n.locator:"")+")":"[Source needed]";
+  return "("+shortName(s)+", "+year(s)+(n.locator?", "+n.locator:"")+")";
+}
+function cited(n){
+  const text=n.type==="Quotation"?'“'+n.text.replace(/^["“]|["”]$/g,"")+'”':n.text.replace(/\.$/,"");
+  return text+" "+cite(n)+".";
+}
+function reference(s){
+  if(s.reference)return s.reference;
+  const title=s.title+(s.type==="Video"?" [Video]":s.type==="Data set"?" [Data set]":"");
+  return [
+    s.author?s.author+". ("+(s.year||"n.d.")+").":title+". ("+(s.year||"n.d.")+").",
+    s.author?title+".":"",
+    s.publisher&&s.publisher!==s.author?s.publisher+".":"",
+    s.details?s.details+".":"",
+    s.url
+  ].filter(Boolean).join(" ");
+}
+function sourceOptions(own=false){
+  return '<option value="">Choose a source</option>'+
+    (own?'<option value="own">My own observation or interpretation</option>':"")+
+    state.sources.map(s=>`<option value="${s.id}">${esc(sourceLabel(s.id))}</option>`).join("");
+}
+function refill(id,html,value){
+  const el=$(id),old=value??el.value;
+  el.innerHTML=html;
+  el.value=Array.from(el.options).some(o=>o.value===String(old))?old:"";
+}
+async function copy(text){
+  if(!text.trim())return;
+  try{await navigator.clipboard.writeText(text);$("status").textContent="Copied.";alert("Copied to your clipboard.")}
+  catch{$("status").textContent="Copy unavailable. Use the notebook preview."}
 }
 
-let state=freshState();
+function openTool(name,focus=true){
+  if(!$(name+"Panel"))name="question";
+  document.querySelectorAll(".tool-panel").forEach(p=>p.hidden=p.id!==name+"Panel");
+  document.querySelectorAll("#toolNav button").forEach(b=>{
+    if(b.dataset.tool===name)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
+  });
+  state.tool=name;render();save();
+  if(focus){$(name+"Panel").scrollIntoView({block:"start"});$(name+"Panel").querySelector("h2").focus()}
+}
 
-try{
+document.querySelectorAll("[data-field]").forEach(el=>{
+  el.value=state.fields[el.id]||"";
+  el.addEventListener("input",()=>{
+    state.fields[el.id]=el.value;save();updateText();
+  });
+});
 
-  const saved=JSON.parse(retrieve(STORAGE_KEY,"null"));
-
-  if(saved && typeof saved==="object"){
-
-    state={
-      ...freshState(),
-      ...saved
-    };
+function renderBranches(){
+  $("branches").innerHTML=state.branches.map((b,i)=>`
+    <div class="branch-row">
+      <label>Smaller question ${i+1}
+        <input data-branch="${i}" value="${esc(b)}">
+      </label>
+      <button data-remove-branch="${i}" aria-label="Remove question ${i+1}">Remove</button>
+    </div>`).join("");
+}
+$("branches").oninput=e=>{
+  if(e.target.dataset.branch!==undefined){
+    state.branches[Number(e.target.dataset.branch)]=e.target.value;save();updateText();
   }
+};
+$("addBranch").onclick=()=>{state.branches.push("");renderBranches();save();$("branches").querySelector("div:last-child input").focus()};
 
-}catch(error){
-  console.warn("Unable to load toolkit notes.");
+const sFields={
+ title:"sTitle",author:"sAuthor",short:"sShort",year:"sYear",type:"sType",
+ publisher:"sPublisher",details:"sDetails",url:"sURL",topic:"sTopic",
+ authority:"sAuthority",accuracy:"sAccuracy",currency:"sCurrency",purpose:"sPurpose",
+ corroboration:"sCorroboration",usefulness:"sUsefulness",judgment:"sJudgment",reference:"sReference"
+};
+const nFields={
+ source:"nSource",type:"nType",theme:"nTheme",text:"nText",locator:"nLocator",
+ relevance:"nRelevance",priority:"nPriority",reason:"nReason"
+};
+let editSource=null,editNote=null,lastFocus;
+
+function openDialog(id){
+  lastFocus=document.activeElement;$(id).showModal();
+}
+document.querySelectorAll("dialog").forEach(d=>d.onclose=()=>{if(lastFocus&&document.contains(lastFocus))lastFocus.focus()});
+
+function sourceEditor(id=null){
+  editSource=id;const s=source(id);
+  $("sourceForm").reset();
+  Object.entries(sFields).forEach(([k,field])=>{
+    $(field).value=s?.[k]??(k==="type"?"Book":k==="judgment"?"Not reviewed":"");
+  });
+  openDialog("sourceDialog");
+}
+$("addSource").onclick=()=>sourceEditor();
+$("sourceForm").onsubmit=e=>{
+  e.preventDefault();
+  const s={id:editSource?Number(editSource):state.nextSource++};
+  Object.entries(sFields).forEach(([k,field])=>s[k]=$(field).value.trim());
+  if(!s.title)return;
+  if(editSource)state.sources=state.sources.map(x=>x.id===s.id?s:x);
+  else state.sources.push(s);
+  $("sourceDialog").close();render();save();
+};
+
+function noteEditor(id=null,sourceId=""){
+  editNote=id;const n=note(id);
+  $("noteForm").reset();$("nSource").innerHTML=sourceOptions(true);
+  Object.entries(nFields).forEach(([k,field])=>{
+    $(field).value=n?.[k]??(k==="source"?sourceId:k==="type"?"Paraphrase":k==="priority"?"Unsorted":"");
+  });
+  $("noteError").textContent="";openDialog("noteDialog");
+}
+$("addNote").onclick=()=>noteEditor();
+$("noteForm").onsubmit=e=>{
+  e.preventDefault();
+  const n={id:editNote?Number(editNote):state.nextNote++};
+  Object.entries(nFields).forEach(([k,field])=>n[k]=$(field).value.trim());
+  if(!n.text)return;
+  if(["Paraphrase","Quotation","Data"].includes(n.type)&&!source(n.source)){
+    $("noteError").textContent="Connect this finding to a source first.";return;
+  }
+  if(n.type==="Quotation"&&!n.locator){
+    $("noteError").textContent="Add a page number, paragraph or timestamp.";return;
+  }
+  if(n.type==="Observation"&&(!n.source||!n.locator)){
+    $("noteError").textContent="Record the source, date, time and place of the observation.";return;
+  }
+  n.theme=n.theme||"Other findings";
+  if(editNote)state.notes=state.notes.map(x=>x.id===n.id?n:x);
+  else state.notes.push(n);
+  if(!["Essential","Supporting"].includes(n.priority))removeFromOutline(n.id);
+  $("noteDialog").close();render();save();
+};
+
+function renderSources(){
+  $("sourceList").innerHTML=state.sources.map(s=>`
+    <article class="record">
+      <span class="tag">SOURCE ${pad(s.id)}</span> <span class="tag">${esc(s.judgment)}</span>
+      <h3>${esc(s.title)}</h3>
+      <p class="small">${esc(s.author||"Author not recorded")} · ${esc(s.year||"Date not recorded")} · ${esc(s.type)}</p>
+      <p>${state.notes.filter(n=>String(n.source)===String(s.id)).length} connected findings</p>
+      <div class="actions">
+        <button data-note-from="${s.id}">+ Add finding</button>
+        <button data-edit-source="${s.id}">Edit / evaluate</button>
+        <button data-remove-source="${s.id}">Remove</button>
+      </div>
+    </article>`).join("")||'<p class="small">No sources added yet.</p>';
 }
 
-if(!state.fields || typeof state.fields!=="object"){
-  state.fields={};
-}
+function priorityClass(p){return p==="Essential"?"essential":p==="Supporting"?"supporting":p==="Needs checking"?"review":""}
 
-if(!Array.isArray(state.evidence)){
-  state.evidence=[newEvidence(),newEvidence()];
+function renderNotes(){
+  const q=$("noteSearch").value.toLowerCase(),f=$("noteFilter").value;
+  $("noteList").innerHTML=state.notes.filter(n=>
+    (f==="All"||n.priority===f)&&(n.text+" "+n.theme+" "+sourceLabel(n.source)).toLowerCase().includes(q)
+  ).map(n=>`
+    <article class="record ${priorityClass(n.priority)}">
+      <span class="tag">NOTE ${pad(n.id)}</span> <span class="tag">${esc(n.priority)}</span> <span class="tag">${esc(n.type)}</span>
+      <h3>${esc(n.theme)}</h3>
+      <p>${esc(n.text)}</p>
+      <p class="small">${esc(sourceLabel(n.source))}<br>${esc(cite(n))}</p>
+      <p class="small">${esc(n.relevance)}</p>
+      <div class="actions">
+        <button data-edit-note="${n.id}">Edit</button>
+        <button data-copy-note="${n.id}">Copy with citation</button>
+        <button data-read-note="${n.id}">🔊 Listen</button>
+        <button data-remove-note="${n.id}">Remove</button>
+      </div>
+    </article>`).join("")||'<p class="small">No matching findings.</p>';
 }
+["noteSearch","noteFilter"].forEach(id=>$(id).addEventListener("input",renderNotes));
 
-state.evidence=state.evidence.map(item=>({
-  ...newEvidence(),
-  ...item
+const practice=[
+ ["An advancing cold front can force warmer air upward.","Essential","It explains a process that can contribute to thunderstorms."],
+ ["Clouds contain tiny water droplets or ice crystals.","Supporting","Useful background, but not a direct explanation of cold fronts."],
+ ["The word meteorology has Greek origins.","Set aside","Interesting, but not relevant to the research question."],
+ ["Every cold front causes a tornado.","Needs checking","This claim is inaccurate. Cold fronts do not automatically cause tornadoes."]
+];
+const priorities=["Unsorted","Essential","Supporting","Needs checking","Set aside"];
+$("practice").innerHTML=practice.map((p,i)=>`
+  <div class="note">
+    <p>${esc(p[0])}</p>
+    <label for="practice${i}">Choose a priority</label>
+    <select id="practice${i}" data-practice="${i}">
+      ${priorities.map(v=>`<option>${v}</option>`).join("")}
+    </select>
+    <p id="feedback${i}" role="status"></p>
+  </div>`).join("");
+$("practice").onchange=e=>{
+  const i=e.target.dataset.practice;
+  if(i===undefined)return;
+  const p=practice[i];
+  $("feedback"+i).textContent=e.target.value===p[1]?p[2]:"Think about how directly the statement answers the question and whether it needs checking.";
+};
+
+function compareMarkup(s){
+  if(!s)return '<p class="small">Choose a source.</p>';
+  return `<article class="record"><h3>${esc(s.title)}</h3>`+
+    [["Authority",s.authority],["Evidence",s.accuracy],["Currency",s.currency],["Purpose",s.purpose],["Corroboration",s.corroboration],["Usefulness",s.usefulness],["Decision",s.judgment]].map(([k,v])=>`<p><strong>${k}:</strong> ${esc(v||"Not recorded")}</p>`).join("")+
+    `<button data-edit-source="${s.id}">Review source</button></article>`;
+}
+function renderCompare(){
+  refill("compareA",sourceOptions(),state.fields.compareA||"");
+  refill("compareB",sourceOptions(),state.fields.compareB||"");
+  $("comparison").innerHTML=compareMarkup(source($("compareA").value))+compareMarkup(source($("compareB").value));
+  $("savedComparisons").innerHTML=state.comparisons.map((c,i)=>`
+    <div class="record"><strong>${esc(sourceLabel(c.a))} and ${esc(sourceLabel(c.b))}</strong>
+    <p>Agreement: ${esc(c.agreement)}</p><p>Differences: ${esc(c.difference)}</p>
+    <p>Decision: ${esc(c.decision)}</p><button data-remove-comparison="${i}">Remove</button></div>`).join("");
+}
+["compareA","compareB"].forEach(id=>$(id).addEventListener("change",()=>{
+  state.fields[id]=$(id).value;renderCompare();save();
 }));
-
-if(!state.evidence.length){
-  state.evidence.push(newEvidence());
-}
-
-if(!Array.isArray(state.completed)){
-  state.completed=[];
-}
-
-state.completed=[...new Set(state.completed)]
-  .filter(n=>Number.isInteger(n) && n>=0 && n<5);
-
-if(!Array.isArray(state.checked)){
-  state.checked=[];
-}
-
-let saveTimeout;
-
-function saveWork(){
-
-  const success=store(
-    STORAGE_KEY,
-    JSON.stringify(state)
-  );
-
-  clearTimeout(saveTimeout);
-
-  $("saveStatus").textContent=success
-    ?"Changes saved on this device."
-    :"Browser storage is unavailable. Keep a copy of your work.";
-
-  if(success){
-
-    saveTimeout=setTimeout(()=>{
-
-      $("saveStatus").textContent=
-        "Your work is saved in this browser.";
-
-    },1500);
-  }
-}
-
-/* Saved input fields */
-
-document.querySelectorAll("[data-field]")
-  .forEach(field=>{
-
-    field.value=state.fields[field.id] ?? "";
-
-    field.addEventListener("input",()=>{
-
-      state.fields[field.id]=field.value;
-
-      saveWork();
-
-      updateScript();
-
-      updateReminder();
-
-      updateNotebook();
-    });
-  });
-
-/* Navigation */
-
-function showStage(index,moveFocus=true){
-
-  if(!Number.isInteger(index) || index<0 || index>4)
-    index=0;
-
-  stopSpeech();
-
-  for(let i=0;i<5;i++){
-
-    $("stage"+i).hidden=i!==index;
-  }
-
-  state.currentStage=index;
-
-  document.querySelectorAll(".stage-button")
-    .forEach(button=>{
-
-      const active=Number(button.dataset.stage)===index;
-
-      if(active){
-
-        button.setAttribute("aria-current","step");
-
-      }else{
-
-        button.removeAttribute("aria-current");
-      }
-    });
-
-  updateReminder();
-
-  updateNotebook();
-
-  saveWork();
-
-  if(moveFocus){
-
-    $("stage"+index).scrollIntoView({
-      behavior:scrollBehavior(),
-      block:"start"
-    });
-
-    $("stage"+index)
-      .querySelector("h2")
-      .focus({preventScroll:true});
-  }
-}
-
-function updateProgress(){
-
-  const count=state.completed.length;
-
-  $("projectProgress").value=count;
-
-  $("progressText").textContent=
-    count+" of 5 sections complete";
-
-  document.querySelectorAll(".stage-button")
-    .forEach(button=>{
-
-      const id=Number(button.dataset.stage);
-
-      const done=state.completed.includes(id);
-
-      button.classList.toggle("complete",done);
-
-      button.querySelector(".stage-status").textContent=
-        done?"✓ Marked complete":"Not marked complete";
-    });
-
-  document.querySelectorAll("[data-complete]")
-    .forEach(button=>{
-
-      const done=state.completed.includes(
-        Number(button.dataset.complete)
-      );
-
-      button.setAttribute("aria-pressed",String(done));
-
-      button.textContent=done
-        ?"✓ Section complete"
-        :"Mark section complete";
-    });
-}
-
-$("startWork").onclick=()=>{
-
-  showStage(Number(state.currentStage));
+$("saveComparison").onclick=()=>{
+  const a=$("compareA").value,b=$("compareB").value;
+  if(!source(a)||!source(b)||a===b)return alert("Choose two different sources.");
+  if(!$("decision").value.trim())return alert("Explain your decision first.");
+  state.comparisons.push({a,b,agreement:$("agreement").value,difference:$("difference").value,decision:$("decision").value});
+  ["agreement","difference","decision"].forEach(id=>{$(id).value="";state.fields[id]=""});
+  renderCompare();save();updateText();
 };
 
-function updateReminder(){
-
-  $("questionReminder").textContent=
-    $("question").value.trim()
-    || "You have not entered a research question yet.";
+function removeFromOutline(id){
+  Object.keys(groups).forEach(g=>state.outline[g]=state.outline[g].filter(x=>String(x)!==String(id)));
 }
 
-/* Evidence cards */
-
-function renderEvidence(){
-
-  $("evidenceList").innerHTML=state.evidence.map((source,i)=>`
-
-    <article class="evidence-card">
-
-      <div class="evidence-header">
-
-        <h3>Source ${i+1}</h3>
-
-        <button data-remove-evidence="${i}"
-          aria-label="Remove source ${i+1}">
-
-          Remove
-
-        </button>
-
-      </div>
-
-      <div class="field-grid">
-
-        <div class="field full-width">
-
-          <label for="source${i}title">
-            Title
-          </label>
-
-          <input type="text"
-            id="source${i}title"
-            data-evidence="${i}"
-            data-key="title"
-            value="${escapeHTML(source.title)}"
-            placeholder="Book, article, map, or video title">
-
-        </div>
-
-        <div class="field">
-
-          <label for="source${i}author">
-            Author or organization
-          </label>
-
-          <input type="text"
-            id="source${i}author"
-            data-evidence="${i}"
-            data-key="author"
-            value="${escapeHTML(source.author)}"
-            placeholder="Who created it?">
-
-        </div>
-
-        <div class="field">
-
-          <label for="source${i}date">
-            Date published or updated
-          </label>
-
-          <input type="text"
-            id="source${i}date"
-            data-evidence="${i}"
-            data-key="date"
-            value="${escapeHTML(source.date)}"
-            placeholder="Date, year, or not listed">
-
-        </div>
-
-        <div class="field full-width">
-
-          <label for="source${i}url">
-            Link, ISBN, or catalog information
-          </label>
-
-          <input type="text"
-            id="source${i}url"
-            data-evidence="${i}"
-            data-key="url"
-            value="${escapeHTML(source.url)}"
-            placeholder="Where can I find this source again?">
-
-        </div>
-
-        <div class="field full-width">
-
-          <label for="source${i}type">
-            Source type
-          </label>
-
-          <select id="source${i}type"
-            data-evidence="${i}"
-            data-key="type">
-
-            ${[
-              "",
-              "Book",
-              "Magazine article",
-              "Science journal",
-              "Educational website",
-              "Weather map or data",
-              "Video or audio",
-              "Expert or interview",
-              "Other"
-            ].map(option=>`
-
-              <option value="${escapeHTML(option)}"
-                ${source.type===option?"selected":""}>
-
-                ${option || "Choose a source type"}
-
-              </option>
-
-            `).join("")}
-
-          </select>
-
-        </div>
-
-        <div class="field full-width">
-
-          <label for="source${i}evidence">
-            What did I learn?
-          </label>
-
-          <textarea id="source${i}evidence"
-            data-evidence="${i}"
-            data-key="evidence"
-            placeholder="Record a fact, observation, or piece of data.">${escapeHTML(source.evidence)}</textarea>
-
-        </div>
-
-        <div class="field full-width">
-
-          <label for="source${i}interpretation">
-            How does this help answer my question?
-          </label>
-
-          <textarea id="source${i}interpretation"
-            data-evidence="${i}"
-            data-key="interpretation"
-            placeholder="This information is useful because...">${escapeHTML(source.interpretation)}</textarea>
-
-        </div>
-
-        <div class="field full-width">
-
-          <label for="source${i}evaluation">
-            Why do I trust this information?
-          </label>
-
-          <textarea id="source${i}evaluation"
-            data-evidence="${i}"
-            data-key="evaluation"
-            placeholder="Who created it? What evidence supports it? Can another source confirm it?">${escapeHTML(source.evaluation)}</textarea>
-
-        </div>
-
-      </div>
-
-    </article>
-
-  `).join("");
+function renderPriority(){
+  $("priorityList").innerHTML=state.notes.map(n=>`
+    <article class="record">
+      <strong>Note ${pad(n.id)}</strong><p>${esc(n.text)}</p>
+      <p class="small">${esc(sourceLabel(n.source))}</p>
+      <label for="priority${n.id}">Importance</label>
+      <select id="priority${n.id}" data-priority="${n.id}">
+        ${priorities.map(p=>`<option ${p===n.priority?"selected":""}>${p}</option>`).join("")}
+      </select>
+      <label for="reason${n.id}" style="margin-top:12px">Why?</label>
+      <textarea id="reason${n.id}" data-reason="${n.id}">${esc(n.reason)}</textarea>
+    </article>`).join("")||'<p class="small">Add findings in the Research Organizer first.</p>';
 }
-
-$("evidenceList").addEventListener("input",event=>{
-
-  const field=event.target;
-
-  if(field.dataset.evidence===undefined)return;
-
-  const index=Number(field.dataset.evidence);
-
-  const key=field.dataset.key;
-
-  if(state.evidence[index] && key){
-
-    state.evidence[index][key]=field.value;
-
-    saveWork();
-
-    updateNotebook();
-  }
-});
-
-$("evidenceList").addEventListener("change",event=>{
-
-  const field=event.target;
-
-  if(field.dataset.evidence===undefined)return;
-
-  const index=Number(field.dataset.evidence);
-
-  if(state.evidence[index]){
-
-    state.evidence[index][field.dataset.key]=field.value;
-
-    saveWork();
-
-    updateNotebook();
-  }
-});
-
-$("addEvidence").onclick=()=>{
-
-  state.evidence.push(newEvidence());
-
-  renderEvidence();
-
-  saveWork();
-
-  updateNotebook();
-
-  $("source"+(state.evidence.length-1)+"title").focus();
+$("priorityList").onchange=e=>{
+  if(e.target.dataset.priority===undefined)return;
+  const n=note(e.target.dataset.priority);
+  n.priority=e.target.value;
+  if(!["Essential","Supporting"].includes(n.priority))removeFromOutline(n.id);
+  save();renderNotes();renderThemes();renderOutline();renderStats();updateText();
+};
+$("priorityList").oninput=e=>{
+  if(e.target.dataset.reason===undefined)return;
+  note(e.target.dataset.reason).reason=e.target.value;save();updateText();
 };
 
-/* Forecast preview */
-
-function getScript(){
-
-  return Array.from(
-    document.querySelectorAll("[data-script]")
-  ).map(field=>field.value.trim())
-    .filter(Boolean)
-    .join("\n\n");
+function selected(){return state.notes.filter(n=>["Essential","Supporting"].includes(n.priority))}
+function renderThemes(){
+  const notes=selected();
+  $("themes").innerHTML=[...new Set(notes.map(n=>n.theme))].map(t=>`
+    <article class="record"><h3>${esc(t)}</h3>
+      ${notes.filter(n=>n.theme===t).map(n=>`<p>• ${esc(cited(n))}</p>`).join("")}
+    </article>`).join("")||'<p class="small">Prioritize some findings to group them here.</p>';
 }
 
-function formatTime(seconds){
-
-  return Math.floor(seconds/60)+":"+
-    String(seconds%60).padStart(2,"0");
+const templates={
+ Book:"Author, A. A. (Year). Book title (Edition). Publisher.",
+ Website:"Author or Organization. (Year, Month Day). Page title. Website Name. URL",
+ "Magazine article":"Author, A. A. (Year, Month Day). Article title. Magazine Name, volume(issue), page range. URL",
+ "Journal article":"Author, A. A. (Year). Article title. Journal Name, volume(issue), page range. DOI or URL",
+ Video:"Creator. (Year, Month Day). Video title [Video]. Platform. URL",
+ "Data set":"Author or Organization. (Year). Data set title [Data set]. Publisher. DOI or URL"
+};
+function updateCitation(){
+  const n=note($("citationNote").value);
+  $("citationPreview").textContent=n?cited(n):"Choose a research note.";
 }
-
-function updateScript(){
-
-  const script=getScript();
-
-  $("scriptPreview").textContent=script
-    || "Your script will appear here as you write.";
-
-  const words=script.trim()
-    ? script.trim().split(/\s+/).length
-    : 0;
-
-  $("wordCount").textContent=words;
-
-  const seconds=Math.round(words/130*60);
-
-  $("speakingTime").textContent=formatTime(seconds);
+$("citationNote").onchange=updateCitation;
+$("citationType").onchange=()=>$("template").textContent=templates[$("citationType").value];
+$("copyCitation").onclick=()=>{const n=note($("citationNote").value);if(n)copy(cited(n))};
+function refs(used=false){
+  const ids=Object.values(state.outline).flat().map(note).filter(Boolean).map(n=>String(n.source));
+  return state.sources.filter(s=>!used||ids.includes(String(s.id))).map(reference).sort((a,b)=>a.localeCompare(b)).join("\n\n");
 }
+function renderReferences(){
+  refill("citationNote",'<option value="">Choose finding</option>'+state.notes.map(n=>`<option value="${n.id}">Note ${pad(n.id)} — ${esc(n.text.slice(0,65))}</option>`).join(""));
+  updateCitation();
+  $("references").innerHTML=refs()?'<div class="preview">'+esc(refs())+'</div>':'<p class="small">No references recorded.</p>';
+  $("template").textContent=templates[$("citationType").value];
+}
+$("copyReferences").onclick=()=>copy(refs());
+$("copyUsedReferences").onclick=()=>copy(refs(true));
 
-$("listenScript").onclick=()=>{
-
-  const script=getScript();
-
-  if(script){
-
-    speak(script);
-
-  }else{
-
-    alert("Write part of your forecast first.");
-  }
+const vocabulary={
+ "Air mass":"A large body of air with similar temperature and moisture characteristics.",
+ "Cold front":"A boundary where advancing colder air replaces warmer air.",
+ "Warm front":"A boundary where advancing warmer air replaces colder air.",
+ "Humidity":"The amount of water vapor in the air.",
+ "Precipitation":"Water that falls from clouds as rain, snow, sleet or hail.",
+ "Air pressure":"The force that air exerts on a surface.",
+ "Convection":"Heat transfer through the movement of a fluid.",
+ "Density":"The amount of mass in a given volume.",
+ "Coriolis effect":"The apparent deflection of motion caused by Earth's rotation.",
+ "Ocean current":"A continuing movement of ocean water in a particular direction.",
+ "Jet stream":"A relatively narrow band of strong winds high in the atmosphere.",
+ "Climate":"Typical weather patterns over a long period.",
+ "Doppler radar":"A tool that detects precipitation and measures movement toward or away from radar.",
+ "Forecast":"A prediction of future weather based on evidence."
+};
+function renderVocabulary(){
+  const q=$("vocabSearch").value.toLowerCase();
+  $("vocabBank").innerHTML=Object.entries(vocabulary).filter(([k,v])=>(k+" "+v).toLowerCase().includes(q)).map(([k,v])=>`
+    <article class="record"><h3>${esc(k)}</h3><p>${esc(v)}</p><button data-word="${esc(k)}">Add to my glossary</button></article>`).join("");
+  refill("wordSource",sourceOptions());
+  $("glossary").innerHTML=state.glossary.map((g,i)=>`
+    <article class="record"><h3>${esc(g.word)}</h3><p>${esc(g.definition)}</p><p>${esc(g.example)}</p>
+    <p class="small">${esc(sourceLabel(g.source))}</p><button data-remove-word="${i}">Remove</button></article>`).join("");
+}
+$("vocabSearch").oninput=renderVocabulary;
+$("addWord").onclick=()=>{
+  if(!$("word").value.trim()||!$("definition").value.trim())return alert("Enter a word and a definition.");
+  state.glossary.push({word:$("word").value,definition:$("definition").value,example:$("wordExample").value,source:$("wordSource").value});
+  ["word","definition","wordExample","wordSource"].forEach(id=>$(id).value="");
+  renderVocabulary();save();updateText();
 };
 
-/* Practice timer */
-
-let timerInterval=null;
-
-let timerElapsed=0;
-
-let timerStartedAt=null;
-
-function currentTimerSeconds(){
-
-  const running=timerStartedAt===null
-    ? 0
-    : Date.now()-timerStartedAt;
-
-  return Math.floor((timerElapsed+running)/1000);
+function renderOutline(){
+  refill("outlineNote",'<option value="">Choose finding</option>'+selected().map(n=>`<option value="${n.id}">Note ${pad(n.id)} — ${esc(n.text.slice(0,65))}</option>`).join(""));
+  $("outlineBoard").innerHTML=Object.entries(groups).map(([g,title])=>`
+    <article class="record"><h3>${esc(title)}</h3>
+      ${state.outline[g].map(note).filter(Boolean).map((n,i)=>`
+        <div class="note"><p>${esc(cited(n))}</p>
+          <div class="actions">
+            <button data-move="${g}" data-id="${n.id}" data-direction="-1" ${i===0?"disabled":""}>↑ Up</button>
+            <button data-move="${g}" data-id="${n.id}" data-direction="1" ${i===state.outline[g].length-1?"disabled":""}>↓ Down</button>
+            <button data-remove-outline="${g}" data-id="${n.id}">Remove</button>
+          </div>
+        </div>`).join("")||'<p class="small">No findings added yet.</p>'}
+    </article>`).join("");
 }
-
-function renderTimer(){
-
-  const seconds=currentTimerSeconds();
-
-  $("timerTime").textContent=formatTime(seconds);
-
-  if(seconds===0){
-
-    $("timerFeedback").textContent=
-      "Your presentation should last two to three minutes.";
-
-  }else if(seconds<120){
-
-    $("timerFeedback").textContent=
-      "Less than two minutes.";
-
-  }else if(seconds<=180){
-
-    $("timerFeedback").textContent=
-      "You are within the two-to-three-minute target.";
-
-  }else{
-
-    $("timerFeedback").textContent=
-      "More than three minutes. Look for details you can shorten.";
-  }
-}
-
-function pauseTimer(){
-
-  if(timerStartedAt!==null){
-
-    timerElapsed+=Date.now()-timerStartedAt;
-
-    timerStartedAt=null;
-  }
-
-  clearInterval(timerInterval);
-
-  timerInterval=null;
-
-  $("timerStart").disabled=false;
-  $("timerPause").disabled=true;
-
-  renderTimer();
-}
-
-$("timerStart").onclick=()=>{
-
-  if(timerInterval!==null)return;
-
-  timerStartedAt=Date.now();
-
-  $("timerStart").disabled=true;
-  $("timerPause").disabled=false;
-
-  timerInterval=setInterval(renderTimer,250);
+$("addOutline").onclick=()=>{
+  const n=note($("outlineNote").value),g=$("outlineGroup").value;
+  if(!n)return alert("Choose an essential or supporting finding.");
+  if(!state.outline[g].includes(n.id))state.outline[g].push(n.id);
+  renderOutline();save();updateText();
 };
+function outlineText(){
+  return Object.entries(groups).map(([g,title])=>title+"\n"+state.outline[g].map(note).filter(Boolean).map(n=>"• "+cited(n)).join("\n")).join("\n\n");
+}
+$("copyOutline").onclick=()=>copy(outlineText());
+$("copyScript").onclick=()=>copy($("script").value+"\n\nReferences to verify:\n"+refs(true));
+$("listenScript").onclick=()=>speak($("script").value);
 
-$("timerPause").onclick=pauseTimer;
-
-$("timerReset").onclick=()=>{
-
-  pauseTimer();
-
-  timerElapsed=0;
-
-  renderTimer();
-};
-
-$("timerPause").disabled=true;
-
-/* Final review */
-
-const checklistGroups=[
-
-  {
-    title:"My research",
-    items:[
-      ["question","I investigated a specific weather question."],
-      ["sources","I used information from more than one source."],
-      ["quality","I considered the quality and usefulness of my sources."],
-      ["compare","I compared information from different sources."],
-      ["evidence","I used evidence to support my explanation."]
-    ]
-  },
-
-  {
-    title:"My weather map",
-    items:[
-      ["location","My digital map shows the area of South Carolina I am reporting on."],
-      ["airMasses","I identified relevant air masses."],
-      ["fronts","I showed and labeled weather fronts."],
-      ["pressure","I included relevant high or low pressure systems."],
-      ["hazardArea","I identified an area that may experience severe weather."],
-      ["mapLegend","My map has labels and a legend that help my audience understand it."]
-    ]
-  },
-
-  {
-    title:"My circulation model",
-    items:[
-      ["heating","My model shows how unequal heating affects circulation."],
-      ["airWater","My model explains the movement of air and ocean water."],
-      ["rotation","I explain how Earth's rotation influences circulation."],
-      ["climate","I connect circulation patterns to regional climate."]
-    ]
-  },
-
-  {
-    title:"My forecast and presentation",
-    items:[
-      ["prediction","My forecast uses scientific evidence rather than guesses."],
-      ["technology","I explain how weather technology helps reduce the effects of hazards."],
-      ["safety","I include reliable weather safety information."],
-      ["citations","My written script includes citations and references."],
-      ["timing","I practiced my two-to-three-minute forecast."],
-      ["audience","My explanations and visuals make sense to my audience."]
-    ]
-  },
-
-  {
-    title:"My inquiry process",
-    items:[
-      ["log","I completed my Meteorologist's Inquiry Log."],
-      ["reflection","I reflected on my research and what I learned."]
-    ]
-  }
-
+const checklist=[
+ "I used information from more than one source.",
+ "I evaluated and compared my sources.",
+ "My forecast is supported by scientific evidence.",
+ "My digital South Carolina weather map identifies air masses, fronts and pressure systems.",
+ "My map identifies a possible severe-weather area and includes a legend.",
+ "My model shows unequal heating and atmospheric and ocean circulation.",
+ "I explain how Earth's rotation influences circulation and regional climate.",
+ "I explain how technology helps reduce the effects of weather hazards.",
+ "My written script includes citations and references.",
+ "I practiced my two-to-three-minute presentation.",
+ "I completed my Inquiry Log and reflection."
 ];
-
-const allChecklistItems=checklistGroups
-  .flatMap(group=>group.items);
-
 function renderChecklist(){
-
-  $("reviewChecklist").innerHTML=
-    checklistGroups.map(group=>`
-
-      <fieldset class="check-group">
-
-        <legend>${escapeHTML(group.title)}</legend>
-
-        ${group.items.map(([id,label])=>`
-
-          <label class="check-row">
-
-            <input type="checkbox"
-              data-review="${escapeHTML(id)}"
-              ${state.checked.includes(id)?"checked":""}>
-
-            <span>${escapeHTML(label)}</span>
-
-          </label>
-
-        `).join("")}
-
-      </fieldset>
-
-    `).join("");
-
-  updateReview();
+  $("checklist").innerHTML=checklist.map((c,i)=>`<label class="check"><input type="checkbox" data-check="${i}" ${state.checks.includes(i)?"checked":""}><span>${esc(c)}</span></label>`).join("");
 }
-
-function updateReview(){
-
-  const total=allChecklistItems.length;
-
-  const count=allChecklistItems.filter(
-    ([id])=>state.checked.includes(id)
-  ).length;
-
-  $("reviewProgress").max=total;
-
-  $("reviewProgress").value=count;
-
-  $("reviewStatus").textContent=
-    count+" of "+total+" preparation checks completed.";
-}
-
-$("reviewChecklist").addEventListener("change",event=>{
-
-  const input=event.target;
-
-  if(!input.dataset.review)return;
-
-  const id=input.dataset.review;
-
-  if(input.checked){
-
-    if(!state.checked.includes(id)){
-
-      state.checked.push(id);
-    }
-
-  }else{
-
-    state.checked=state.checked.filter(item=>item!==id);
-  }
-
-  saveWork();
-
-  updateReview();
-
-  updateNotebook();
-});
-
-/* Notebook export */
-
-const notebookSections=[
-
-  {
-    title:"01. ASK",
-    fields:[
-      ["topic","My weather topic"],
-      ["priorKnowledge","What I already know"],
-      ["question","My research question"],
-      ["keywords","My search keywords"]
-    ]
-  },
-
-  {
-    title:"02. INVESTIGATE",
-    fields:[
-      ["agreement","What my sources agree on"],
-      ["differences","Differences or unanswered questions"]
-    ]
-  },
-
-  {
-    title:"03. CONNECT",
-    fields:[
-      ["claim","My explanation"],
-      ["supportingEvidence","Supporting evidence"],
-      ["reasoning","How the evidence supports my explanation"],
-      ["mapLocation","Forecast location"],
-      ["mapFeatures","Weather map features"],
-      ["mapEvidence","Weather map evidence"],
-      ["heating","Unequal heating"],
-      ["circulation","Movement of air and ocean water"],
-      ["rotation","Earth's rotation"],
-      ["regionalClimate","Regional climate connections"]
-    ]
-  },
-
-  {
-    title:"04. CREATE",
-    fields:[
-      ["references","References"]
-    ]
-  },
-
-  {
-    title:"05. REFLECT",
-    fields:[
-      ["reflectionLearning","What I learned"],
-      ["reflectionSources","Most helpful source"],
-      ["reflectionChallenge","Research challenges"],
-      ["reflectionNext","What I would do differently"],
-      ["newQuestion","What I am still wondering"]
-    ]
-  }
-
-];
-
-function buildNotebook(){
-
-  const lines=[
-    "THE ATMOSPHERIC ENGINE",
-    "Meteorologist's Project Notebook",
-    "",
-    "This is a copy of my toolkit notes.",
-    ""
-  ];
-
-  notebookSections.forEach((section,i)=>{
-
-    lines.push(
-      "================================",
-      section.title,
-      "================================",
-      ""
-    );
-
-    if(i===1){
-
-      state.evidence.forEach((source,index)=>{
-
-        lines.push("SOURCE "+(index+1));
-
-        [
-          ["title","Title"],
-          ["author","Author or organization"],
-          ["date","Publication date"],
-          ["url","Source location"],
-          ["type","Source type"],
-          ["evidence","What I learned"],
-          ["interpretation","How it helps answer my question"],
-          ["evaluation","Source evaluation"]
-        ].forEach(([key,label])=>{
-
-          if(String(source[key] ?? "").trim()){
-
-            lines.push(label+": "+source[key]);
-          }
-        });
-
-        lines.push("");
-      });
-    }
-
-    if(i===3){
-
-      lines.push(
-        "MY FORECAST SCRIPT",
-        "",
-        getScript() || "[Not entered]",
-        ""
-      );
-    }
-
-    section.fields.forEach(([id,label])=>{
-
-      const value=$(id).value.trim();
-
-      lines.push(
-        label+":",
-        value || "[Not entered]",
-        ""
-      );
-    });
-
-    if(i===4){
-
-      lines.push("PRESENTATION CHECKLIST","");
-
-      checklistGroups.forEach(group=>{
-
-        lines.push(group.title);
-
-        group.items.forEach(([id,label])=>{
-
-          lines.push(
-            (state.checked.includes(id)?"[x] ":"[ ] ")+label
-          );
-        });
-
-        lines.push("");
-      });
-    }
-  });
-
-  return lines.join("\n");
-}
-
-function updateNotebook(){
-
-  $("notebookPreview").textContent=buildNotebook();
-}
-
-async function copyText(text){
-
-  try{
-
-    await navigator.clipboard.writeText(text);
-
-    return true;
-
-  }catch(error){
-
-    const area=document.createElement("textarea");
-
-    area.value=text;
-
-    area.style.position="fixed";
-    area.style.opacity="0";
-
-    document.body.appendChild(area);
-
-    area.select();
-
-    let success=false;
-
-    try{
-      success=document.execCommand("copy");
-    }catch(error){
-      success=false;
-    }
-
-    area.remove();
-
-    return success;
-  }
-}
-
-async function copyNotebook(statusId){
-
-  const copied=await copyText(buildNotebook());
-
-  $(statusId).textContent=copied
-
-    ?"Notebook copied. Paste it into your Inquiry Log."
-
-    :"Copying is unavailable. Open the notebook preview and select your text.";
-}
-
-$("copyNotebook").onclick=()=>copyNotebook("exportStatus");
-
-$("sidebarCopy").onclick=()=>copyNotebook("sidebarStatus");
-
-$("copyScript").onclick=async()=>{
-
-  const script=getScript();
-
-  if(!script){
-
-    alert("Write part of your forecast first.");
-    return;
-  }
-
-  const references=$("references").value.trim();
-
-  const text=script+
-    (references?"\n\nREFERENCES\n"+references:"");
-
-  const copied=await copyText(text);
-
-  $("exportStatus").textContent=copied
-    ?"Forecast script copied."
-    :"Copying unavailable. Select the script preview manually.";
-
-  $("copyScript").textContent=copied
-    ?"✓ Script copied"
-    :"Try copying again";
-
-  setTimeout(()=>{
-
-    $("copyScript").textContent="Copy my script";
-
-  },2000);
+$("checklist").onchange=e=>{
+  if(e.target.dataset.check===undefined)return;
+  const i=Number(e.target.dataset.check);
+  state.checks=e.target.checked?[...new Set([...state.checks,i])]:state.checks.filter(x=>x!==i);
+  save();updateText();
 };
 
-$("downloadNotebook").onclick=()=>{
+let timer=null,start=0,elapsed=0;
+function formatTime(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function tick(){$("time").textContent=formatTime(Math.floor((elapsed+(timer?Date.now()-start:0))/1000))}
+$("startTimer").onclick=()=>{if(!timer){start=Date.now();timer=setInterval(tick,250)}};
+$("pauseTimer").onclick=()=>{if(timer){elapsed+=Date.now()-start;clearInterval(timer);timer=null;tick()}};
+$("resetTimer").onclick=()=>{clearInterval(timer);timer=null;elapsed=0;tick()};
 
-  const blob=new Blob(
-    [buildNotebook()],
-    {type:"text/plain;charset=utf-8"}
-  );
+function itemized(){
+  return state.notes.map(n=>[
+    "NOTE "+pad(n.id)+" — "+n.theme,
+    "Source: "+sourceLabel(n.source),
+    "Type: "+n.type,
+    cited(n),
+    "Priority: "+n.priority,
+    "Why it matters: "+n.relevance,
+    "Reason for priority: "+n.reason
+  ].join("\n")).join("\n\n");
+}
+$("copyNotes").onclick=()=>copy(itemized());
 
-  const url=URL.createObjectURL(blob);
-
-  const link=document.createElement("a");
-
-  link.href=url;
-
-  link.download="My-Weather-Inquiry-Notes.txt";
-
-  document.body.appendChild(link);
-
-  link.click();
-
-  link.remove();
-
+function notebook(){
+  return [
+    "THE ATMOSPHERIC ENGINE — RESEARCH NOTEBOOK",
+    "MY RESEARCH QUESTION\n"+$("question").value,
+    "WHAT I KNOW\n"+$("known").value,
+    "SMALLER QUESTIONS\n"+state.branches.filter(Boolean).map((b,i)=>(i+1)+". "+b).join("\n"),
+    "KEYWORDS\n"+$("keywords").value,
+    "SOURCE COLLECTION\n"+state.sources.map(s=>[
+      sourceLabel(s.id),reference(s),
+      "Type: "+s.type,"Topic: "+s.topic,
+      "Authority: "+s.authority,"Accuracy: "+s.accuracy,
+      "Currency: "+s.currency,"Purpose: "+s.purpose,
+      "Corroboration: "+s.corroboration,"Usefulness: "+s.usefulness,
+      "Decision: "+s.judgment
+    ].join("\n")).join("\n\n"),
+    "ITEMIZED FINDINGS\n"+itemized(),
+    "SOURCE COMPARISONS\n"+state.comparisons.map(c=>[
+      sourceLabel(c.a)+" / "+sourceLabel(c.b),
+      "Agreement: "+c.agreement,"Differences: "+c.difference,"Decision: "+c.decision
+    ].join("\n")).join("\n\n"),
+    "CURRENT COMPARISON DRAFT\n"+sourceLabel($("compareA").value)+" / "+sourceLabel($("compareB").value)+"\n"+$("agreement").value+"\n"+$("difference").value+"\n"+$("decision").value,
+    "SYNTHESIS\nPatterns: "+$("patterns").value+"\nMissing information: "+$("missing").value,
+    "CLAIM\n"+$("claim").value,
+    "EVIDENCE\n"+$("evidence").value,
+    "REASONING\n"+$("reasoning").value,
+    "GLOSSARY\n"+state.glossary.map(g=>g.word+": "+g.definition+"\nExample: "+g.example+"\nSource: "+sourceLabel(g.source)).join("\n\n"),
+    "FORECAST OUTLINE\n"+outlineText(),
+    "SCRIPT\n"+$("script").value,
+    "REFERENCE DRAFTS\n"+refs(),
+    "OUTLINE REFERENCES\n"+refs(true),
+    "PRESENTATION CHECKLIST\n"+checklist.map((c,i)=>(state.checks.includes(i)?"[x] ":"[ ] ")+c).join("\n"),
+    "REFLECTION\n"+$("reflection").value+"\nMost useful source: "+$("bestSource").value+"\nNext time: "+$("nextTime").value
+  ].join("\n\n================================\n\n");
+}
+function updateText(){
+  $("sideQuestion").textContent=$("question").value||"No question entered yet.";
+  const words=$("script").value.trim()?$("script").value.trim().split(/\s+/).length:0;
+  $("scriptLength").textContent=words+" words · Estimated speaking time: "+formatTime(Math.round(words/130*60))+" at 130 words per minute.";
+  $("notebook").textContent=notebook();
+}
+function renderStats(){
+  $("sourceCount").textContent=state.sources.length;
+  $("noteCount").textContent=state.notes.length;
+  $("essentialCount").textContent=state.notes.filter(n=>n.priority==="Essential").length;
+}
+function render(){
+  renderStats();renderSources();renderNotes();renderCompare();renderPriority();renderThemes();renderReferences();renderVocabulary();renderOutline();updateText();
+}
+$("copyNotebook").onclick=$("quickCopy").onclick=()=>copy(notebook());
+$("download").onclick=()=>{
+  const url=URL.createObjectURL(new Blob([notebook()],{type:"text/plain;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download="My-Weather-Research.txt";a.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
-
-$("printNotebook").onclick=()=>{
-
-  updateNotebook();
-
-  $("notebookDetails").open=true;
-
-  window.print();
+$("print").onclick=()=>{$("previewDetails").open=true;window.print()};
+$("clearAll").onclick=()=>{
+  if(!confirm("Clear your research? Save a copy first."))return;
+  state=fresh();document.querySelectorAll("[data-field]").forEach(el=>el.value="");
+  ["word","definition","wordExample","noteSearch","vocabSearch"].forEach(id=>$(id).value="");
+  renderBranches();renderChecklist();openTool("question");save();
 };
 
-$("viewExport").onclick=()=>{
-
-  updateNotebook();
-
-  $("notebookDetails").open=true;
-
-  $("export").scrollIntoView({
-    behavior:scrollBehavior()
-  });
-
-  $("copyNotebook").focus({preventScroll:true});
-};
-
-$("clearWorkspace").onclick=()=>{
-
-  if(!confirm(
-    "Clear all toolkit notes from this browser? Make sure you have saved a copy."
-  ))return;
-
-  state=freshState();
-
-  document.querySelectorAll("[data-field]")
-    .forEach(field=>field.value="");
-
-  renderEvidence();
-
-  renderChecklist();
-
-  updateProgress();
-
-  updateScript();
-
-  updateNotebook();
-
-  pauseTimer();
-
-  timerElapsed=0;
-
-  renderTimer();
-
-  saveWork();
-
-  showStage(0);
-
-  $("exportStatus").textContent=
-    "Toolkit notes cleared.";
-};
-
-/* Interactive controls */
-
-document.addEventListener("click",event=>{
-
-  const button=event.target.closest("button");
-
-  if(!button)return;
-
-  if(button.dataset.stage!==undefined){
-
-    showStage(Number(button.dataset.stage));
-
-  }else if(button.dataset.complete!==undefined){
-
-    const index=Number(button.dataset.complete);
-
-    if(state.completed.includes(index)){
-
-      state.completed=state.completed.filter(
-        item=>item!==index
-      );
-
-    }else{
-
-      state.completed.push(index);
-    }
-
-    updateProgress();
-
-    saveWork();
-
-  }else if(button.dataset.read){
-
-    const text=readingText[button.dataset.read];
-
-    if(text)speak(text);
-
-  }else if(button.dataset.topic!==undefined){
-
-    $("topic").value=button.dataset.topic;
-
-    $("topic").dispatchEvent(new Event("input"));
-
-    document.querySelectorAll("[data-topic]")
-      .forEach(item=>{
-
-        item.setAttribute(
-          "aria-pressed",
-          String(item===button)
-        );
-      });
-
-    $("topic").focus();
-
-  }else if(button.dataset.insert){
-
-    const field=$(button.dataset.insert);
-
-    if(!field)return;
-
-    const starter=button.dataset.text;
-
-    if(field.value.trim()){
-
-      field.value=field.value.trim()+"\n"+starter;
-
-    }else{
-
-      field.value=starter;
-    }
-
-    field.dispatchEvent(new Event("input"));
-
-    field.focus();
-
-    field.setSelectionRange(
-      field.value.length,
-      field.value.length
-    );
-
-  }else if(button.dataset.removeEvidence!==undefined){
-
-    const index=Number(button.dataset.removeEvidence);
-
-    if(!confirm("Remove this source and its notes?"))
-      return;
-
-    state.evidence.splice(index,1);
-
-    if(!state.evidence.length){
-
-      state.evidence.push(newEvidence());
-    }
-
-    renderEvidence();
-
-    saveWork();
-
-    updateNotebook();
-
-    $("addEvidence").focus();
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const d=b.dataset;
+  if(d.tool)openTool(d.tool);
+  else if(d.close)$(d.close).close();
+  else if(d.question!==undefined){
+    if($("question").value&&d.question&&$("question").value!==d.question&&!confirm("Replace your question?"))return;
+    if(d.question)$("question").value=d.question;
+    $("question").dispatchEvent(new Event("input"));$("question").focus();
+  }
+  else if(d.keyword){
+    const words=$("keywords").value.split(",").map(x=>x.trim()).filter(Boolean);
+    if(!words.includes(d.keyword))words.push(d.keyword);
+    $("keywords").value=words.join(", ");$("keywords").dispatchEvent(new Event("input"));
+  }
+  else if(d.removeBranch!==undefined){state.branches.splice(Number(d.removeBranch),1);renderBranches();save();updateText()}
+  else if(d.editSource)sourceEditor(d.editSource);
+  else if(d.noteFrom)noteEditor(null,d.noteFrom);
+  else if(d.editNote)noteEditor(d.editNote);
+  else if(d.copyNote)copy(cited(note(d.copyNote)));
+  else if(d.readNote)speak(cited(note(d.readNote)));
+  else if(d.removeSource){
+    const id=d.removeSource;
+    if(state.notes.some(n=>String(n.source)===id)||state.glossary.some(g=>String(g.source)===id)||state.comparisons.some(c=>c.a===id||c.b===id))return alert("Remove or edit connected notes, glossary entries or comparisons first.");
+    if(confirm("Remove source?")){state.sources=state.sources.filter(s=>String(s.id)!==id);render();save()}
+  }
+  else if(d.removeNote&&confirm("Remove this finding?")){
+    state.notes=state.notes.filter(n=>String(n.id)!==d.removeNote);removeFromOutline(d.removeNote);render();save();
+  }
+  else if(d.removeComparison!==undefined){state.comparisons.splice(Number(d.removeComparison),1);renderCompare();save();updateText()}
+  else if(d.word){$("word").value=d.word;$("definition").focus()}
+  else if(d.removeWord!==undefined){state.glossary.splice(Number(d.removeWord),1);renderVocabulary();save();updateText()}
+  else if(d.removeOutline){state.outline[d.removeOutline]=state.outline[d.removeOutline].filter(x=>String(x)!==d.id);renderOutline();save();updateText()}
+  else if(d.move){
+    const list=state.outline[d.move],i=list.findIndex(x=>String(x)===d.id),j=i+Number(d.direction);
+    if(i>=0&&j>=0&&j<list.length){[list[i],list[j]]=[list[j],list[i]];renderOutline();save();updateText()}
   }
 });
 
-/* Initialize */
+let size=Number(get("weatherFontSize",100))||100;
+function font(n){size=Math.max(90,Math.min(150,n));document.documentElement.style.fontSize=size+"%";set("weatherFontSize",size)}
+font(size);
+$("smaller").onclick=()=>font(size-10);
+$("normal").onclick=()=>font(100);
+$("larger").onclick=()=>font(size+10);
+[["contrast","high-contrast","weatherContrast"],["motion","no-motion","weatherMotion"],["simple","simple","weatherSimple"]].forEach(([id,cls,key])=>{
+  function apply(on){document.body.classList.toggle(cls,on);$(id).setAttribute("aria-pressed",String(on));set(key,on);if(id==="motion")$(id).textContent=on?"Resume motion":"Pause motion"}
+  apply(get(key,"false")==="true"||(id==="motion"&&matchMedia("(prefers-reduced-motion:reduce)").matches));
+  $(id).onclick=()=>apply(!document.body.classList.contains(cls));
+});
+let utterance;
+function speak(t){if(!("speechSynthesis"in window))return alert("Read aloud unavailable.");speechSynthesis.cancel();utterance=new SpeechSynthesisUtterance(t);utterance.rate=.9;speechSynthesis.speak(utterance)}
+function stop(){if("speechSynthesis"in window)speechSynthesis.cancel()}
+$("stop").onclick=stop;
+$("introAudio").onclick=()=>speak("Welcome to the Research Satellite Lab. Build a question, organize your sources and findings, compare evidence, create citations, and prepare your forecast. Choose any tool to get started.");
+window.addEventListener("pagehide",stop);
 
-document.querySelectorAll("[data-topic]")
-  .forEach(button=>{
-
-    button.setAttribute(
-      "aria-pressed",
-      String(
-        button.dataset.topic!=="" &&
-        button.dataset.topic===$("topic").value
-      )
-    );
-  });
-
-renderEvidence();
-
-renderChecklist();
-
-updateProgress();
-
-updateReminder();
-
-updateScript();
-
-updateNotebook();
-
-showStage(Number(state.currentStage),false);
-
+renderBranches();renderChecklist();openTool(state.tool,false);
 </script>
-
 </body>
 </html>
