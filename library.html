@@ -5,30 +5,42 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ocean of Books | The Atmospheric Engine</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
+
 :root{
   --bg:#062638;
   --panel:#0c3549;
   --text:#effbff;
-  --muted:#c2dfe7;
+  --muted:#c9e5ed;
   --accent:#a1edeb;
   --gold:#ffda85;
   --border:#43788a;
 }
+
 *{box-sizing:border-box}
+
 html{scroll-behavior:smooth}
+
 body{
   margin:0;
   color:var(--text);
-  background:var(--bg);
   font-family:"Atkinson Hyperlegible",Arial,sans-serif;
   line-height:1.6;
+  background:#041421;
 }
-h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2}
+
+h1,h2,h3{
+  font-family:"Space Grotesk",Arial,sans-serif;
+  line-height:1.2;
+}
+
 a{color:var(--accent)}
+
 button,input,select{font:inherit}
+
 button{
   cursor:pointer;
   padding:10px 14px;
@@ -39,172 +51,842 @@ button{
   color:var(--text);
   font-weight:700;
 }
+
 button:hover{border-color:var(--accent)}
-button[aria-pressed="true"]{background:var(--accent);color:#062638}
-:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+
+button[aria-pressed="true"]{
+  background:var(--accent);
+  color:#062638;
+}
+
+:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:4px;
+}
+
 [hidden]{display:none!important}
+
 .skip{
-  position:fixed;top:-100px;left:15px;z-index:100;
-  background:var(--gold);color:#000;padding:12px
+  position:fixed;
+  top:-100px;
+  left:15px;
+  z-index:100;
+  background:var(--gold);
+  color:#000;
+  padding:12px;
 }
+
 .skip:focus{top:12px}
+
+/* HEADER */
+
 header{
-  position:relative;z-index:10;
-  display:flex;justify-content:space-between;align-items:center;
-  gap:10px;flex-wrap:wrap;
+  position:relative;
+  z-index:10;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
   padding:14px max(18px,calc((100vw - 1240px)/2));
-  background:var(--bg);border-bottom:1px solid var(--border)
+  background:#082e40;
+  border-bottom:1px solid var(--border);
 }
-.controls{display:flex;gap:6px;flex-wrap:wrap}
+
+.controls{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
 .controls button{font-size:.82rem}
-.brand{font-weight:700;text-decoration:none}
-main{position:relative;z-index:2;width:min(1240px,100% - 32px);margin:auto}
-.underwater{
-  position:fixed;inset:0;overflow:hidden;pointer-events:none;
-  background:
-    radial-gradient(ellipse at 50% 0%,#5ad8d74d,transparent 50%),
-    linear-gradient(#12556c,#082e46 45%,#061b30);
+
+.brand{
+  font-weight:700;
+  text-decoration:none;
 }
+
+/* OCEAN ENVIRONMENT */
+
+.ocean-world{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(
+    to bottom,
+    #247b91 0%,
+    #195c75 9%,
+    #12485f 22%,
+    #0b354d 39%,
+    #082a40 56%,
+    #061f33 75%,
+    #041421 100%
+  );
+}
+
+.underwater{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+
 .ray{
-  position:absolute;top:-20%;height:100%;width:20%;
+  position:absolute;
+  top:-30%;
+  height:120%;
+  width:20%;
   transform:rotate(23deg);
-  background:linear-gradient(#b9fff522,transparent);
+  background:linear-gradient(
+    #caffee20,
+    transparent 80%
+  );
   filter:blur(15px);
 }
+
 .ray.one{left:12%}
 .ray.two{left:45%;width:10%;opacity:.65}
 .ray.three{left:70%;opacity:.4}
+
 .bubble{
-  position:absolute;bottom:-50px;
-  width:16px;height:16px;border-radius:50%;
-  border:1px solid #a1edeb55;
-  animation:rise 16s linear infinite;
+  position:absolute;
+  bottom:-60px;
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  border:1px solid #b5ffff65;
+  box-shadow:inset 2px 2px 5px #d7ffff12;
+  animation:rise 20s linear infinite;
 }
+
 @keyframes rise{
-  to{transform:translate(35px,-115vh);opacity:0}
+  from{transform:translate(0,0);opacity:.5}
+  to{transform:translate(45px,-120vh);opacity:0}
 }
-.hero{padding:40px 0 25px;max-width:760px}
+
+.surface{
+  position:relative;
+  height:65px;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+.surface svg{
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+.wave-one{
+  animation:waveShift 12s ease-in-out infinite;
+}
+
+.wave-two{
+  animation:waveShift 17s ease-in-out infinite reverse;
+}
+
+@keyframes waveShift{
+  50%{transform:translateX(35px)}
+}
+
+main{
+  position:relative;
+  z-index:2;
+  width:min(1240px,100% - 36px);
+  margin:auto;
+  padding-bottom:50px;
+}
+
+/* HERO */
+
+.hero{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:30px;
+  align-items:center;
+  padding:35px 0 40px;
+}
+
 .eyebrow{
-  color:var(--accent);font-size:.78rem;font-weight:700;
-  letter-spacing:2px;text-transform:uppercase
+  color:var(--accent);
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
 }
-h1{font-size:clamp(3rem,8vw,5.8rem);margin:12px 0;letter-spacing:-2px}
+
+h1{
+  font-size:clamp(3rem,8vw,5.8rem);
+  margin:12px 0 20px;
+  letter-spacing:-2px;
+}
+
 h1 span{color:var(--accent)}
+
 .hero p,.intro{color:var(--muted)}
-.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+
+.hero p{max-width:65ch}
+
+.hero-art{
+  min-height:280px;
+  position:relative;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+}
+
+.hero-art svg{
+  display:block;
+  width:100%;
+  max-width:460px;
+}
+
+.floating{
+  animation:float 5s ease-in-out infinite;
+}
+
+.floating.second{animation-delay:-2s}
+.floating.third{animation-delay:-3.5s}
+
+@keyframes float{
+  50%{transform:translateY(-12px)}
+}
+
+.actions{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+.primary,.secondary{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:11px 16px;
+  border-radius:9px;
+  text-decoration:none;
+  font-weight:700;
+}
+
 .primary{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-height:44px;padding:11px 16px;
-  background:var(--accent);color:#062638;border-radius:9px;
-  text-decoration:none;font-weight:700
+  background:var(--accent);
+  color:#062638;
 }
+
 .secondary{
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:11px 16px;min-height:44px;
-  border:1px solid var(--border);border-radius:9px;
-  text-decoration:none;color:var(--text);font-weight:700
+  border:1px solid var(--border);
+  color:var(--text);
+  background:#092f437a;
 }
+
 .panel{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:18px;padding:clamp(16px,4vw,28px)
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:clamp(16px,4vw,28px);
 }
+
 section{margin:35px 0}
+
+/* OCEAN DEPTH LABELS */
+
+.depth-divider{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin:40px 0 22px;
+  color:var(--accent);
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.depth-divider::before,
+.depth-divider::after{
+  content:"";
+  flex:1;
+  height:12px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='12' viewBox='0 0 100 12'%3E%3Cpath d='M0 6 Q12.5 0 25 6 T50 6 T75 6 T100 6' fill='none' stroke='%23a1edeb' stroke-opacity='.45' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x center;
+}
+
+.depth-label{
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+  font-size:.76rem;
+  color:var(--accent);
+  letter-spacing:1px;
+  font-weight:700;
+  text-transform:uppercase;
+}
+
+.depth-label::before{
+  content:"";
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--accent);
+}
+
+/* SCHOOL COLLECTION */
+
 .school{
-  border-top:5px solid var(--gold);
+  border-top:4px solid var(--gold);
+  background:#10475ce8;
 }
+
+.school .book{
+  background:#092f43;
+}
+
+.school .eyebrow{
+  color:var(--gold);
+}
+
+/* BOOK COLLECTIONS */
+
 .grid{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px;margin:20px 0
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+  margin:20px 0;
+  align-items:stretch;
 }
+
 .book{
-  display:flex;flex-direction:column;
-  padding:15px;border:1px solid var(--border);
-  background:var(--panel);border-radius:14px;
-  min-width:0;transition:transform .2s;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  height:100%;
+  padding:15px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  border-radius:14px;
+  transition:transform .2s,border-color .2s;
 }
-.book:hover{transform:translateY(-4px);border-color:var(--accent)}
-.school .book{background:var(--bg)}
+
+.book:hover{
+  transform:translateY(-4px);
+  border-color:var(--accent);
+}
+
+/* COVER FIX */
+
 .cover{
-  border:0;background:#051e2e;
-  display:grid;place-items:center;
-  width:100%;height:210px;padding:12px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  width:100%;
+  height:clamp(210px,20vw,260px);
+  padding:12px;
+  overflow:hidden;
+  border:0;
+  border-radius:10px;
+  background:#051e2e;
+  isolation:isolate;
 }
-.cover img{width:100%;height:100%;object-fit:contain}
+
+/* Absolute positioning keeps images inside their container */
+
+.cover img{
+  position:absolute;
+  inset:12px;
+  display:block;
+  width:calc(100% - 24px);
+  height:calc(100% - 24px);
+  max-width:calc(100% - 24px);
+  max-height:calc(100% - 24px);
+  object-fit:contain;
+  object-position:center;
+}
+
+/* Fallback covers are decorative.
+   The full title always appears below. */
+
 .fallback{
-  width:88%;height:175px;padding:16px 15px;
-  display:flex;flex-direction:column;justify-content:space-between;
-  color:#fff;background:linear-gradient(135deg,#377d8b,#20405d);
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:9px;
+  width:min(90%,170px);
+  height:100%;
+  min-height:0;
+  padding:16px;
+  overflow:hidden;
+  color:#fff;
+  background:linear-gradient(
+    145deg,
+    #397d8b,
+    #20405d
+  );
   border-radius:5px 9px 9px 5px;
-  box-shadow:inset 7px 0 9px #0003,5px 7px 8px #0004;
-  text-align:left
+  box-shadow:
+    inset 7px 0 9px #0003,
+    5px 7px 8px #0004;
+  text-align:left;
 }
-.fallback span{font-size:2rem}
-.book h3{font-size:1.12rem;margin:14px 0 5px;overflow-wrap:anywhere}
-.meta,.small{font-size:.84rem;color:var(--muted)}
-.book p{color:var(--muted);font-size:.9rem}
-.book .actions{margin-top:auto}
-.book .actions button,.book .primary{font-size:.82rem}
+
+.fallback span{
+  display:block;
+  font-size:2rem;
+  flex-shrink:0;
+}
+
+.fallback strong{
+  font-size:clamp(.85rem,1.2vw,1rem);
+  line-height:1.3;
+  overflow-wrap:anywhere;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:3;
+  overflow:hidden;
+}
+
+.fallback small{
+  font-size:.8rem;
+  line-height:1.3;
+  margin-top:4px;
+  overflow-wrap:anywhere;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+}
+
+.fallback[data-topic="Storms"]{
+  background:linear-gradient(145deg,#62728f,#28374f);
+}
+
+.fallback[data-topic="Oceans and climate"]{
+  background:linear-gradient(145deg,#337e83,#114454);
+}
+
+.fallback[data-topic="Weather technology"]{
+  background:linear-gradient(145deg,#476d99,#253c68);
+}
+
+.fallback[data-topic="Fiction"]{
+  background:linear-gradient(145deg,#a08261,#584d60);
+}
+
+/* FULL TITLE: NO TRUNCATION */
+
+.book h3{
+  font-size:1.12rem;
+  line-height:1.3;
+  margin:15px 0 9px;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  hyphens:auto;
+}
+
+.book .subtitle{
+  font-size:.88rem;
+  line-height:1.45;
+  margin:0 0 10px;
+  color:var(--muted);
+  overflow-wrap:anywhere;
+}
+
+.meta,.small{
+  font-size:.84rem;
+  color:var(--muted);
+}
+
+.book .meta{
+  margin:0 0 10px;
+  font-size:.85rem;
+}
+
+.book .description{
+  color:var(--muted);
+  font-size:.93rem;
+  line-height:1.55;
+  margin:12px 0 18px;
+}
+
+.book .actions{
+  margin-top:auto;
+  padding-top:8px;
+}
+
+.book .actions button,
+.book .primary{
+  font-size:.82rem;
+}
+
 .tag{
-  display:inline-block;padding:4px 7px;font-size:.73rem;
-  border:1px solid var(--border);border-radius:5px;margin:2px 0
+  display:inline-block;
+  padding:4px 7px;
+  font-size:.73rem;
+  border:1px solid var(--border);
+  border-radius:5px;
+  margin:3px 2px 3px 0;
 }
-.held{color:var(--gold);border-color:var(--gold)}
+
+.held{
+  color:var(--gold);
+  border-color:var(--gold);
+}
+
+/* SEARCH AND FILTERS */
+
 .filters{
-  display:grid;grid-template-columns:2fr 1fr 1fr;
-  gap:12px;align-items:end
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:12px;
+  align-items:end;
 }
-label{display:block;font-weight:700;margin-bottom:6px}
+
+label{
+  display:block;
+  font-weight:700;
+  margin-bottom:6px;
+}
+
 input,select{
-  width:100%;min-height:46px;padding:12px;
-  background:var(--bg);color:var(--text);
-  border:1px solid var(--border);border-radius:8px
+  width:100%;
+  min-height:46px;
+  padding:12px;
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:8px;
 }
-.current-heading{
-  display:flex;gap:10px;align-items:center;
-  border-bottom:2px solid var(--border);padding-bottom:12px
+
+.current{
+  position:relative;
+  padding:25px 0 10px;
+  margin:35px 0;
 }
-.current-heading::before{content:"≈";color:var(--accent);font-size:2rem}
+
+.current-header{
+  display:flex;
+  align-items:flex-start;
+  gap:15px;
+  margin-bottom:18px;
+}
+
+.current-icon{
+  display:grid;
+  place-items:center;
+  font-size:1.7rem;
+  flex-shrink:0;
+  width:55px;
+  height:55px;
+  border:1px solid var(--border);
+  border-radius:50%;
+  background:#124458;
+}
+
+.current-header h2{
+  margin:4px 0 7px;
+  font-size:clamp(1.4rem,3vw,2rem);
+}
+
+.current-header p{
+  margin:0;
+  color:var(--muted);
+  font-size:.9rem;
+}
+
+.current-wave{
+  width:100%;
+  height:18px;
+  margin-top:14px;
+  opacity:.7;
+}
+
+.current-wave svg{
+  display:block;
+  width:100%;
+  height:100%;
+}
+
+/* DEPTH INDICATOR */
+
+.depth-meter{
+  position:fixed;
+  right:12px;
+  top:36%;
+  height:220px;
+  width:26px;
+  z-index:5;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+  pointer-events:none;
+}
+
+.depth-track{
+  position:relative;
+  width:5px;
+  flex:1;
+  border-radius:6px;
+  background:#b9edeb35;
+}
+
+.depth-marker{
+  position:absolute;
+  top:0%;
+  left:50%;
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  background:var(--accent);
+  border:2px solid #0b3449;
+  transform:translate(-50%,-50%);
+}
+
+.depth-meter span{
+  font-size:.7rem;
+  color:var(--muted);
+}
+
+/* BOOK POPUP */
+
 dialog{
   width:min(750px,calc(100% - 24px));
-  color:var(--text);background:var(--panel);
-  border:1px solid var(--accent);border-radius:16px;
-  padding:0;max-height:90vh;overflow:auto
+  color:var(--text);
+  background:var(--panel);
+  border:1px solid var(--accent);
+  border-radius:16px;
+  padding:0;
+  max-height:90vh;
+  overflow:auto;
 }
-dialog::backdrop{background:#000b}
+
+dialog::backdrop{
+  background:#00101bd9;
+  backdrop-filter:blur(4px);
+}
+
 .dialog-top{
-  position:sticky;top:0;background:var(--panel);z-index:3;
-  display:flex;justify-content:space-between;align-items:center;
-  padding:14px 20px;border-bottom:1px solid var(--border)
+  position:sticky;
+  top:0;
+  background:var(--panel);
+  z-index:3;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 20px;
+  border-bottom:1px solid var(--border);
 }
-.dialog-body{padding:22px;overflow-wrap:anywhere}
+
+.dialog-body{
+  padding:22px;
+  overflow-wrap:anywhere;
+}
+
 .info{
-  background:var(--bg);padding:15px;
-  border:1px solid var(--border);border-radius:8px;margin:12px 0
+  background:var(--bg);
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  margin:12px 0;
 }
+
+summary{
+  cursor:pointer;
+  color:var(--accent);
+  font-weight:700;
+}
+
+/* SAVED READING LIST */
+
 .saved-row{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:10px;padding:12px 0;border-bottom:1px solid var(--border)
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
 }
-.saved-row button{font-size:.85rem}
-footer{border-top:1px solid var(--border);padding:25px 0;color:var(--muted);font-size:.85rem}
+
+.saved-row button{
+  font-size:.85rem;
+  text-align:left;
+  overflow-wrap:anywhere;
+}
+
+/* OCEAN FLOOR */
+
+.ocean-floor{
+  position:relative;
+  margin-top:45px;
+  padding:20px 0 0;
+}
+
+.ocean-floor svg{
+  display:block;
+  width:100%;
+  height:110px;
+}
+
+.kelp{
+  transform-origin:bottom;
+  transform-box:fill-box;
+  animation:kelpSway 7s ease-in-out infinite;
+}
+
+@keyframes kelpSway{
+  50%{transform:rotate(5deg)}
+}
+
+footer{
+  border-top:1px solid var(--border);
+  padding:25px 0;
+  color:var(--muted);
+  font-size:.85rem;
+}
+
+/* ACCESSIBILITY */
+
 body.high-contrast{
-  --bg:#000;--panel:#111;--text:#fff;--muted:#fff;
-  --accent:#ffff66;--gold:#ffff66;--border:#fff
+  --bg:#000;
+  --panel:#111;
+  --text:#fff;
+  --muted:#fff;
+  --accent:#ffff66;
+  --gold:#ffff66;
+  --border:#fff;
 }
-body.high-contrast .underwater,body.simple .underwater{display:none}
-body.no-motion *,body.simple *{animation:none!important;transition:none!important}
-html.no-motion{scroll-behavior:auto}
+
+body.high-contrast header,
+body.high-contrast .ocean-world,
+body.high-contrast .school,
+body.high-contrast .school .book{
+  background:#000;
+}
+
+body.high-contrast .fallback,
+body.high-contrast .secondary,
+body.high-contrast .current-icon{
+  background:#111;
+  color:#fff;
+}
+
+body.high-contrast a{text-decoration:underline}
+
+body.high-contrast .underwater,
+body.high-contrast .surface,
+body.high-contrast .hero-art,
+body.high-contrast .ocean-floor,
+body.high-contrast .depth-meter,
+body.simple .underwater,
+body.simple .surface,
+body.simple .hero-art,
+body.simple .ocean-floor,
+body.simple .depth-meter{
+  display:none;
+}
+
+body.simple .hero,
+body.high-contrast .hero{
+  grid-template-columns:1fr;
+}
+
+body.simple .ocean-world{
+  background:var(--bg);
+}
+
+body.simple .depth-divider::before,
+body.simple .depth-divider::after,
+body.high-contrast .depth-divider::before,
+body.high-contrast .depth-divider::after{
+  background:none;
+  border-top:1px solid var(--border);
+}
+
+body.simple .current-wave,
+body.high-contrast .current-wave{
+  display:none;
+}
+
+body.no-motion *,
+body.simple *,
+body.no-motion *::before,
+body.no-motion *::after{
+  animation:none!important;
+  transition:none!important;
+  scroll-behavior:auto!important;
+}
+
+html.no-motion,
+html.simple{
+  scroll-behavior:auto;
+}
+
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
 }
-@media(max-width:950px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* RESPONSIVE LAYOUT */
+
+@media(max-width:1100px){
+  .depth-meter{display:none}
+}
+
+@media(max-width:950px){
+  .grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  .hero{
+    grid-template-columns:1fr;
+  }
+  .hero-art{
+    min-height:180px;
+    max-height:240px;
+  }
+  .hero-art svg{
+    max-height:240px;
+  }
+}
+
 @media(max-width:650px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
   .filters{grid-template-columns:1fr}
-  .cover{height:170px}
-  .fallback{height:145px;padding:10px}
+  .cover{height:195px}
+  .fallback{padding:12px}
+  .fallback strong{
+    font-size:.85rem;
+    -webkit-line-clamp:3;
+  }
+  .book{padding:12px}
+  .book h3{
+    font-size:1.02rem;
+  }
+  .hero-art{display:none}
+  h1{letter-spacing:-1px}
+  .saved-row{align-items:flex-start}
+  .depth-divider{
+    letter-spacing:1px;
+    font-size:.7rem;
+  }
 }
-@media(max-width:360px){.grid{grid-template-columns:1fr}}
+
+@media(max-width:440px){
+  .grid{grid-template-columns:1fr}
+  .cover{height:240px}
+  .fallback{width:160px}
+  .book h3{font-size:1.15rem}
+}
+
 </style>
 </head>
 
@@ -212,465 +894,2141 @@ html.no-motion{scroll-behavior:auto}
 
 <a class="skip" href="#main">Skip to content</a>
 
+<header>
+
+  <a class="brand" href="index.html">
+    ← Explore the Library
+  </a>
+
+  <div class="controls" role="group" aria-label="Accessibility settings">
+
+    <button id="smaller"
+      aria-label="Decrease text size">A−</button>
+
+    <button id="normal"
+      aria-label="Reset text size">A</button>
+
+    <button id="larger"
+      aria-label="Increase text size">A+</button>
+
+    <button id="contrast"
+      aria-pressed="false">High contrast</button>
+
+    <button id="motion"
+      aria-pressed="false">Pause motion</button>
+
+    <button id="simple"
+      aria-pressed="false">Simple view</button>
+
+    <button id="stop">Stop audio</button>
+
+  </div>
+
+</header>
+
+<div class="ocean-world">
+
 <div class="underwater" id="ocean" aria-hidden="true">
+
   <div class="ray one"></div>
   <div class="ray two"></div>
   <div class="ray three"></div>
+
 </div>
 
-<header>
-  <a class="brand" href="index.html">← Explore the Library</a>
+<!-- SURFACE WAVES -->
 
-  <div class="controls">
-    <button id="smaller" aria-label="Decrease text size">A−</button>
-    <button id="normal" aria-label="Reset text size">A</button>
-    <button id="larger" aria-label="Increase text size">A+</button>
-    <button id="contrast" aria-pressed="false">High contrast</button>
-    <button id="motion" aria-pressed="false">Pause motion</button>
-    <button id="simple" aria-pressed="false">Simple view</button>
-    <button id="stop">Stop audio</button>
+<div class="surface" aria-hidden="true">
+
+  <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+
+    <path class="wave-one"
+      d="M-80 25 Q40 0 160 25 T400 25 T640 25
+      T880 25 T1120 25 T1360 25 T1600 25
+      V0 H-80Z"
+      fill="#a8dce1" opacity=".25"/>
+
+    <path class="wave-two"
+      d="M-80 48 Q40 15 160 48 T400 48
+      T640 48 T880 48 T1120 48 T1360 48
+      T1600 48"
+      fill="none"
+      stroke="#d3fff4"
+      stroke-width="3"
+      opacity=".5"/>
+
+    <path d="M0 60 Q90 43 180 60 T360 60
+      T540 60 T720 60 T900 60 T1080 60
+      T1260 60 T1440 60"
+      fill="none"
+      stroke="#9de4e7"
+      stroke-width="2"
+      opacity=".3"/>
+
+  </svg>
+
+</div>
+
+<!-- SCROLL DEPTH INDICATOR -->
+
+<div class="depth-meter" aria-hidden="true">
+
+  <span>0%</span>
+
+  <div class="depth-track">
+    <div class="depth-marker" id="depthMarker"></div>
   </div>
-</header>
+
+  <span>100%</span>
+
+</div>
 
 <main id="main" tabindex="-1">
 
+<!-- HERO -->
+
 <section class="hero">
-  <div class="eyebrow">Weather Library</div>
-  <h1>Ocean of <span>Books</span></h1>
 
-  <p>
-    Dive into the science of weather. Start with
-    books from your school library or explore
-    something new in the collections below.
-  </p>
+  <div>
 
-  <p>
-    You do not have to read every page. Use a book's
-    table of contents or index to find information
-    that helps answer your question.
-  </p>
+    <div class="eyebrow">
+      The Weather Learning Library
+    </div>
 
-  <div class="actions">
-    <a class="primary" href="#wkms">Find books at WKMS</a>
-    <a class="secondary" href="#currents">Explore more books</a>
-    <a class="secondary" href="#saved">My reading list</a>
-    <button id="listenIntro">🔊 Listen</button>
+    <h1>Ocean of <span>Books</span></h1>
+
+    <p>
+      There's a whole ocean of information beneath
+      the surface. Start with books from your school
+      library, then dive a little deeper into the
+      science of weather.
+    </p>
+
+    <p>
+      You don't have to read every page.
+      A book's table of contents, index, illustrations,
+      and glossary can help you find exactly
+      what you're looking for.
+    </p>
+
+    <div class="actions">
+
+      <a class="primary" href="#wkms">
+        Find books at WKMS
+      </a>
+
+      <a class="secondary" href="#currents">
+        Explore more books
+      </a>
+
+      <a class="secondary" href="#saved">
+        My reading list
+      </a>
+
+      <button id="listenIntro">🔊 Listen</button>
+
+    </div>
+
   </div>
+
+  <!-- FLOATING BOOK ILLUSTRATION -->
+
+  <div class="hero-art" aria-hidden="true">
+
+    <svg viewBox="0 0 460 320">
+
+      <defs>
+
+        <linearGradient id="bookBlue" x2="1" y2="1">
+          <stop stop-color="#80cadb"/>
+          <stop offset="1" stop-color="#347a9c"/>
+        </linearGradient>
+
+        <linearGradient id="bookGreen" x2="1" y2="1">
+          <stop stop-color="#b7e3c7"/>
+          <stop offset="1" stop-color="#5a9b95"/>
+        </linearGradient>
+
+        <linearGradient id="bookGold" x2="1" y2="1">
+          <stop stop-color="#ffda85"/>
+          <stop offset="1" stop-color="#b88960"/>
+        </linearGradient>
+
+      </defs>
+
+      <g fill="none" stroke="#c2fff855" stroke-width="2">
+        <circle cx="56" cy="48" r="9"/>
+        <circle cx="410" cy="90" r="15"/>
+        <circle cx="360" cy="25" r="6"/>
+        <circle cx="100" cy="270" r="12"/>
+        <circle cx="420" cy="230" r="7"/>
+      </g>
+
+      <g transform="translate(70 100) rotate(-16)">
+
+        <g class="floating">
+
+          <rect width="115" height="155" rx="7"
+            fill="url(#bookBlue)"/>
+
+          <rect x="9" y="4" width="5" height="147"
+            fill="#17445b" opacity=".5"/>
+
+          <path d="M29 70 Q57 30 86 70
+            Q103 99 57 112 Q12 99 29 70Z"
+            fill="#d5f5fc" opacity=".75"/>
+
+          <text x="62" y="24"
+            text-anchor="middle"
+            fill="#123d55" font-size="13"
+            font-weight="bold">WEATHER</text>
+
+        </g>
+
+      </g>
+
+      <g transform="translate(267 70) rotate(14)">
+
+        <g class="floating second">
+
+          <rect width="115" height="155" rx="7"
+            fill="url(#bookGreen)"/>
+
+          <path d="M10 5 V150"
+            stroke="#285c58" stroke-width="5"
+            opacity=".5"/>
+
+          <g fill="none" stroke="#286c78" stroke-width="4">
+
+            <path d="M25 73 Q44 56 63 73 T101 73"/>
+            <path d="M25 90 Q44 73 63 90 T101 90"/>
+            <path d="M25 107 Q44 90 63 107 T101 107"/>
+
+          </g>
+
+          <text x="61" y="26"
+            text-anchor="middle"
+            fill="#244e51" font-size="13"
+            font-weight="bold">OCEANS</text>
+
+        </g>
+
+      </g>
+
+      <g transform="translate(173 40) rotate(-5)">
+
+        <g class="floating third">
+
+          <rect x="0" y="0" width="120" height="175"
+            rx="7" fill="url(#bookGold)"/>
+
+          <rect x="8" y="3" width="6" height="169"
+            fill="#89643e" opacity=".5"/>
+
+          <path d="M35 66 H94 L59 101 H81
+            L33 143 L52 100 H30Z"
+            fill="#fff0b8"/>
+
+          <text x="65" y="28"
+            text-anchor="middle"
+            fill="#5a452f" font-size="14"
+            font-weight="bold">STORMS</text>
+
+        </g>
+
+      </g>
+
+    </svg>
+
+  </div>
+
 </section>
 
+<!-- SUNLIGHT ZONE -->
+
+<div class="depth-divider">
+  The surface · Start here
+</div>
+
 <section class="panel school" id="wkms">
-  <div class="eyebrow">At the surface</div>
+
+  <div class="eyebrow">
+    Your school library
+  </div>
+
   <h2>White Knoll Middle School collection</h2>
+
   <p class="intro">
-    These four books were identified in your
-    school library catalog. Open Destiny for
-    the call number and checkout status.
+    These four books were identified in your school
+    library catalog. Open Destiny to check their
+    location, call number, and checkout status.
   </p>
+
   <div class="grid" id="schoolBooks"></div>
 
   <a class="secondary"
     href="https://destiny.lexington1.net/portal/portal?app=Destiny%20Discover&amp;appId=destiny-MD2H-SGBP&amp;siteGuid=FEF06714-59CC-4805-967D-4475E109AB79"
     target="_blank" rel="noopener noreferrer">
+
     Search WKMS Destiny ↗
+
   </a>
+
 </section>
 
+<!-- RECOMMENDED BOOKS -->
+
+<div class="depth-divider">
+  Beneath the surface · Explore
+</div>
+
 <section id="currents">
-  <div class="eyebrow">Explore the currents</div>
+
+  <div class="eyebrow">
+    Follow the currents
+  </div>
+
   <h2>Recommended reading</h2>
+
   <p class="intro">
     Follow a subject that interests you.
-    These additional titles may be available
+    These additional books may be available
     through other libraries or digital services.
   </p>
 
   <div class="panel">
+
     <div class="filters">
+
       <div>
+
         <label for="search">Search books</label>
-        <input id="search" type="search" placeholder="Clouds, storms, ocean...">
+
+        <input id="search" type="search"
+          placeholder="Clouds, storms, ocean...">
+
       </div>
+
       <div>
+
         <label for="topic">Subject</label>
+
         <select id="topic">
+
           <option value="All">All subjects</option>
           <option>Weather basics</option>
           <option>Storms</option>
           <option>Oceans and climate</option>
           <option>Weather technology</option>
           <option>Fiction</option>
+
         </select>
+
       </div>
+
       <div>
+
         <label for="format">Reading format</label>
+
         <select id="format">
+
           <option value="All">Any format</option>
           <option>Print</option>
           <option>eBook</option>
           <option>Graphic</option>
           <option>Audiobook</option>
           <option>Spanish</option>
+
         </select>
+
       </div>
+
     </div>
+
     <p id="count" class="small" role="status"></p>
+
     <button id="resetFilters">Clear filters</button>
+
   </div>
 
   <div id="shelves"></div>
+
 </section>
+
+<!-- SAVED BOOKS -->
+
+<div class="depth-divider">
+  The deep · Keep your discoveries
+</div>
 
 <section class="panel" id="saved">
-  <h2>My reading list</h2>
-  <p class="intro">
-    Save books that could help your investigation.
-    Copy their information into your Inquiry Log.
-  </p>
-  <div id="savedList"></div>
-  <div class="actions">
-    <button id="copySaved">Copy book references</button>
-    <button id="clearSaved">Clear reading list</button>
+
+  <div class="eyebrow">
+    Your personal collection
   </div>
+
+  <h2>My reading list</h2>
+
+  <p class="intro">
+    Found something useful? Save it here so
+    you can return to it later. Copy the source
+    information into your Inquiry Log when you're
+    ready to begin collecting evidence.
+  </p>
+
+  <div id="savedList"></div>
+
+  <div class="actions" style="margin-top:18px">
+
+    <button id="copySaved">
+      Copy book source information
+    </button>
+
+    <button id="clearSaved">
+      Clear reading list
+    </button>
+
+  </div>
+
   <p id="status" role="status"></p>
+
+  <p class="small">
+    Your reading list is stored in this browser
+    when local storage is available.
+  </p>
+
+  <a class="secondary" href="toolkit.html">
+
+    Organize my research in the Satellite Lab →
+
+  </a>
+
 </section>
 
+<!-- LIBRARY SKILLS -->
+
 <section class="panel">
+
+  <div class="eyebrow">
+    A librarian's tip
+  </div>
+
   <h2>Finding books on the shelf</h2>
 
   <p>
-    Nonfiction books are often organized by Dewey
-    Decimal numbers. Books with similar numbers
-    usually cover related subjects.
+    Nonfiction books are often organized using
+    Dewey Decimal numbers. Books with similar
+    numbers usually cover related subjects.
   </p>
 
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+  <div class="grid"
+    style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
 
-    <div class="info"><strong>551</strong><br>Earth science</div>
-    <div class="info"><strong>551.46</strong><br>Ocean science</div>
-    <div class="info"><strong>551.5</strong><br>Meteorology</div>
-    <div class="info"><strong>551.55</strong><br>Storms</div>
-    <div class="info"><strong>551.57</strong><br>Clouds and precipitation</div>
-    <div class="info"><strong>551.63</strong><br>Weather forecasting</div>
+    <div class="info">
+      <strong>551</strong><br>
+      Earth science
+    </div>
+
+    <div class="info">
+      <strong>551.46</strong><br>
+      Ocean science
+    </div>
+
+    <div class="info">
+      <strong>551.5</strong><br>
+      Meteorology
+    </div>
+
+    <div class="info">
+      <strong>551.55</strong><br>
+      Atmospheric disturbances and storms
+    </div>
+
+    <div class="info">
+      <strong>551.57</strong><br>
+      Atmospheric moisture
+    </div>
+
+    <div class="info">
+      <strong>551.63</strong><br>
+      Weather forecasting
+    </div>
 
   </div>
 
   <p class="small">
     These are general subject guides, not verified
-    WKMS call numbers. Check Destiny for each
-    book's exact location.
+    WKMS call numbers. Check Destiny for the
+    exact location of a book in your school library.
+  </p>
+
+  <h3>Need more books?</h3>
+
+  <p>
+    Your public library can help you find
+    additional print books, eBooks, audiobooks,
+    and other reading materials.
   </p>
 
   <div class="actions">
-    <a class="secondary" href="https://lexcolibrary.com/" target="_blank" rel="noopener noreferrer">Public library ↗</a>
-    <a class="secondary" href="https://libbyapp.com/" target="_blank" rel="noopener noreferrer">Libby ↗</a>
-    <a class="secondary" href="https://www.hoopladigital.com/" target="_blank" rel="noopener noreferrer">Hoopla ↗</a>
+
+    <a class="secondary"
+      href="https://lexcolibrary.com/"
+      target="_blank" rel="noopener noreferrer">
+
+      Lexington County Public Library ↗
+
+    </a>
+
+    <a class="secondary"
+      href="https://libbyapp.com/"
+      target="_blank" rel="noopener noreferrer">
+
+      Libby ↗
+
+    </a>
+
+    <a class="secondary"
+      href="https://www.hoopladigital.com/"
+      target="_blank" rel="noopener noreferrer">
+
+      Hoopla ↗
+
+    </a>
+
   </div>
+
 </section>
 
+<!-- OCEAN FLOOR ILLUSTRATION -->
+
+<div class="ocean-floor" aria-hidden="true">
+
+  <svg viewBox="0 0 1200 110" preserveAspectRatio="none">
+
+    <path d="M0 84 Q150 65 300 84 T600 84
+      T900 84 T1200 84 V110 H0Z"
+      fill="#0d2934"/>
+
+    <g fill="none" stroke="#397568"
+      stroke-width="7" stroke-linecap="round">
+
+      <g class="kelp">
+
+        <path d="M40 100 Q12 65 43 20"/>
+        <path d="M45 100 Q80 72 65 39"/>
+        <path d="M42 100 Q27 80 15 53"/>
+
+      </g>
+
+      <g class="kelp">
+
+        <path d="M1120 100 Q1090 60 1124 15"/>
+        <path d="M1123 100 Q1158 70 1145 30"/>
+        <path d="M1125 100 Q1100 80 1090 47"/>
+
+      </g>
+
+    </g>
+
+    <g fill="#28505b">
+
+      <ellipse cx="130" cy="103" rx="48" ry="15"/>
+      <ellipse cx="202" cy="105" rx="32" ry="12"/>
+      <ellipse cx="1040" cy="105" rx="55" ry="15"/>
+
+    </g>
+
+    <g transform="translate(600 54)"
+      fill="#a1edeb" opacity=".35">
+
+      <ellipse rx="22" ry="10"/>
+      <path d="M-18 0 L-40 -12 V12Z"/>
+      <circle cx="11" cy="-2" r="2" fill="#041421"/>
+
+    </g>
+
+    <g transform="translate(675 35) scale(.7)"
+      fill="#a1edeb" opacity=".23">
+
+      <ellipse rx="22" ry="10"/>
+      <path d="M-18 0 L-40 -12 V12Z"/>
+
+    </g>
+
+  </svg>
+
+</div>
+
 <section class="actions">
-  <a class="secondary" href="index.html">← Explore the Library</a>
-  <a class="primary" href="databases.html">Research Rain →</a>
-  <a class="secondary" href="toolkit.html">Organize my research</a>
+
+  <a class="secondary" href="index.html">
+
+    ↑ Return to the Library
+
+  </a>
+
+  <a class="primary" href="databases.html">
+
+    Explore Research Rain →
+
+  </a>
+
 </section>
 
 <footer>
-  <p>The Atmospheric Engine: Air Masses and Wild Weather</p>
-  <p>Designed by Riley Sellers, MLIS candidate, University of South Carolina.</p>
-  <p>Independent educational resource. Recommended titles are not confirmed school holdings.</p>
-  <p>Cover images requested from Open Library. Availability may vary.</p>
+
+  <p>
+    <strong>
+      The Atmospheric Engine:
+      Air Masses and Wild Weather
+    </strong>
+  </p>
+
+  <p>
+    Designed by Riley Sellers, MLIS candidate,
+    University of South Carolina.
+  </p>
+
+  <p>
+    Independent educational resource.
+    Recommended titles are not confirmed
+    school holdings.
+  </p>
+
+  <p>
+    Cover images are requested from Open Library.
+    Decorative covers appear when images are unavailable.
+    The ocean depths are visual navigation elements,
+    not a scientific model of ocean zones.
+  </p>
+
 </footer>
 
 </main>
 
+</div>
+
+<!-- BOOK DETAILS DIALOG -->
+
 <dialog id="bookDialog" aria-labelledby="bookTitle">
+
   <div class="dialog-top">
+
     <strong>About this book</strong>
+
     <button id="closeDialog">✕ Close</button>
+
   </div>
+
   <div class="dialog-body" id="bookDetails"></div>
+
 </dialog>
 
 <script>
+
 "use strict";
+
 const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-function get(k,d){try{return localStorage.getItem(k)??d}catch{return d}}
-function set(k,v){try{localStorage.setItem(k,v)}catch{}}
+
+const esc=s=>String(s??"").replace(
+  /[&<>"']/g,
+  c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]
+);
+
+function get(k,d){
+  try{return localStorage.getItem(k)??d}
+  catch{return d}
+}
+
+function set(k,v){
+  try{
+    localStorage.setItem(k,v);
+    return true;
+  }catch{
+    return false;
+  }
+}
+
+/* =========================================
+   WHITE KNOLL MIDDLE SCHOOL COLLECTION
+   ========================================= */
 
 const school=[
-{
- id:"wk1",title:"Not Another Cold Front!",
- subtitle:"Major Types of Air Masses and Different Weather Fronts Explained",
- author:"Baby Professor",topic:"Weather basics",format:"Print",icon:"💨",
- desc:"Learn what happens when air masses meet and why weather fronts change our weather.",
- best:"Air masses, warm fronts, cold fronts and weather maps.",
- destiny:"466509",level:"Grades 6–8"
-},
-{
- id:"wk2",title:"It's a Cloudy Day!",
- subtitle:"Cloud Formation, Types of Clouds, Humidity and Precipitation Explained",
- author:"Baby Professor",topic:"Weather basics",format:"Print",icon:"☁️",
- desc:"Explore how clouds form, what different clouds tell us and how humidity affects precipitation.",
- best:"Cloud formation, humidity and precipitation.",
- destiny:"466517",level:"Grades 6–8"
-},
-{
- id:"wk3",title:"I Survived Hurricane Katrina, 2005",
- author:"Lauren Tarshis",topic:"Fiction",format:"Print",icon:"🌀",
- desc:"Follow a young survivor as Hurricane Katrina changes his life and community.",
- best:"Understanding the human impact of weather hazards.",
- destiny:"272526"
-},
-{
- id:"wk4",title:"The Joplin Tornado, 2011",
- author:"Lauren Tarshis",topic:"Fiction",format:"Print",icon:"🌪️",
- desc:"Join Dexter as a storm-chasing adventure becomes a fight for survival.",
- best:"Exploring tornado hazards through historical fiction.",
- destiny:"319423"
-}
+
+  {
+    id:"wk1",
+    title:"Not Another Cold Front!",
+    subtitle:"Major Types of Air Masses and Different Weather Fronts Explained",
+    author:"Baby Professor",
+    topic:"Weather basics",
+    format:"Print",
+    icon:"💨",
+    desc:"Learn about different air masses, what happens when they meet, and how weather fronts influence changes in temperature and weather conditions.",
+    best:"Air masses, warm fronts, cold fronts and weather maps.",
+    destiny:"466509",
+    level:"Grades 6–8",
+    series:"Grade 6–8 Earth Science"
+  },
+
+  {
+    id:"wk2",
+    title:"It's a Cloudy Day!",
+    subtitle:"Cloud Formation, Types of Clouds, Humidity and Precipitation Explained",
+    author:"Baby Professor",
+    topic:"Weather basics",
+    format:"Print",
+    icon:"☁️",
+    desc:"Discover how clouds form, what different types of clouds look like, and how moisture in the atmosphere contributes to precipitation.",
+    best:"Cloud formation, humidity and precipitation.",
+    destiny:"466517",
+    level:"Grades 6–8",
+    series:"Grade 6–8 Earth Science"
+  },
+
+  {
+    id:"wk3",
+    title:"I Survived Hurricane Katrina, 2005",
+    author:"Lauren Tarshis",
+    topic:"Fiction",
+    format:"Print",
+    icon:"🌀",
+    desc:"Follow a young survivor as Hurricane Katrina changes his life and community. Think about the ways dangerous weather affects real people.",
+    best:"Understanding the human impact of weather hazards.",
+    destiny:"272526",
+    series:"I Survived"
+  },
+
+  {
+    id:"wk4",
+    title:"The Joplin Tornado, 2011",
+    author:"Lauren Tarshis",
+    topic:"Fiction",
+    format:"Print",
+    icon:"🌪️",
+    desc:"Join Dexter as a storm-chasing adventure becomes a fight for survival during the devastating Joplin tornado.",
+    best:"Exploring tornado hazards and preparedness through historical fiction.",
+    destiny:"319423",
+    level:"Reading level 4.6 · Interest level Grades 3–6",
+    series:"I Survived"
+  }
+
 ];
+
+/* =========================================
+   ADDITIONAL RECOMMENDED BOOKS
+   ========================================= */
 
 const raw=[
-[1,"Atmosphere and Weather","Alex Woolf",2023,"World Book","Weather basics","eBook Graphic","551.5","9780716642862","1460941691","Explore Earth's atmosphere through illustrated science explanations."],
-[2,"Air Masses and Fronts","Mariel Bard",2019,"PowerKids Press","Weather basics","eBook","551.55","9781508168676","1530073264","Learn what happens when warm and cold air masses meet."],
-[3,"Clouds and Precipitation","Elizabeth Krajnik",2019,"PowerKids Press","Weather basics","Print","551.57","9781508168867","1052567533","Explore cloud formation, rain, snow and the water cycle."],
-[4,"Vapor, Rain, and Snow: The Science of Clouds and Precipitation","Paul Fleisher",2014,"Lerner Publications","Weather basics","eBook","551.57","9780761363286","883282203","Learn how temperature affects water in the atmosphere."],
-[5,"Thunderstorms and Tornadoes: Lessons and Activities About Thunder, Lightning, and More!","Matthew Cappucci",2026,"Quarry Books","Storms","Print","551.5","9798317901189","1609777630","Explore thunderstorms, tornadoes and hands-on science activities."],
-[6,"Thunderstorms","Bill McAuliffe",2011,"Creative Education","Storms","Print","551.55","9781583419304","387790447","Investigate the conditions that help thunderstorms develop."],
-[7,"Thunderstorms","Brienna Rossiter",2020,"Focus Readers","Storms","Print","551.55","9781641857932","1083180781","A short illustrated introduction to thunderstorms."],
-[8,"Tornadoes","Kathleen A. Klatte",2023,"Rosen Publishing","Storms","Print","551.55","9781499469615","1351934528","Explore tornado formation, hazards and weather technology."],
-[9,"Hurricanes","Kathleen A. Klatte",2023,"Rosen Publishing","Storms","eBook","551.552","9781499469561","1334007774","Discover how hurricanes form, move and grow."],
-[10,"Hurricanes","Carla Mooney",2025,"Early Encyclopedias","Storms","Print","551.552","9781098296049","1456753177","Find background information about hurricanes and their impacts."],
-[11,"Ocean Currents and El Niño","Myrl Shireman and John E. Kaufmann",2012,"Mark Twain Media","Oceans and climate","eBook","551.462","9781580379229","796759386","Explore connections between ocean movement, weather and climate."],
-[12,"Hurricanes, Cyclones, and Typhoons: Causes and Effects","Cynthia O'Brien",2022,"12-Story Library","Oceans and climate","Print","551.55","9781645821502","1153336391","Investigate tropical storms and the conditions that influence them."],
-[13,"Weather Forecasting","Terri Sievert",2005,"Capstone Press","Weather technology","Print","551.63","9780736837392","55149320","Learn about basic forecasting instruments. Compare older technology with current sources."],
-[14,"What Is Weather Forecasting?","Lynnae D. Steinberg",2015,"Britannica Educational Publishing","Weather technology","eBook","551.63","9781622757985","903963548","Discover how meteorologists predict weather."],
-[15,"Doppler Radar, Satellites, and Computer Models: The Science of Weather Forecasting","Paul Fleisher",2014,"Lerner Publications","Weather technology","eBook","551.63","9780761363279","883282117","Explore the tools and data behind weather predictions."],
-[16,"Weather Instruments","Marie Harts",2025,"Britannica Educational Publishing","Weather technology","Print","551.5","9781641901383","1454689738","Learn about instruments that help scientists observe weather."],
-[17,"I Survived Hurricane Katrina","Georgia Ball and Lauren Tarshis",2022,"Scholastic","Fiction","Print Graphic","Graphic novels","9781338766943","1555523228","Experience Hurricane Katrina through a graphic novel."],
-[18,"Night of the Twisters","Ivy Ruckman",2012,"Blackstone Publishing","Fiction","Audiobook","Audiobooks","9781982433857","1444276507","Listen to a story about surviving a tornado."],
-[19,"I Survived the Joplin Tornado, 2011","Lauren Tarshis",2015,"Scholastic","Fiction","Print","Fiction / TAR","9780545658485","","Follow Dexter as he experiences the Joplin tornado."],
-[20,"Sobreviví el tornado de Joplin, 2011","Lauren Tarshis",2026,"Scholastic en español","Fiction","Print Spanish","Ficción / TAR","9781338859393","1551323659","Acompaña a Dexter mientras enfrenta una peligrosa tormenta."]
+
+[
+  1,
+  "Atmosphere and Weather",
+  "Alex Woolf",
+  2023,
+  "World Book",
+  "Weather basics",
+  "eBook Graphic",
+  "551.5",
+  "9780716642862",
+  "1460941691",
+  "Explore Earth's atmosphere through illustrated science explanations."
+],
+
+[
+  2,
+  "Air Masses and Fronts",
+  "Mariel Bard",
+  2019,
+  "PowerKids Press",
+  "Weather basics",
+  "eBook",
+  "551.55",
+  "9781508168676",
+  "1530073264",
+  "Learn what happens when warm and cold air masses meet and how these interactions change the weather."
+],
+
+[
+  3,
+  "Clouds and Precipitation",
+  "Elizabeth Krajnik",
+  2019,
+  "PowerKids Press",
+  "Weather basics",
+  "Print",
+  "551.57",
+  "9781508168867",
+  "1052567533",
+  "Explore cloud formation, rain, snow and the movement of water through the atmosphere."
+],
+
+[
+  4,
+  "Vapor, Rain, and Snow: The Science of Clouds and Precipitation",
+  "Paul Fleisher",
+  2014,
+  "Lerner Publications",
+  "Weather basics",
+  "eBook",
+  "551.57",
+  "9780761363286",
+  "883282203",
+  "Investigate how temperature affects water in the atmosphere and contributes to clouds and precipitation."
+],
+
+[
+  5,
+  "Thunderstorms and Tornadoes: Lessons and Activities About Thunder, Lightning, and More!",
+  "Matthew Cappucci",
+  2026,
+  "Quarry Books",
+  "Storms",
+  "Print",
+  "551.5",
+  "9798317901189",
+  "1609777630",
+  "Explore thunderstorms, tornadoes, lightning and hands-on science activities."
+],
+
+[
+  6,
+  "Thunderstorms",
+  "Bill McAuliffe",
+  2011,
+  "Creative Education",
+  "Storms",
+  "Print",
+  "551.55",
+  "9781583419304",
+  "387790447",
+  "Investigate the atmospheric conditions that help thunderstorms develop."
+],
+
+[
+  7,
+  "Thunderstorms",
+  "Brienna Rossiter",
+  2020,
+  "Focus Readers",
+  "Storms",
+  "Print",
+  "551.55",
+  "9781641857932",
+  "1083180781",
+  "A short illustrated introduction to thunderstorms and the weather conditions associated with them."
+],
+
+[
+  8,
+  "Tornadoes",
+  "Kathleen A. Klatte",
+  2023,
+  "Rosen Publishing",
+  "Storms",
+  "Print",
+  "551.55",
+  "9781499469615",
+  "1351934528",
+  "Explore tornado formation, hazards and the technology used to study dangerous storms."
+],
+
+[
+  9,
+  "Hurricanes",
+  "Kathleen A. Klatte",
+  2023,
+  "Rosen Publishing",
+  "Storms",
+  "eBook",
+  "551.552",
+  "9781499469561",
+  "1334007774",
+  "Discover how hurricanes form, move and grow as atmospheric and ocean conditions change."
+],
+
+[
+  10,
+  "Hurricanes",
+  "Carla Mooney",
+  2025,
+  "Early Encyclopedias",
+  "Storms",
+  "Print",
+  "551.552",
+  "9781098296049",
+  "1456753177",
+  "Find background information about hurricanes and their effects on people and communities."
+],
+
+[
+  11,
+  "Ocean Currents and El Niño",
+  "Myrl Shireman and John E. Kaufmann",
+  2012,
+  "Mark Twain Media",
+  "Oceans and climate",
+  "eBook",
+  "551.462",
+  "9781580379229",
+  "796759386",
+  "Explore connections between ocean movement, atmospheric conditions and regional climate."
+],
+
+[
+  12,
+  "Hurricanes, Cyclones, and Typhoons: Causes and Effects",
+  "Cynthia O'Brien",
+  2022,
+  "12-Story Library",
+  "Oceans and climate",
+  "Print",
+  "551.55",
+  "9781645821502",
+  "1153336391",
+  "Investigate tropical storms and the ocean and atmospheric conditions that influence them."
+],
+
+[
+  13,
+  "Weather Forecasting",
+  "Terri Sievert",
+  2005,
+  "Capstone Press",
+  "Weather technology",
+  "Print",
+  "551.63",
+  "9780736837392",
+  "55149320",
+  "Learn about basic forecasting instruments. Compare older technology with more recent information."
+],
+
+[
+  14,
+  "What Is Weather Forecasting?",
+  "Lynnae D. Steinberg",
+  2015,
+  "Britannica Educational Publishing",
+  "Weather technology",
+  "eBook",
+  "551.63",
+  "9781622757985",
+  "903963548",
+  "Discover how meteorologists use information to predict changes in weather."
+],
+
+[
+  15,
+  "Doppler Radar, Satellites, and Computer Models: The Science of Weather Forecasting",
+  "Paul Fleisher",
+  2014,
+  "Lerner Publications",
+  "Weather technology",
+  "eBook",
+  "551.63",
+  "9780761363279",
+  "883282117",
+  "Explore the tools, observations and computer models behind weather predictions."
+],
+
+[
+  16,
+  "Weather Instruments",
+  "Marie Harts",
+  2025,
+  "Britannica Educational Publishing",
+  "Weather technology",
+  "Print",
+  "551.5",
+  "9781641901383",
+  "1454689738",
+  "Learn about the instruments scientists use to measure and observe weather conditions."
+],
+
+[
+  17,
+  "I Survived Hurricane Katrina",
+  "Georgia Ball and Lauren Tarshis",
+  2022,
+  "Scholastic",
+  "Fiction",
+  "Print Graphic",
+  "Graphic novels",
+  "9781338766943",
+  "1555523228",
+  "Experience Hurricane Katrina through a graphic novel that explores the human impact of severe weather."
+],
+
+[
+  18,
+  "Night of the Twisters",
+  "Ivy Ruckman",
+  2012,
+  "Blackstone Publishing",
+  "Fiction",
+  "Audiobook",
+  "Audiobooks",
+  "9781982433857",
+  "1444276507",
+  "Listen to a story about surviving a tornado and consider how sudden weather hazards affect families."
+],
+
+[
+  19,
+  "I Survived the Joplin Tornado, 2011",
+  "Lauren Tarshis",
+  2015,
+  "Scholastic",
+  "Fiction",
+  "Print",
+  "Fiction / TAR",
+  "9780545658485",
+  "",
+  "Follow Dexter as he experiences the Joplin tornado and learns how quickly weather can become dangerous."
+],
+
+[
+  20,
+  "Sobreviví el tornado de Joplin, 2011",
+  "Lauren Tarshis",
+  2026,
+  "Scholastic en español",
+  "Fiction",
+  "Print Spanish",
+  "Ficción / TAR",
+  "9781338859393",
+  "1551323659",
+  "Acompaña a Dexter mientras enfrenta una peligrosa tormenta y descubre cómo un tornado puede cambiar la vida de una comunidad."
+]
+
 ];
 
+const topicIcons={
+
+  "Weather basics":"☁️",
+  "Storms":"🌪️",
+  "Oceans and climate":"🌊",
+  "Weather technology":"📡",
+  "Fiction":"📖"
+
+};
+
+const topicDescriptions={
+
+  "Weather basics":
+    "Start with air masses, fronts, clouds and precipitation.",
+
+  "Storms":
+    "Discover how thunderstorms, tornadoes and hurricanes develop.",
+
+  "Oceans and climate":
+    "Investigate the movement of water, heat and air around Earth.",
+
+  "Weather technology":
+    "Explore the instruments and technology behind a forecast.",
+
+  "Fiction":
+    "Experience weather through stories about people and communities."
+
+};
+
 const books=raw.map(r=>({
-  id:r[0],title:r[1],author:r[2],year:r[3],publisher:r[4],
-  topic:r[5],format:r[6],dewey:r[7],isbn:r[8],oclc:r[9],desc:r[10],
-  icon:({"Weather basics":"☁️","Storms":"🌪️","Oceans and climate":"🌊","Weather technology":"📡","Fiction":"📖"})[r[5]]
+
+  id:r[0],
+  title:r[1],
+  author:r[2],
+  year:r[3],
+  publisher:r[4],
+  topic:r[5],
+  format:r[6],
+  dewey:r[7],
+  isbn:r[8],
+  oclc:r[9],
+  desc:r[10],
+  icon:topicIcons[r[5]]
+
 }));
 
 const all=[...school,...books];
 
-let saved=[];
-try{saved=JSON.parse(get("weatherLibrarySaved","[]"))}catch{}
-if(!Array.isArray(saved))saved=[];
-saved=saved.filter(id=>all.some(b=>String(b.id)===String(id)));
+/* =========================================
+   SAVED READING LIST
+   ========================================= */
 
-function find(id){return all.find(b=>String(b.id)===String(id))}
-function held(b){return Boolean(b.destiny)}
+let saved=[];
+
+try{
+
+  saved=JSON.parse(
+    get("weatherLibrarySaved","[]")
+  );
+
+}catch{}
+
+if(!Array.isArray(saved))saved=[];
+
+saved=saved.filter(id=>
+
+  all.some(b=>String(b.id)===String(id))
+
+);
+
+function find(id){
+
+  return all.find(b=>
+
+    String(b.id)===String(id)
+
+  );
+}
+
+function held(b){
+
+  return Boolean(b.destiny);
+}
+
 function link(b){
-  if(held(b))return "https://search.follettsoftware.com/metasearch/rest/v2/go/11164/details/"+b.destiny;
-  return b.oclc?"https://search.worldcat.org/title/"+b.oclc:
-    "https://search.worldcat.org/search?q="+encodeURIComponent("bn:"+b.isbn);
+
+  if(held(b)){
+
+    return "https://search.follettsoftware.com/metasearch/rest/v2/go/11164/details/"+b.destiny;
+  }
+
+  return b.oclc
+
+    ?"https://search.worldcat.org/title/"+b.oclc
+
+    :"https://search.worldcat.org/search?q="+
+      encodeURIComponent(b.title+" "+b.author);
 }
+
 function ref(b){
-  return b.author+". ("+(b.year||"date to verify")+"). "+b.title+
-    (b.subtitle?": "+b.subtitle:"")+". "+(b.publisher||"")+
-    "\n"+link(b);
+
+  return [
+
+    b.title+(b.subtitle?": "+b.subtitle:""),
+
+    "Author: "+b.author,
+
+    "Publication year: "+(b.year||"Check catalog"),
+
+    "Publisher: "+(b.publisher||"Check catalog"),
+
+    "Format: "+b.format,
+
+    "Catalog link: "+link(b)
+
+  ].join("\n");
 }
+
+/* =========================================
+   BOOK CARDS
+   ========================================= */
 
 function card(b){
-  const on=saved.some(id=>String(id)===String(b.id));
-  return `<article class="book">
-    <button class="cover" data-open="${b.id}" aria-label="About ${esc(b.title)}">
-      <div class="fallback" aria-hidden="true">
-        <span>${b.icon}</span><strong>${esc(b.title)}</strong><small>${esc(b.author)}</small>
+
+  const on=saved.some(id=>
+
+    String(id)===String(b.id)
+
+  );
+
+  /* Shorten decorative cover titles at the subtitle.
+     The complete title remains beneath the cover. */
+
+  const coverTitle=b.title.split(":")[0];
+
+  return `
+
+    <article class="book">
+
+      <button class="cover"
+        data-open="${b.id}"
+        aria-label="About ${esc(b.title)}">
+
+        <div class="fallback"
+          data-topic="${esc(b.topic)}"
+          aria-hidden="true">
+
+          <span>${b.icon}</span>
+
+          <strong>${esc(coverTitle)}</strong>
+
+          <small>${esc(b.author)}</small>
+
+        </div>
+
+        ${b.isbn?`
+
+          <img hidden
+            alt=""
+            loading="lazy"
+            src="https://covers.openlibrary.org/b/isbn/${b.isbn}-M.jpg?default=false">
+
+        `:""}
+
+      </button>
+
+      <h3>${esc(b.title)}</h3>
+
+      ${b.subtitle?`
+
+        <p class="subtitle">
+          ${esc(b.subtitle)}
+        </p>
+
+      `:""}
+
+      <p class="meta">
+
+        ${esc(b.author)}
+
+        ${b.year?" · "+b.year:""}
+
+      </p>
+
+      <div>
+
+        ${b.format.split(" ").map(f=>`
+
+          <span class="tag">${esc(f)}</span>
+
+        `).join("")}
+
+        ${held(b)?`
+
+          <span class="tag held">
+            Held at WKMS
+          </span>
+
+        `:""}
+
       </div>
-      ${b.isbn?`<img hidden alt="" src="https://covers.openlibrary.org/b/isbn/${b.isbn}-M.jpg?default=false">`:""}
-    </button>
-    <h3>${esc(b.title)}</h3>
-    ${b.subtitle?`<p class="small">${esc(b.subtitle)}</p>`:""}
-    <p class="meta">${esc(b.author)}${b.year?" · "+b.year:""}</p>
-    <div><span class="tag">${esc(b.format)}</span>
-    ${held(b)?'<span class="tag held">Held at WKMS</span>':""}</div>
-    <p>${esc(b.desc)}</p>
-    <div class="actions">
-      <button data-open="${b.id}">About book</button>
-      <button data-save="${b.id}" aria-pressed="${on}" aria-label="Save ${esc(b.title)}">${on?"✓ Saved":"🔖 Save"}</button>
-    </div>
-    ${held(b)?`<a class="primary" style="margin-top:10px" href="${link(b)}" target="_blank" rel="noopener noreferrer">Find in Destiny ↗</a>`:""}
-  </article>`;
+
+      <p class="description">
+        ${esc(b.desc)}
+      </p>
+
+      <div class="actions">
+
+        <button data-open="${b.id}">
+
+          About book
+
+        </button>
+
+        <button data-save="${b.id}"
+          aria-pressed="${on}"
+          aria-label="${on?"Remove":"Save"} ${esc(b.title)}">
+
+          ${on?"✓ Saved":"🔖 Save"}
+
+        </button>
+
+      </div>
+
+      ${held(b)?`
+
+        <a class="primary"
+          style="margin-top:12px"
+          href="${link(b)}"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          Find in Destiny ↗
+
+        </a>
+
+      `:""}
+
+    </article>
+
+  `;
 }
 
+/* =========================================
+   IMAGE HANDLING
+   ========================================= */
+
 function covers(){
-  document.querySelectorAll(".cover img").forEach(img=>{
-    function reveal(){
-      if(img.naturalWidth>10){
-        img.hidden=false;
-        img.previousElementSibling.hidden=true;
+
+  document.querySelectorAll(".cover img")
+    .forEach(img=>{
+
+      function reveal(){
+
+        if(img.naturalWidth>10){
+
+          img.hidden=false;
+
+          img.previousElementSibling.hidden=true;
+        }
       }
-    }
-    img.onload=reveal;
-    if(img.complete)reveal();
-  });
+
+      function fallback(){
+
+        img.hidden=true;
+
+        img.previousElementSibling.hidden=false;
+      }
+
+      img.addEventListener("load",reveal);
+
+      img.addEventListener("error",fallback);
+
+      if(img.complete){
+
+        if(img.naturalWidth>10){
+
+          reveal();
+
+        }else{
+
+          fallback();
+        }
+      }
+    });
+}
+
+/* =========================================
+   COLLECTION RENDERING
+   ========================================= */
+
+function wave(){
+
+  return `
+
+    <div class="current-wave" aria-hidden="true">
+
+      <svg viewBox="0 0 1200 18"
+        preserveAspectRatio="none">
+
+        <path d="M0 9 Q50 0 100 9
+          T200 9 T300 9 T400 9 T500 9
+          T600 9 T700 9 T800 9 T900 9
+          T1000 9 T1100 9 T1200 9"
+          fill="none"
+          stroke="#a1edeb"
+          stroke-opacity=".5"
+          stroke-width="1.5"/>
+
+        <path d="M0 14 Q50 5 100 14
+          T200 14 T300 14 T400 14 T500 14
+          T600 14 T700 14 T800 14 T900 14
+          T1000 14 T1100 14 T1200 14"
+          fill="none"
+          stroke="#a1edeb"
+          stroke-opacity=".2"
+          stroke-width="1"/>
+
+      </svg>
+
+    </div>
+
+  `;
 }
 
 function render(){
-  $("schoolBooks").innerHTML=school.map(card).join("");
+
+  $("schoolBooks").innerHTML=
+
+    school.map(card).join("");
+
   const q=$("search").value.toLowerCase().trim();
-  const t=$("topic").value,f=$("format").value;
+
+  const t=$("topic").value;
+
+  const f=$("format").value;
+
   const list=books.filter(b=>
+
     (t==="All"||b.topic===t)&&
+
     (f==="All"||b.format.includes(f))&&
-    (b.title+" "+b.author+" "+b.desc+" "+b.topic).toLowerCase().includes(q));
-  $("count").textContent=list.length+" of "+books.length+" recommended books";
-  $("shelves").innerHTML=[...new Set(list.map(b=>b.topic))].map(topic=>`
-    <section>
-      <h2 class="current-heading">${esc(topic)}</h2>
-      <div class="grid">${list.filter(b=>b.topic===topic).map(card).join("")}</div>
-    </section>`).join("")||"<p>No matching books. Try a different search.</p>";
+
+    (b.title+" "+b.author+" "+b.desc+" "+b.topic)
+      .toLowerCase().includes(q)
+
+  );
+
+  $("count").textContent=
+
+    list.length+" of "+books.length+
+    " recommended books";
+
+  const topics=[...new Set(
+
+    list.map(b=>b.topic)
+
+  )];
+
+  $("shelves").innerHTML=topics.map((topic,i)=>`
+
+    <section class="current">
+
+      <div class="current-header">
+
+        <div class="current-icon" aria-hidden="true">
+
+          ${topicIcons[topic]}
+
+        </div>
+
+        <div>
+
+          <span class="depth-label">
+
+            ${["Sunlit waters","Below the surface",
+              "Ocean currents","Deeper waters",
+              "Stories from the deep"][
+
+                Object.keys(topicIcons).indexOf(topic)
+
+              ]}
+
+          </span>
+
+          <h2>${esc(topic)}</h2>
+
+          <p>${esc(topicDescriptions[topic])}</p>
+
+        </div>
+
+      </div>
+
+      ${wave()}
+
+      <div class="grid">
+
+        ${list.filter(b=>b.topic===topic)
+          .map(card).join("")}
+
+      </div>
+
+    </section>
+
+  `).join("")||
+
+    "<p>No matching books. Try a different search.</p>";
+
   covers();
+
   renderSaved();
+
+  updateDepth();
 }
 
+/* =========================================
+   BOOK INFORMATION POPUP
+   ========================================= */
+
 let previousFocus;
+
 function openBook(id){
+
   const b=find(id);
+
   if(!b)return;
+
   previousFocus=document.activeElement;
+
+  const isSaved=saved.some(v=>
+
+    String(v)===String(b.id)
+
+  );
+
   $("bookDetails").innerHTML=`
-    <div class="eyebrow">${held(b)?"White Knoll Middle School":"Recommended reading"}</div>
-    <h2 id="bookTitle">${esc(b.title)}</h2>
-    ${b.subtitle?`<p>${esc(b.subtitle)}</p>`:""}
-    <p class="meta">${esc(b.author)} ${b.year?" · "+b.year:""}</p>
-    <p>${esc(b.desc)}</p>
-    <div class="info"><strong>Useful for:</strong><br>${esc(b.best||b.topic)}</div>
-    <div class="info"><strong>${held(b)?"Call number":"Suggested classification"}</strong><br>
-    ${held(b)?"Check the Destiny record":esc(b.dewey)}</div>
-    ${b.topic==="Fiction"?'<p>Read this story to explore human experiences. Use nonfiction sources for scientific evidence.</p>':""}
-    <div class="actions">
-      <a class="primary" href="${link(b)}" target="_blank" rel="noopener noreferrer">${held(b)?"Find in Destiny":"Find in WorldCat"} ↗</a>
-      <button data-read="${b.id}">🔊 Listen</button>
-      <button data-copy="${b.id}">Copy source information</button>
-      <button data-save="${b.id}">Save book</button>
+
+    <div class="eyebrow">
+
+      ${held(b)
+
+        ?"White Knoll Middle School"
+
+        :"Recommended reading"}
+
     </div>
-    ${b.id===18?'<p><a href="https://www.hoopladigital.com/title/12396919" target="_blank" rel="noopener noreferrer">Check Hoopla audiobook ↗</a></p>':""}
-    <details><summary>Source information</summary><p>${esc(ref(b))}</p>
-    <p class="small">Check the original edition and format before creating your final citation.</p></details>`;
+
+    <h2 id="bookTitle">${esc(b.title)}</h2>
+
+    ${b.subtitle?`
+
+      <p>${esc(b.subtitle)}</p>
+
+    `:""}
+
+    <p class="meta">
+
+      ${esc(b.author)}
+
+      ${b.year?" · "+b.year:""}
+
+    </p>
+
+    ${b.series?`
+
+      <p><strong>Series:</strong>
+
+        ${esc(b.series)}
+
+      </p>
+
+    `:""}
+
+    ${b.level?`
+
+      <p><strong>Reading information:</strong>
+
+        ${esc(b.level)}
+
+      </p>
+
+    `:""}
+
+    <p>${esc(b.desc)}</p>
+
+    <div class="info">
+
+      <strong>Useful for:</strong><br>
+
+      ${esc(b.best||topicDescriptions[b.topic])}
+
+    </div>
+
+    <div class="info">
+
+      <strong>
+
+        ${held(b)?"Call number":"Suggested classification"}
+
+      </strong><br>
+
+      ${held(b)
+
+        ?"Check the Destiny record for the exact call number."
+
+        :esc(b.dewey)}
+
+    </div>
+
+    ${b.topic==="Fiction"?`
+
+      <div class="info">
+
+        <strong>Reading fiction for research</strong>
+
+        <p>
+
+          Read this story to explore the human
+          experience of weather hazards.
+          Use nonfiction resources and scientific
+          data to support weather predictions.
+
+        </p>
+
+      </div>
+
+    `:""}
+
+    <div class="actions">
+
+      <a class="primary"
+        href="${link(b)}"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        ${held(b)?"Find in Destiny":"Find in WorldCat"} ↗
+
+      </a>
+
+      <button data-read="${b.id}">
+
+        🔊 Listen
+
+      </button>
+
+      <button data-copy="${b.id}">
+
+        Copy source information
+
+      </button>
+
+      <button data-save="${b.id}"
+        aria-pressed="${isSaved}">
+
+        ${isSaved?"✓ Saved":"🔖 Save"}
+
+      </button>
+
+    </div>
+
+    ${b.id===18?`
+
+      <p>
+
+        <a href="https://www.hoopladigital.com/title/12396919"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          Check Hoopla audiobook ↗
+
+        </a>
+
+      </p>
+
+    `:""}
+
+    <details style="margin-top:18px">
+
+      <summary>Source information</summary>
+
+      <div class="info"
+        style="white-space:pre-wrap">
+
+        ${esc(ref(b))}
+
+      </div>
+
+      <p class="small">
+
+        Check the original edition and format
+        before creating your final citation.
+
+      </p>
+
+      <a href="toolkit.html">
+
+        Visit the Research Satellite Lab for citation help →
+
+      </a>
+
+    </details>
+
+    <p id="dialogStatus"
+      class="small"
+      role="status"></p>
+
+  `;
+
   $("bookDialog").showModal();
+
   $("closeDialog").focus();
 }
 
-$("closeDialog").onclick=()=>$("bookDialog").close();
+$("closeDialog").onclick=()=>
+
+  $("bookDialog").close();
+
 $("bookDialog").onclose=()=>{
+
   stop();
-  if(previousFocus&&document.contains(previousFocus))previousFocus.focus();
+
+  if(previousFocus&&document.contains(previousFocus)){
+
+    previousFocus.focus();
+  }
 };
 
+/* =========================================
+   READING LIST
+   ========================================= */
+
 function renderSaved(){
+
   $("savedList").innerHTML=saved.map(id=>{
+
     const b=find(id);
-    return b?`<div class="saved-row">
-      <button data-open="${b.id}">${esc(b.title)}</button>
-      <button data-save="${b.id}">Remove</button>
-    </div>`:"";
-  }).join("")||'<p class="small">No books saved yet.</p>';
+
+    return b?`
+
+      <div class="saved-row">
+
+        <div>
+
+          <button data-open="${b.id}">
+
+            ${esc(b.title)}
+
+          </button>
+
+          <p class="small">
+
+            ${esc(b.author)}
+
+            ${b.year?" · "+b.year:""}
+
+          </p>
+
+        </div>
+
+        <button data-save="${b.id}"
+          aria-label="Remove ${esc(b.title)} from reading list">
+
+          Remove
+
+        </button>
+
+      </div>
+
+    `:"";
+
+  }).join("")||
+
+    '<p class="small">No books saved yet.</p>';
 }
 
 function toggleSaved(id){
+
   const b=find(id);
+
   if(!b)return;
+
   if(saved.some(v=>String(v)===String(id))){
-    saved=saved.filter(v=>String(v)!==String(id));
-  }else saved.push(b.id);
-  set("weatherLibrarySaved",JSON.stringify(saved));
-  document.querySelectorAll("[data-save]").forEach(button=>{
-    if(String(button.dataset.save)===String(id)&&button.hasAttribute("aria-pressed")){
-      const on=saved.some(v=>String(v)===String(id));
-      button.setAttribute("aria-pressed",String(on));
-      button.textContent=on?"✓ Saved":"🔖 Save";
-    }
-  });
+
+    saved=saved.filter(v=>
+
+      String(v)!==String(id)
+
+    );
+
+  }else{
+
+    saved.push(b.id);
+  }
+
+  const success=set(
+
+    "weatherLibrarySaved",
+
+    JSON.stringify(saved)
+
+  );
+
+  const on=saved.some(v=>
+
+    String(v)===String(id)
+
+  );
+
+  document.querySelectorAll("[data-save]")
+    .forEach(button=>{
+
+      if(
+
+        String(button.dataset.save)===String(id)
+
+        &&button.hasAttribute("aria-pressed")
+
+      ){
+
+        button.setAttribute(
+
+          "aria-pressed",
+
+          String(on)
+
+        );
+
+        button.textContent=
+
+          on?"✓ Saved":"🔖 Save";
+
+        button.setAttribute(
+
+          "aria-label",
+
+          (on?"Remove ":"Save ")+b.title
+
+        );
+      }
+    });
+
   renderSaved();
+
+  if($("dialogStatus")){
+
+    $("dialogStatus").textContent=
+
+      on?"Added to your reading list."
+
+        :"Removed from your reading list.";
+  }
+
+  if(!success){
+
+    $("status").textContent=
+
+      "Browser storage is unavailable. Copy your reading list before leaving.";
+  }
 }
+
+/* =========================================
+   COPY SOURCE INFORMATION
+   ========================================= */
 
 async function copy(text){
+
+  if(!text.trim()){
+
+    $("status").textContent=
+
+      "Save a book to your reading list first.";
+
+    return;
+  }
+
   try{
+
     await navigator.clipboard.writeText(text);
-    $("status").textContent="Copied. Paste into your Inquiry Log.";
-    if($("bookDialog").open)alert("Source information copied.");
-  }catch{alert("Copying is unavailable. Select the text manually.")}
-}
 
-$("copySaved").onclick=()=>copy(saved.map(find).filter(Boolean).map(ref).join("\n\n"));
-$("clearSaved").onclick=()=>{
-  if(confirm("Clear your saved reading list?")){
-    saved=[];set("weatherLibrarySaved","[]");render();
-  }
-};
-["search","topic","format"].forEach(id=>$(id).addEventListener("input",render));
-$("resetFilters").onclick=()=>{
-  $("search").value="";$("topic").value="All";$("format").value="All";render();
-};
+    $("status").textContent=
 
-document.addEventListener("click",e=>{
-  const b=e.target.closest("button");
-  if(!b)return;
-  if(b.dataset.open)openBook(b.dataset.open);
-  else if(b.dataset.save)toggleSaved(b.dataset.save);
-  else if(b.dataset.copy)copy(ref(find(b.dataset.copy)));
-  else if(b.dataset.read){
-    const book=find(b.dataset.read);
-    speak(book.title+". "+book.desc,book.format.includes("Spanish")?"es-US":"en-US");
-  }
-});
+      "Copied. Paste the information into your Inquiry Log.";
 
-/* Accessibility */
-let size=Number(get("weatherFontSize",100))||100;
-function font(n){
-  size=Math.max(90,Math.min(150,n));
-  document.documentElement.style.fontSize=size+"%";set("weatherFontSize",size);
-}
-font(size);
-$("smaller").onclick=()=>font(size-10);
-$("normal").onclick=()=>font(100);
-$("larger").onclick=()=>font(size+10);
+    if($("dialogStatus")){
 
-[["contrast","high-contrast","weatherContrast"],["motion","no-motion","weatherMotion"],["simple","simple","weatherSimple"]].forEach(([id,cls,key])=>{
-  function apply(on){
-    document.body.classList.toggle(cls,on);
-    $(id).setAttribute("aria-pressed",String(on));set(key,on);
-    if(id==="motion"){
-      document.documentElement.classList.toggle("no-motion",on);
-      $(id).textContent=on?"Resume motion":"Pause motion";
+      $("dialogStatus").textContent=
+
+        "Source information copied.";
+    }
+
+  }catch{
+
+    const message=
+
+      "Copying is unavailable. Open the source information and select the text manually.";
+
+    $("status").textContent=message;
+
+    if($("dialogStatus")){
+
+      $("dialogStatus").textContent=message;
     }
   }
-  apply(get(key,"false")==="true"||(id==="motion"&&matchMedia("(prefers-reduced-motion:reduce)").matches));
-  $(id).onclick=()=>apply(!document.body.classList.contains(cls));
+}
+
+$("copySaved").onclick=()=>copy(
+
+  saved.map(find)
+
+    .filter(Boolean)
+
+    .map(ref)
+
+    .join("\n\n")
+
+);
+
+$("clearSaved").onclick=()=>{
+
+  if(confirm("Clear your saved reading list?")){
+
+    saved=[];
+
+    set("weatherLibrarySaved","[]");
+
+    render();
+  }
+};
+
+/* =========================================
+   SEARCH CONTROLS
+   ========================================= */
+
+["search","topic","format"].forEach(id=>{
+
+  $(id).addEventListener("input",render);
+
 });
 
+$("resetFilters").onclick=()=>{
+
+  $("search").value="";
+
+  $("topic").value="All";
+
+  $("format").value="All";
+
+  render();
+};
+
+/* =========================================
+   BUTTON INTERACTIONS
+   ========================================= */
+
+document.addEventListener("click",e=>{
+
+  const b=e.target.closest("button");
+
+  if(!b)return;
+
+  if(b.dataset.open){
+
+    openBook(b.dataset.open);
+
+  }else if(b.dataset.save){
+
+    toggleSaved(b.dataset.save);
+
+  }else if(b.dataset.copy){
+
+    copy(ref(find(b.dataset.copy)));
+
+  }else if(b.dataset.read){
+
+    const book=find(b.dataset.read);
+
+    speak(
+
+      book.title+". "+book.desc,
+
+      book.format.includes("Spanish")
+
+        ?"es-US"
+
+        :"en-US"
+
+    );
+  }
+});
+
+/* =========================================
+   TEXT SIZE
+   ========================================= */
+
+let size=Number(
+
+  get("weatherFontSize",100)
+
+)||100;
+
+function font(n){
+
+  size=Math.max(90,Math.min(150,n));
+
+  document.documentElement.style.fontSize=
+
+    size+"%";
+
+  set("weatherFontSize",size);
+}
+
+font(size);
+
+$("smaller").onclick=()=>font(size-10);
+
+$("normal").onclick=()=>font(100);
+
+$("larger").onclick=()=>font(size+10);
+
+/* =========================================
+   ACCESSIBILITY SETTINGS
+   ========================================= */
+
+[
+
+  ["contrast","high-contrast","weatherContrast"],
+
+  ["motion","no-motion","weatherMotion"],
+
+  ["simple","simple","weatherSimple"]
+
+].forEach(([id,cls,key])=>{
+
+  function apply(on){
+
+    document.body.classList.toggle(cls,on);
+
+    $(id).setAttribute(
+
+      "aria-pressed",
+
+      String(on)
+
+    );
+
+    set(key,on);
+
+    if(id==="motion"){
+
+      document.documentElement.classList.toggle(
+
+        "no-motion",on
+
+      );
+
+      $(id).textContent=
+
+        on?"Resume motion":"Pause motion";
+    }
+
+    if(id==="simple"){
+
+      document.documentElement.classList.toggle(
+
+        "simple",on
+
+      );
+    }
+  }
+
+  apply(
+
+    get(key,"false")==="true"||
+
+    (
+
+      id==="motion"&&
+
+      matchMedia("(prefers-reduced-motion:reduce)").matches
+
+    )
+
+  );
+
+  $(id).onclick=()=>apply(
+
+    !document.body.classList.contains(cls)
+
+  );
+});
+
+/* =========================================
+   READ ALOUD
+   ========================================= */
+
 let utterance;
+
 function speak(text,lang="en-US"){
-  if(!("speechSynthesis"in window)){alert("Read aloud unavailable.");return}
+
+  if(!("speechSynthesis"in window)){
+
+    alert("Read aloud is unavailable in this browser.");
+
+    return;
+  }
+
   speechSynthesis.cancel();
+
   utterance=new SpeechSynthesisUtterance(text);
-  utterance.lang=lang;utterance.rate=.9;
+
+  utterance.lang=lang;
+
+  utterance.rate=.9;
+
   speechSynthesis.speak(utterance);
 }
-function stop(){if("speechSynthesis"in window)speechSynthesis.cancel()}
+
+function stop(){
+
+  if("speechSynthesis"in window){
+
+    speechSynthesis.cancel();
+  }
+}
+
 $("stop").onclick=stop;
-$("listenIntro").onclick=()=>speak("Welcome to the Ocean of Books. Start with the White Knoll Middle School collection, or explore recommended books by subject. Select a book to learn more and save useful titles to your reading list.");
+
+$("listenIntro").onclick=()=>speak(
+
+  "Welcome to the Ocean of Books. "+
+  "Start with the White Knoll Middle School collection, "+
+  "or dive deeper into recommended books by subject. "+
+  "Choose a book to learn more about it. "+
+  "Save useful titles to your reading list, "+
+  "and copy their information into your Inquiry Log."
+
+);
+
 window.addEventListener("pagehide",stop);
 
-for(let i=0;i<18;i++){
+/* =========================================
+   OCEAN ANIMATIONS
+   ========================================= */
+
+for(let i=0;i<20;i++){
+
   const bubble=document.createElement("span");
+
   bubble.className="bubble";
+
   bubble.style.left=(i*17%100)+"%";
-  bubble.style.animationDelay=(-i*2)+"s";
-  bubble.style.width=bubble.style.height=(8+i%5*5)+"px";
+
+  bubble.style.animationDelay=(-i*2.3)+"s";
+
+  bubble.style.animationDuration=
+
+    (16+i%6*3)+"s";
+
+  bubble.style.width=
+
+    bubble.style.height=
+
+      (7+i%5*5)+"px";
+
   $("ocean").appendChild(bubble);
 }
+
+/* Track how far down the page the student has explored. */
+
+function updateDepth(){
+
+  const total=
+
+    document.documentElement.scrollHeight-
+
+    window.innerHeight;
+
+  const percent=total>0
+
+    ?Math.max(0,Math.min(100,
+
+      window.scrollY/total*100
+
+    ))
+
+    :0;
+
+  $("depthMarker").style.top=percent+"%";
+
+  /* Sunlight becomes less visible deeper down the page. */
+
+  document.querySelectorAll(".ray")
+    .forEach(ray=>{
+
+      ray.style.visibility=
+
+        percent>55?"hidden":"visible";
+
+    });
+}
+
+window.addEventListener(
+
+  "scroll",
+
+  updateDepth,
+
+  {passive:true}
+
+);
+
+window.addEventListener("resize",updateDepth);
+
+/* INITIALIZE */
+
 render();
+
+updateDepth();
+
 </script>
+
 </body>
 </html>
