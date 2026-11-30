@@ -1386,5 +1386,531 @@ window.addEventListener("pagehide",stop);
 
 renderBranches();renderChecklist();openTool(state.tool,false);
 </script>
+  
+<style>
+/* RESEARCH SATELLITE LAB — SPACE DESIGN */
+
+body{
+  isolation:isolate;
+  background:linear-gradient(155deg,#192b4c,#0a1428 40%,#040917 100%);
+  background-attachment:fixed;
+}
+
+#orbitalEnvironment{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+.orbital-star{
+  position:absolute;
+  border-radius:50%;
+  background:#e0edff;
+  box-shadow:0 0 5px #b6d6ff;
+}
+
+.orbital-earth{
+  position:absolute;
+  width:clamp(600px,85vw,1300px);
+  right:-25vw;
+  bottom:-40%;
+  opacity:.36;
+}
+
+.orbital-earth svg{
+  width:100%;
+  display:block;
+}
+
+.orbit-path{
+  fill:none;
+  stroke:#a6cbff;
+  stroke-width:2;
+  stroke-dasharray:12 15;
+  opacity:.35;
+  animation:orbitalSignal 35s linear infinite;
+}
+
+@keyframes orbitalSignal{
+  to{stroke-dashoffset:-270}
+}
+
+.orbital-satellite{
+  position:absolute;
+  width:230px;
+  opacity:.38;
+  animation:satelliteDrift 18s ease-in-out infinite;
+}
+
+.orbital-satellite.one{
+  top:8%;
+  right:4%;
+}
+
+.orbital-satellite.two{
+  bottom:18%;
+  left:1%;
+  width:150px;
+  opacity:.2;
+  animation-delay:-8s;
+}
+
+@keyframes satelliteDrift{
+  0%,100%{transform:translate(0,0) rotate(-12deg)}
+  50%{transform:translate(-20px,25px) rotate(-5deg)}
+}
+
+.satellite-signal{
+  animation:orbitalSignal 12s linear infinite;
+  stroke-dasharray:12 5;
+}
+
+header{
+  background:#091326ed;
+  border-bottom:1px solid #91baff55;
+}
+
+main{
+  position:relative;
+}
+
+.hero{
+  padding:40px 0 30px;
+}
+
+.hero h1{
+  text-shadow:0 0 35px #7cabff22;
+}
+
+.hero h1 span{
+  color:#b5d5ff;
+}
+
+.satellite-art{
+  position:relative;
+  min-height:300px;
+  background:
+    radial-gradient(ellipse at 50% 110%,#326c9977,transparent 65%),
+    radial-gradient(ellipse at 50% 50%,#1e3459,#080f22);
+  border:1px solid #6a94bd;
+  border-radius:22px;
+  box-shadow:0 0 40px #8bbcff10,inset 0 0 35px #8bbcff08;
+  overflow:hidden;
+}
+
+.satellite-art svg{
+  width:100%;
+  display:block;
+}
+
+.panel{
+  background:rgba(16,29,51,.96);
+  border-color:#48688f;
+  box-shadow:inset 0 1px 0 #b5d5ff10,0 8px 25px #0002;
+}
+
+.tool-grid{
+  gap:13px;
+}
+
+.tool{
+  position:relative;
+  overflow:hidden;
+  min-height:145px;
+  border:1px solid #52759e;
+  border-radius:10px;
+  background:
+    linear-gradient(145deg,#233c60,#111e35);
+  box-shadow:inset 0 1px 0 #d2e5ff15;
+  padding:18px;
+  padding-top:26px;
+  transition:box-shadow .25s,border-color .25s;
+}
+
+.tool::before{
+  content:"";
+  position:absolute;
+  top:7px;
+  left:18px;
+  width:36px;
+  height:3px;
+  background:#a6cbff;
+  border-radius:4px;
+  box-shadow:0 0 10px #a6cbff70;
+}
+
+.tool::after{
+  content:"";
+  position:absolute;
+  right:12px;
+  top:10px;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#92e6b8;
+  box-shadow:0 0 8px #92e6b850;
+}
+
+.tool:hover{
+  border-color:#b5d5ff;
+  box-shadow:0 0 18px #a6cbff25;
+}
+
+.tool[aria-current="page"]{
+  background:linear-gradient(145deg,#30547d,#182f4d);
+  border:2px solid #a6cbff;
+  box-shadow:0 0 18px #a6cbff25;
+}
+
+.stats{
+  gap:12px;
+}
+
+.stat{
+  background:#0d1b30e8;
+  border:1px solid #52759e;
+  border-radius:10px;
+  padding:18px 8px;
+  box-shadow:inset 0 3px 0 #a6cbff44;
+}
+
+.stat strong{
+  color:#b5d5ff;
+  font-variant-numeric:tabular-nums;
+}
+
+.sidebar .panel{
+  background:#101e34f5;
+  border-top:3px solid #668fb9;
+}
+
+.note,.record,.preview{
+  background:#09172b;
+  border-color:#405d80;
+}
+
+body.simple #orbitalEnvironment,
+body.high-contrast #orbitalEnvironment{
+  display:none!important;
+}
+
+body.simple,
+body.high-contrast{
+  background:var(--bg)!important;
+}
+
+body.high-contrast .panel,
+body.high-contrast .tool,
+body.high-contrast .stat,
+body.high-contrast .sidebar .panel,
+body.high-contrast .note,
+body.high-contrast .record,
+body.high-contrast .preview,
+body.high-contrast header{
+  background:#000!important;
+  color:#fff!important;
+  border-color:#fff!important;
+  box-shadow:none!important;
+}
+
+body.high-contrast .tool::before,
+body.high-contrast .tool::after,
+body.simple .tool::before,
+body.simple .tool::after{
+  display:none;
+}
+
+body.high-contrast .stat strong,
+body.high-contrast .hero h1 span{
+  color:var(--accent);
+}
+
+body.simple .tool,
+body.simple .panel,
+body.simple .stat{
+  background:var(--panel);
+  box-shadow:none;
+}
+
+body.no-motion #orbitalEnvironment *,
+body.simple #orbitalEnvironment *{
+  animation:none!important;
+}
+
+@media(prefers-reduced-motion:reduce){
+  #orbitalEnvironment *{
+    animation:none!important;
+  }
+}
+
+@media(max-width:700px){
+  .orbital-earth{
+    right:-55vw;
+    bottom:-15%;
+    opacity:.2;
+  }
+
+  .orbital-satellite{
+    width:120px;
+    opacity:.18;
+  }
+
+  .satellite-art{
+    min-height:0;
+  }
+
+  .tool{
+    min-height:135px;
+  }
+}
+</style>
+
+<div id="orbitalEnvironment" aria-hidden="true">
+
+  <div id="orbitalStars"></div>
+
+  <div class="orbital-earth">
+
+    <svg viewBox="0 0 900 900">
+
+      <defs>
+        <radialGradient id="satEarthOcean" cx=".3" cy=".2" r=".9">
+          <stop stop-color="#4c98c5"/>
+          <stop offset="1" stop-color="#102b53"/>
+        </radialGradient>
+
+        <clipPath id="satEarthClip">
+          <circle cx="450" cy="450" r="390"/>
+        </clipPath>
+      </defs>
+
+      <circle cx="450" cy="450" r="410"
+        fill="none" stroke="#83baff"
+        stroke-width="12" opacity=".12"/>
+
+      <circle cx="450" cy="450" r="400"
+        fill="none" stroke="#83baff"
+        stroke-width="5" opacity=".5"/>
+
+      <circle cx="450" cy="450" r="390"
+        fill="url(#satEarthOcean)"
+        stroke="#a6cbff" stroke-width="3"/>
+
+      <g clip-path="url(#satEarthClip)"
+        fill="#639e91">
+
+        <path d="M90 210 L180 125 275 100
+          345 140 385 220 345 285
+          300 305 270 365 220 330
+          180 270 130 265Z"/>
+
+        <path d="M300 360 L375 375
+          445 440 410 560 360 650
+          320 590 340 470Z"/>
+
+        <path d="M485 140 L590 100
+          700 125 815 220 760 300
+          650 285 590 355 520 290Z"/>
+
+        <path d="M530 320 L625 335
+          650 435 605 545 550 490
+          520 390Z"/>
+
+        <path d="M690 570 L785 545
+          840 630 755 670 700 630Z"/>
+
+        <g fill="none" stroke="#d6efff"
+          opacity=".38" stroke-linecap="round">
+
+          <path d="M60 230 Q260 160 450 230
+            T840 230" stroke-width="20"/>
+
+          <path d="M120 425 Q300 380 490 420
+            T850 415" stroke-width="15"/>
+
+          <path d="M150 610 Q350 565 550 605
+            T850 610" stroke-width="25"/>
+
+          <path d="M540 260
+            C590 200 665 245 640 300
+            C615 350 545 315 570 275
+            Q600 250 610 282"
+            stroke-width="12"/>
+
+        </g>
+      </g>
+
+      <ellipse class="orbit-path"
+        cx="450" cy="450" rx="440" ry="170"
+        transform="rotate(-35 450 450)"/>
+
+      <ellipse class="orbit-path"
+        cx="450" cy="450" rx="430" ry="220"
+        transform="rotate(35 450 450)"/>
+
+    </svg>
+
+  </div>
+
+  <div class="orbital-satellite one"></div>
+  <div class="orbital-satellite two"></div>
+
+</div>
+
+<script>
+(function(){
+
+  const satelliteSVG=`
+    <svg viewBox="0 0 360 240">
+      <g transform="translate(180 90)">
+        <rect x="-43" y="-32" width="86" height="64"
+          rx="8" fill="#d3e1ed" stroke="#eff6ff" stroke-width="2"/>
+
+        <g fill="#28538e" stroke="#a6cbff" stroke-width="2">
+          <rect x="-165" y="-26" width="122" height="52" rx="3"/>
+          <rect x="43" y="-26" width="122" height="52" rx="3"/>
+        </g>
+
+        <g stroke="#a6cbff" fill="none">
+          <path d="M-135 -26 V26 M-105 -26 V26 M-75 -26 V26"/>
+          <path d="M75 -26 V26 M105 -26 V26 M135 -26 V26"/>
+          <path d="M-165 0 H-43 M43 0 H165"/>
+        </g>
+
+        <rect x="-26" y="-17" width="52" height="30"
+          rx="5" fill="#466984"/>
+
+        <path d="M-32 38 Q0 105 32 38Z"
+          fill="#d3e1ed" stroke="#fff"/>
+
+        <path d="M0 70 V34"
+          stroke="#fff" stroke-width="4"/>
+
+        <g class="satellite-signal"
+          stroke="#a6cbff" stroke-width="2"
+          fill="none">
+          <path d="M-22 86 Q0 105 22 86"/>
+          <path d="M-38 100 Q0 132 38 100"/>
+          <path d="M-54 114 Q0 155 54 114"/>
+        </g>
+      </g>
+    </svg>`;
+
+  document.querySelectorAll(".orbital-satellite")
+    .forEach(el=>el.innerHTML=satelliteSVG);
+
+  const stars=document.getElementById("orbitalStars");
+
+  for(let i=0;i<110;i++){
+    const star=document.createElement("span");
+    star.className="orbital-star";
+    star.style.left=((i*37.37)%100)+"%";
+    star.style.top=((i*19.73)%100)+"%";
+    star.style.width=star.style.height=
+      (i%9===0?3:1.5)+"px";
+    star.style.opacity=.15+(i%7)*.1;
+    stars.appendChild(star);
+  }
+
+  const hero=document.querySelector(".satellite-art");
+
+  if(hero){
+    hero.innerHTML=`
+      <svg viewBox="0 0 600 340">
+        <defs>
+          <linearGradient id="labHeroEarth" x2="0" y2="1">
+            <stop stop-color="#397fbb"/>
+            <stop offset="1" stop-color="#152e58"/>
+          </linearGradient>
+        </defs>
+
+        ${Array.from({length:40},(_,i)=>
+          '<circle cx="'+((i*79)%600)+
+          '" cy="'+((i*47)%340)+
+          '" r="'+(i%5===0?1.8:.8)+
+          '" fill="#d4e8ff" opacity=".6"/>'
+        ).join("")}
+
+        <circle cx="300" cy="570" r="310"
+          fill="url(#labHeroEarth)"
+          stroke="#a6cbff" stroke-width="4"/>
+
+        <path d="M80 310 L150 280 210 290
+          260 340 H80Z" fill="#548e89"/>
+
+        <path d="M360 285 L420 300 490 285
+          530 340 H360Z" fill="#548e89"/>
+
+        <ellipse cx="300" cy="155" rx="245" ry="70"
+          transform="rotate(-15 300 155)"
+          class="orbit-path"/>
+
+        <g transform="translate(300 130) rotate(-15)">
+          <g class="labHeroSatellite">
+
+            <rect x="-215" y="-36" width="155" height="72"
+              rx="4" fill="#244981" stroke="#a6cbff" stroke-width="2"/>
+
+            <rect x="60" y="-36" width="155" height="72"
+              rx="4" fill="#244981" stroke="#a6cbff" stroke-width="2"/>
+
+            <g stroke="#a6cbff" fill="none">
+              <path d="M-176 -36 V36 M-137 -36 V36 M-98 -36 V36"/>
+              <path d="M98 -36 V36 M137 -36 V36 M176 -36 V36"/>
+              <path d="M-215 0 H-60 M60 0 H215"/>
+            </g>
+
+            <rect x="-60" y="-48" width="120" height="96"
+              rx="10" fill="#d5e2eb" stroke="#f0f7ff" stroke-width="2"/>
+
+            <rect x="-35" y="-25" width="70" height="42"
+              rx="6" fill="#466883"/>
+
+            <circle cx="0" cy="-4" r="15"
+              fill="#132b49" stroke="#a6cbff"/>
+
+            <path d="M-40 58 Q0 140 40 58Z"
+              fill="#d5e2eb" stroke="#fff"/>
+
+            <path d="M0 98 V52" stroke="#fff" stroke-width="4"/>
+
+            <g class="satellite-signal"
+              stroke="#a6cbff" stroke-width="3" fill="none">
+              <path d="M-25 113 Q0 135 25 113"/>
+              <path d="M-43 133 Q0 166 43 133"/>
+              <path d="M-61 153 Q0 198 61 153"/>
+            </g>
+
+          </g>
+        </g>
+      </svg>`;
+  }
+
+})();
+</script>
+
+<style>
+.labHeroSatellite{
+  animation:heroSatelliteFloat 8s ease-in-out infinite;
+}
+
+@keyframes heroSatelliteFloat{
+  50%{transform:translateY(-10px)}
+}
+
+body.no-motion .labHeroSatellite,
+body.simple .labHeroSatellite{
+  animation:none!important;
+}
+
+@media(prefers-reduced-motion:reduce){
+  .labHeroSatellite{
+    animation:none!important;
+  }
+}
+</style>
+
 </body>
 </html>
