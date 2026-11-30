@@ -3,2450 +3,824 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="An interactive sixth-grade weather research guide exploring air masses, atmospheric circulation and severe weather.">
-<title>The Atmospheric Engine | Weather Lab</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Atmospheric Engine | Weather Learning Library</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg: #07121f;
-  --panel: #102337;
-  --panel-light: #172e45;
-  --text: #f1f7fc;
-  --muted: #b9cedd;
-  --sky: #88dcff;
-  --gold: #ffda85;
-  --green: #83e8b6;
-  --border: #35536a;
-  --heading: "Space Grotesk", sans-serif;
-  --body: "Atkinson Hyperlegible", Arial, sans-serif;
+:root{
+  --bg:#071827;
+  --panel:#102b40;
+  --text:#eff8ff;
+  --muted:#bfd8e5;
+  --sky:#8bdcff;
+  --gold:#ffda85;
+  --border:#38586e;
 }
-
-* { box-sizing: border-box; }
-
-html {
-  scroll-behavior: smooth;
-  font-size: 100%;
-  scroll-padding-top: 100px;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Atkinson Hyperlegible",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
 }
-
-body {
-  margin: 0;
-  color: var(--text);
-  background: var(--bg);
-  font-family: var(--body);
-  line-height: 1.65;
+h1,h2,h3{
+  font-family:"Space Grotesk",Arial,sans-serif;
+  line-height:1.15;
 }
-
-button, textarea, input, select {
-  font: inherit;
+a{color:var(--sky)}
+button,a{touch-action:manipulation}
+button{
+  font:inherit;
+  font-weight:700;
+  min-height:44px;
+  padding:10px 15px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--text);
+  border-radius:9px;
+  cursor:pointer;
 }
-
-button, a, input, textarea, summary {
-  -webkit-tap-highlight-color: transparent;
+button:hover{border-color:var(--sky)}
+button[aria-pressed="true"]{
+  color:#071827;
+  background:var(--sky);
 }
-
-button, summary {
-  cursor: pointer;
+:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:5px;
 }
-
-button, a {
-  touch-action: manipulation;
+.skip{
+  position:fixed;
+  top:-100px;
+  left:15px;
+  z-index:100;
+  padding:12px;
+  background:var(--gold);
+  color:#000;
 }
-
-a { color: var(--sky); }
-
-:focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: 5px;
+.skip:focus{top:12px}
+header{
+  padding:14px max(20px,calc((100vw - 1300px)/2));
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
 }
-
-h1, h2, h3 {
-  font-family: var(--heading);
-  line-height: 1.2;
+.brand{
+  font-family:"Space Grotesk",sans-serif;
+  font-weight:700;
+  letter-spacing:1px;
+  color:var(--sky);
 }
-
-h2 {
-  font-size: clamp(1.7rem, 4vw, 2.5rem);
-  margin: 0 0 12px;
+.controls{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
 }
-
-h3 { margin-top: 0; }
-
-p { margin-top: 0; }
-
-button {
-  border: 1px solid var(--border);
-  color: var(--text);
-  background: var(--panel-light);
-  padding: 10px 16px;
-  border-radius: 9px;
-  min-height: 44px;
-  font-weight: 700;
+.controls button{font-size:.8rem}
+main{
+  width:min(1300px,100% - 32px);
+  margin:auto;
 }
-
-button:hover {
-  border-color: var(--sky);
+.hero{
+  padding:36px 0 20px;
+  text-align:center;
 }
-
-button[aria-pressed="true"] {
-  background: var(--sky);
-  color: #07121f;
+.eyebrow{
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--sky);
+  font-weight:700;
+  font-size:.78rem;
 }
-
-.skip {
-  position: fixed;
-  top: -100px;
-  left: 15px;
-  padding: 14px;
-  background: var(--gold);
-  color: #000;
-  z-index: 100;
+h1{
+  font-size:clamp(3rem,7.5vw,6rem);
+  margin:14px 0;
+  letter-spacing:-3px;
 }
-
-.skip:focus { top: 10px; }
-
-/* Atmospheric background */
-
-.atmosphere {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 85% 15%,
-    #16415b 0%, transparent 45%),
-    radial-gradient(ellipse at 5% 75%,
-    #153e40 0%, transparent 40%),
-    #07121f;
+h1 span{color:var(--sky)}
+.hero p{
+  color:var(--muted);
+  max-width:65ch;
+  margin:18px auto;
 }
-
-.cloud {
-  position: absolute;
-  width: 220px;
-  height: 65px;
-  border-radius: 100px;
-  background: rgba(207,235,255,.055);
-  animation: drift 50s linear infinite;
+.landscape{
+  position:relative;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  border-radius:24px;
+  border:1px solid var(--border);
+  background:#173f5b;
 }
-
-.cloud::before,
-.cloud::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  background: inherit;
+.landscape svg{
+  display:block;
+  width:100%;
+  height:100%;
 }
-
-.cloud::before {
-  width: 100px;
-  height: 100px;
-  bottom: 10px;
-  left: 24px;
+.hotspot{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:10px 16px;
+  border-radius:12px;
+  color:#fff;
+  background:#071827e8;
+  border:1px solid #91dafa;
+  text-decoration:none;
+  font-weight:700;
+  text-align:center;
+  font-size:clamp(.7rem,1.3vw,1rem);
+  transition:transform .2s,background .2s;
+  box-shadow:0 6px 20px #0003;
 }
-
-.cloud::after {
-  width: 125px;
-  height: 125px;
-  bottom: 4px;
-  right: 15px;
+.hotspot:hover,.hotspot:focus-visible{
+  transform:translate(-50%,-50%) scale(1.07);
+  background:#214d67;
 }
-
-.cloud.one { top: 12%; left: -250px; }
-
-.cloud.two {
-  top: 55%;
-  left: -300px;
-  animation-duration: 75s;
-  animation-delay: -25s;
+.hotspot small{
+  color:#bfdeef;
+  font-size:.7em;
+  font-weight:400;
 }
-
-.cloud.three {
-  top: 80%;
-  left: -250px;
-  animation-duration: 60s;
-  animation-delay: -40s;
+.rain-link{left:18%;top:37%}
+.satellite-link{left:49%;top:25%}
+.media-link{left:82%;top:49%}
+.data-link{left:22%;top:70%}
+.van-link{left:65%;top:70%}
+.books-link{left:47%;top:91%}
+.cloud{
+  animation:cloud 18s ease-in-out infinite;
 }
-
-@keyframes drift {
-  to { transform: translateX(calc(100vw + 550px)); }
+@keyframes cloud{
+  50%{transform:translateX(22px)}
 }
-
-/* Accessibility toolbar */
-
-.toolbar {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 12px max(18px, calc((100vw - 1200px)/2));
-  background: rgba(7,18,31,.97);
-  border-bottom: 1px solid var(--border);
+.drop{animation:rain 3s linear infinite}
+.drop:nth-child(2){animation-delay:-1s}
+.drop:nth-child(3){animation-delay:-2s}
+@keyframes rain{
+  0%{transform:translateY(-12px);opacity:0}
+  25%{opacity:1}
+  100%{transform:translateY(70px);opacity:0}
 }
-
-.brand {
-  font-family: var(--heading);
-  font-weight: 700;
-  color: var(--sky);
-  letter-spacing: 1px;
+.float-book{animation:float 5s ease-in-out infinite}
+.float-book:nth-child(even){animation-delay:-2.5s}
+@keyframes float{
+  50%{transform:translateY(-8px)}
 }
-
-.access-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+.swirl{
+  stroke-dasharray:90 15;
+  animation:swirl 8s linear infinite;
 }
-
-.access-controls button {
-  font-size: .85rem;
-  padding: 8px 11px;
+@keyframes swirl{
+  to{stroke-dashoffset:-210}
 }
-
-body.high-contrast {
-  --bg: #000;
-  --panel: #090909;
-  --panel-light: #171717;
-  --text: #fff;
-  --muted: #fff;
-  --sky: #ffff66;
-  --gold: #ffff66;
-  --green: #fff;
-  --border: #fff;
+.signal{
+  animation:signal 4s ease-in-out infinite;
 }
-
-body.high-contrast .atmosphere {
-  display: none;
+@keyframes signal{
+  50%{opacity:.35}
 }
-
-body.high-contrast .weather-art {
-  background: #161616;
+.caption{
+  color:var(--muted);
+  font-size:.85rem;
+  text-align:center;
+  margin-top:10px;
 }
-
-body.high-contrast a {
-  text-decoration: underline;
+section{margin:36px 0}
+.directory{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
 }
-
-body.no-motion *,
-body.no-motion *::before,
-body.no-motion *::after {
-  animation: none !important;
-  transition: none !important;
-  scroll-behavior: auto !important;
+.area{
+  padding:22px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  display:flex;
+  flex-direction:column;
 }
-
-html.no-motion {
-  scroll-behavior: auto;
+.area .icon{font-size:2rem}
+.area h3{margin:12px 0 4px;font-size:1.3rem}
+.area small{color:var(--sky)}
+.area p{color:var(--muted);flex:1}
+.area a{
+  text-decoration:none;
+  font-weight:700;
+  padding:12px;
+  border-radius:8px;
+  background:var(--sky);
+  color:#071827;
+  text-align:center;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
+.welcome{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:24px;
+}
+.steps{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.steps h3{color:var(--sky)}
+.steps p{color:var(--muted)}
+footer{
+  border-top:1px solid var(--border);
+  padding:25px 0;
+  color:var(--muted);
+  font-size:.85rem;
+}
+body.simple .landscape,
+body.simple .landscape-caption{
+  display:none;
+}
+body.high-contrast{
+  --bg:#000;
+  --panel:#111;
+  --text:#fff;
+  --muted:#fff;
+  --sky:#ffff66;
+  --gold:#ffff66;
+  --border:#fff;
+}
+body.high-contrast .landscape{display:none}
+body.no-motion *{
+  animation:none!important;
+  transition:none!important;
+  scroll-behavior:auto!important;
+}
+html.no-motion{scroll-behavior:auto}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
   }
 }
-
-/* Page structure */
-
-.container {
-  width: min(1200px, 100% - 36px);
-  margin: auto;
-}
-
-section {
-  margin: 55px 0;
-  scroll-margin-top: 30px;
-}
-
-.panel {
-  padding: clamp(18px, 4vw, 32px);
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-}
-
-.eyebrow {
-  color: var(--sky);
-  font-size: .8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  margin-bottom: 10px;
-}
-
-.intro {
-  color: var(--muted);
-  max-width: 65ch;
-  font-size: 1.08rem;
-}
-
-.section-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-.section-heading h2 { margin: 0; }
-
-.listen {
-  background: transparent;
-  color: var(--sky);
-  font-size: .85rem;
-}
-
-.primary {
-  display: inline-block;
-  background: var(--sky);
-  color: #07121f;
-  padding: 13px 21px;
-  border-radius: 9px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.secondary {
-  display: inline-block;
-  padding: 12px 20px;
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-/* Hero */
-
-.hero {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 28px;
-  align-items: center;
-  margin-top: 35px;
-}
-
-h1 {
-  font-size: clamp(2.8rem, 6.5vw, 5.2rem);
-  letter-spacing: -2px;
-  margin: 10px 0 20px;
-  line-height: .99;
-}
-
-h1 span { color: var(--sky); }
-
-.hero-text {
-  font-size: 1.2rem;
-  max-width: 46ch;
-  color: var(--muted);
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 25px;
-}
-
-/* Live weather */
-
-.weather-panel {
-  position: relative;
-  overflow: hidden;
-}
-
-.weather-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.weather-top h2 {
-  font-size: 1.2rem;
-  margin-bottom: 5px;
-}
-
-.weather-location {
-  color: var(--muted);
-  font-size: .9rem;
-}
-
-.temperature {
-  font-family: var(--heading);
-  font-size: 4rem;
-  font-weight: 700;
-  color: var(--sky);
-  line-height: 1.2;
-}
-
-.weather-main {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  margin: 20px 0;
-}
-
-.weather-symbol {
-  font-size: 3.8rem;
-}
-
-.weather-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.metric {
-  background: var(--bg);
-  border-radius: 10px;
-  padding: 13px 8px;
-  text-align: center;
-  border: 1px solid var(--border);
-}
-
-.metric span {
-  display: block;
-  color: var(--muted);
-  font-size: .8rem;
-}
-
-.metric strong {
-  display: block;
-  margin-top: 5px;
-  color: var(--sky);
-  font-size: 1.1rem;
-}
-
-.weather-credit {
-  margin: 14px 0 0;
-  font-size: .75rem;
-  color: var(--muted);
-}
-
-/* Quick navigation */
-
-.quick-nav {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin: 25px 0;
-}
-
-.quick-nav a {
-  display: block;
-  padding: 15px 10px;
-  background: var(--panel);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  text-align: center;
-  text-decoration: none;
-  font-weight: 700;
-}
-
-.quick-nav a:hover {
-  border-color: var(--sky);
-}
-
-.quick-icon {
-  display: block;
-  font-size: 1.6rem;
-  margin-bottom: 4px;
-}
-
-/* Learning targets */
-
-.targets {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.target {
-  padding: 16px;
-  border-left: 3px solid var(--green);
-  background: var(--bg);
-  border-radius: 5px 10px 10px 5px;
-}
-
-.target p {
-  margin: 5px 0 0;
-  color: var(--muted);
-}
-
-/* Research resource cards */
-
-.resource-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.resource-card {
-  --accent: var(--sky);
-  display: flex;
-  flex-direction: column;
-  padding: 18px;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  background: var(--panel);
-  color: var(--text);
-  text-decoration: none;
-  overflow: hidden;
-  transition: transform .2s, border-color .2s;
-}
-
-.resource-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent);
-}
-
-.resource-card h3 {
-  font-size: 1.35rem;
-  margin: 15px 0 6px;
-}
-
-.resource-card p {
-  color: var(--muted);
-  margin-bottom: 18px;
-  flex-grow: 1;
-}
-
-.resource-card .category {
-  font-size: .75rem;
-  font-weight: 700;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.resource-link {
-  display: block;
-  color: var(--accent);
-  font-weight: 700;
-  border-top: 1px solid var(--border);
-  padding-top: 12px;
-}
-
-.weather-art {
-  height: 110px;
-  border-radius: 11px;
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(145deg, #173b55, #0b192a);
-}
-
-.weather-art .art-icon {
-  font-size: 2.8rem;
-  position: relative;
-  z-index: 2;
-}
-
-.books { --accent: #a8dcff; }
-.search { --accent: #a9efce; }
-.media { --accent: #d7baff; }
-.data { --accent: #83e5ff; }
-.tools { --accent: #ffda85; }
-.community { --accent: #ffd1aa; }
-
-.sun-art {
-  position: absolute;
-  width: 65px;
-  height: 65px;
-  top: 12px;
-  right: 20px;
-  border-radius: 50%;
-  background: #ffcc6b;
-  box-shadow: 0 0 40px #ffcc6b50;
-  animation: sunGlow 5s ease-in-out infinite;
-}
-
-@keyframes sunGlow {
-  50% { opacity: .6; transform: scale(1.12); }
-}
-
-.rain-art {
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    115deg,
-    transparent 0 20px,
-    #78c8ef44 21px 23px,
-    transparent 24px 40px
-  );
-  animation: rain 1.8s linear infinite;
-}
-
-@keyframes rain {
-  to { background-position: -40px 80px; }
-}
-
-.radar-art {
-  position: absolute;
-  width: 160px;
-  height: 160px;
-  border-radius: 50%;
-  background: conic-gradient(
-    #83e8b677, transparent 100deg
-  );
-  animation: spin 7s linear infinite;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-.wind-art {
-  position: absolute;
-  width: 80%;
-  height: 60%;
-  border-top: 2px solid #a9dcff44;
-  border-bottom: 2px solid #a9dcff44;
-  border-radius: 50%;
-  animation: wind 4s ease-in-out infinite;
-}
-
-@keyframes wind {
-  50% { transform: translateX(30px); }
-}
-
-.snow-art {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(
-    circle, #e2f6ff88 0 2px, transparent 3px
-  );
-  background-size: 30px 30px;
-  animation: snow 8s linear infinite;
-}
-
-@keyframes snow {
-  to { background-position: 30px 90px; }
-}
-
-/* Project */
-
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
-
-.project-step {
-  padding: 20px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-
-.step-number {
-  display: inline-grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--sky);
-  color: #07121f;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-.project-step h3 { margin-bottom: 8px; }
-
-.project-step p {
-  color: var(--muted);
-  margin-bottom: 10px;
-}
-
-details {
-  border-top: 1px solid var(--border);
-  padding: 12px 0 0;
-  margin-top: 12px;
-}
-
-summary {
-  color: var(--sky);
-  font-weight: 700;
-  min-height: 36px;
-}
-
-details ul {
-  padding-left: 23px;
-  margin: 5px 0 12px;
-}
-
-details li { margin: 8px 0; }
-
-.tip {
-  margin-top: 20px;
-  padding: 16px 20px;
-  border: 1px solid var(--gold);
-  border-radius: 12px;
-  color: var(--text);
-}
-
-.tip strong { color: var(--gold); }
-
-/* Stripling process */
-
-.inquiry-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.inquiry-card {
-  background: var(--panel);
-  padding: 20px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-}
-
-.inquiry-card h3 {
-  margin-bottom: 8px;
-  color: var(--sky);
-}
-
-.inquiry-card p {
-  color: var(--muted);
-  margin-bottom: 8px;
-}
-
-.inquiry-card .prompt {
-  color: var(--text);
-  background: var(--bg);
-  padding: 12px;
-  border-radius: 8px;
-  margin-top: 12px;
-}
-
-/* Vocabulary */
-
-.word-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 20px 0;
-}
-
-.word-buttons button {
-  border-radius: 30px;
-}
-
-.vocab-display {
-  padding: 24px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-
-.vocab-display h3 {
-  color: var(--sky);
-  font-size: 1.5rem;
-  margin-bottom: 10px;
-}
-
-.vocab-example {
-  color: var(--muted);
-  margin-bottom: 0;
-}
-
-/* Forecast practice */
-
-.practice-grid {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 24px;
-}
-
-label {
-  font-weight: 700;
-}
-
-textarea {
-  width: 100%;
-  min-height: 240px;
-  padding: 16px;
-  color: var(--text);
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  resize: vertical;
-  margin-top: 10px;
-}
-
-textarea::placeholder {
-  color: var(--muted);
-  opacity: 1;
-}
-
-.stats {
-  background: var(--bg);
-  padding: 20px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-}
-
-.stat {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.stat strong { color: var(--sky); }
-
-.timer {
-  font-family: var(--heading);
-  font-size: 3rem;
-  text-align: center;
-  color: var(--sky);
-  margin: 20px 0 10px;
-  font-variant-numeric: tabular-nums;
-}
-
-.timer-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-}
-
-/* Student checklist */
-
-.progress-track {
-  height: 12px;
-  border-radius: 20px;
-  background: var(--bg);
-  overflow: hidden;
-  border: 1px solid var(--border);
-}
-
-.progress-fill {
-  width: 0%;
-  height: 100%;
-  background: var(--green);
-  transition: width .25s;
-}
-
-.check-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 15px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.check-item input {
-  width: 23px;
-  height: 23px;
-  flex-shrink: 0;
-  accent-color: var(--green);
-  cursor: pointer;
-  margin-top: 3px;
-}
-
-.check-item label {
-  cursor: pointer;
-  font-weight: 400;
-}
-
-.check-item:has(input:checked) label {
-  text-decoration: line-through;
-  color: var(--muted);
-}
-
-.check-item:last-child {
-  border-bottom: 0;
-}
-
-footer {
-  margin-top: 60px;
-  padding: 30px 0 40px;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: .85rem;
-}
-
-footer p { margin-bottom: 8px; }
-
-@media (max-width: 850px) {
-  .hero,
-  .practice-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .resource-grid,
-  .inquiry-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .targets {
-    grid-template-columns: 1fr;
-  }
-
-  .toolbar {
-    position: relative;
-  }
-
-  html { scroll-padding-top: 15px; }
-}
-
-@media (max-width: 550px) {
-  .resource-grid,
-  .inquiry-grid,
-  .project-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .quick-nav {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .weather-metrics {
-    grid-template-columns: 1fr;
-  }
-
-  .metric {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .metric strong { margin: 0; }
-
-  h1 { letter-spacing: -1px; }
-
-  section { margin: 38px 0; }
+@media(max-width:800px){
+  .directory{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr}
+  .landscape{aspect-ratio:4/3}
+  .hotspot{padding:7px 9px}
+  .hotspot small{display:none}
+}
+@media(max-width:480px){
+  .directory{grid-template-columns:1fr}
+  .landscape{aspect-ratio:1/1}
+  h1{letter-spacing:-1px}
 }
 </style>
 </head>
 
 <body>
 
-<a class="skip" href="#main">Skip to main content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="atmosphere" aria-hidden="true">
-  <div class="cloud one"></div>
-  <div class="cloud two"></div>
-  <div class="cloud three"></div>
-</div>
+<header>
+  <span class="brand">THE WEATHER LEARNING LIBRARY</span>
 
-<header class="toolbar">
-  <div class="brand">
-    WEATHER LAB
-  </div>
-
-  <div class="access-controls"
-       role="group"
-       aria-label="Accessibility settings">
-
-    <button id="smaller"
-      aria-label="Decrease text size">A−</button>
-
-    <button id="normal"
-      aria-label="Reset text size">A</button>
-
-    <button id="larger"
-      aria-label="Increase text size">A+</button>
-
-    <button id="contrast"
-      aria-pressed="false">High contrast</button>
-
-    <button id="motion"
-      aria-pressed="false">Pause motion</button>
-
-    <button id="stopSpeech">Stop audio</button>
-
+  <div class="controls" role="group" aria-label="Accessibility">
+    <button id="smaller" aria-label="Decrease text size">A−</button>
+    <button id="normal" aria-label="Reset text size">A</button>
+    <button id="larger" aria-label="Increase text size">A+</button>
+    <button id="contrast" aria-pressed="false">High contrast</button>
+    <button id="motion" aria-pressed="false">Pause motion</button>
+    <button id="simple" aria-pressed="false">Simple view</button>
+    <button id="listen">🔊 Listen</button>
+    <button id="stop">Stop audio</button>
   </div>
 </header>
 
-<main id="main" class="container" tabindex="-1">
+<main id="main" tabindex="-1">
 
-<!-- INTRODUCTION -->
+<section class="hero">
+  <div class="eyebrow">Grade 6 Earth and Space Science</div>
 
-<section class="hero" aria-labelledby="main-title">
+  <h1>The Atmospheric <span>Engine</span></h1>
 
-  <div id="hero-copy">
-
-    <div class="eyebrow">
-      Grade 6 · Earth and Space Science
-    </div>
-
-    <h1 id="main-title">
-      The <span>Atmospheric</span> Engine
-    </h1>
-
-    <p class="hero-text">
-      Why does the weather change?
-      What causes powerful storms?
-      How do meteorologists know what might happen next?
-    </p>
-
-    <p class="hero-text">
-      Explore South Carolina's weather, work with real
-      scientific information, and create your own
-      weather forecast.
-    </p>
-
-    <div class="hero-actions">
-      <a class="primary" href="#explore">
-        Explore weather ↓
-      </a>
-
-      <a class="secondary" href="#project">
-        View my project
-      </a>
-
-      <button class="listen"
-        onclick="readSection('hero-copy')">
-        🔊 Listen
-      </button>
-    </div>
-
-  </div>
-
-  <!-- WEATHER DASHBOARD -->
-
-  <aside class="panel weather-panel"
-    aria-labelledby="weather-title">
-
-    <div class="weather-top">
-      <div>
-        <h2 id="weather-title">Weather right now</h2>
-        <div class="weather-location">
-          Lexington area, South Carolina
-        </div>
-      </div>
-
-      <button id="refreshWeather"
-        aria-label="Refresh local weather">
-        ↻ Refresh
-      </button>
-    </div>
-
-    <div class="weather-main">
-      <span class="weather-symbol"
-        id="weatherIcon"
-        aria-hidden="true">☁️</span>
-
-      <div>
-        <div class="temperature" id="temperature">--°F</div>
-        <div id="condition">Loading weather...</div>
-      </div>
-    </div>
-
-    <div class="weather-metrics">
-      <div class="metric">
-        <span>Humidity</span>
-        <strong id="humidity">--%</strong>
-      </div>
-
-      <div class="metric">
-        <span>Air pressure</span>
-        <strong id="pressure">-- inHg</strong>
-      </div>
-
-      <div class="metric">
-        <span>Wind</span>
-        <strong id="wind">-- mph</strong>
-      </div>
-    </div>
-
-    <p id="weatherStatus"
-      class="weather-credit"
-      role="status">Connecting...</p>
-
-    <p class="weather-credit">
-      Current modeled conditions from
-      <a href="https://open-meteo.com/"
-        target="_blank"
-        rel="noopener noreferrer">Open-Meteo</a>.
-      For official weather alerts, visit
-      <a href="https://www.weather.gov/cae/"
-        target="_blank"
-        rel="noopener noreferrer">NWS Columbia</a>.
-    </p>
-
-  </aside>
-</section>
-
-<!-- QUICK LINKS -->
-
-<nav class="quick-nav" aria-label="Page navigation">
-
-  <a href="#explore">
-    <span class="quick-icon" aria-hidden="true">🌎</span>
-    Find resources
-  </a>
-
-  <a href="#project">
-    <span class="quick-icon" aria-hidden="true">🎙️</span>
-    My project
-  </a>
-
-  <a href="#inquiry">
-    <span class="quick-icon" aria-hidden="true">🔎</span>
-    Research help
-  </a>
-
-  <a href="#progress">
-    <span class="quick-icon" aria-hidden="true">✓</span>
-    My progress
-  </a>
-
-</nav>
-
-<!-- LEARNING TARGETS -->
-
-<section class="panel" aria-labelledby="targets-title">
-
-  <div class="section-heading">
-    <h2 id="targets-title">What will I learn?</h2>
-
-    <button class="listen"
-      onclick="readSection('learning-targets')">
-      🔊 Listen
-    </button>
-  </div>
-
-  <div class="targets" id="learning-targets">
-
-    <div class="target">
-      <strong>Understand weather</strong>
-      <p>
-        I can explain how air masses interact
-        and cause weather to change.
-      </p>
-    </div>
-
-    <div class="target">
-      <strong>Explain weather patterns</strong>
-      <p>
-        I can use models to explain how the Sun
-        and Earth's rotation affect air and ocean
-        movement.
-      </p>
-    </div>
-
-    <div class="target">
-      <strong>Think like a researcher</strong>
-      <p>
-        I can ask questions, find trustworthy
-        evidence, and share what I learn.
-      </p>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- DIGITAL PATHFINDER -->
-
-<section id="explore" aria-labelledby="explore-title">
-
-  <div class="eyebrow">Digital pathfinder</div>
-
-  <h2 id="explore-title">Explore the weather</h2>
-
-  <p class="intro">
-    Need a book, video, map, or fact?
-    Start here. These six collections will help
-    you learn about weather and find evidence
-    for your forecast.
+  <p>
+    Why does our weather change? How do storms form?
+    What can we learn from the movement of air and water?
   </p>
 
-  <div class="resource-grid">
-
-    <a class="resource-card books" href="library.html">
-
-      <div class="weather-art" aria-hidden="true">
-        <div class="sun-art"></div>
-        <span class="art-icon">📚</span>
-      </div>
-
-      <h3>Weather Library</h3>
-      <span class="category">Read</span>
-
-      <p>
-        Discover books about storms, clouds,
-        weather, and Earth's atmosphere.
-      </p>
-
-      <span class="resource-link">Browse books →</span>
-
-    </a>
-
-    <a class="resource-card search" href="databases.html">
-
-      <div class="weather-art" aria-hidden="true">
-        <div class="rain-art"></div>
-        <span class="art-icon">🔎</span>
-      </div>
-
-      <h3>Research Center</h3>
-      <span class="category">Search</span>
-
-      <p>
-        Find facts and articles. Learn how to
-        search DISCUS and check your sources.
-      </p>
-
-      <span class="resource-link">Find information →</span>
-
-    </a>
-
-    <a class="resource-card media" href="media.html">
-
-      <div class="weather-art" aria-hidden="true">
-        <div class="radar-art"></div>
-        <span class="art-icon">▶️</span>
-      </div>
-
-      <h3>Weather Media</h3>
-      <span class="category">Watch & listen</span>
-
-      <p>
-        See weather in action through videos,
-        animations, and audio.
-      </p>
-
-      <span class="resource-link">Explore media →</span>
-
-    </a>
-
-    <a class="resource-card data" href="data.html">
-
-      <div class="weather-art" aria-hidden="true">
-        <div class="radar-art"></div>
-        <span class="art-icon">🌐</span>
-      </div>
-
-      <h3>Weather Data</h3>
-      <span class="category">Investigate</span>
-
-      <p>
-        Explore weather maps, radar, scientific
-        data, and real weather patterns.
-      </p>
-
-      <span class="resource-link">Explore maps & data →</span>
-
-    </a>
-
-    <a class="resource-card tools" href="toolkit.html">
-
-      <div class="weather-art" aria-hidden="true">
-        <div class="wind-art"></div>
-        <span class="art-icon">📝</span>
-      </div>
-
-      <h3>Research Toolkit</h3>
-      <span class="category">Create</span>
-
-      <p>
-        Find research guides, templates,
-        vocabulary, and help with your project.
-      </p>
-
-      <span class="resource-link">Open the toolkit →</span>
-
-    </a>
-
-    <a class="resource-card community"
-      href="field-station.html">
-
-      <div class="weather-art" aria-hidden="true">
-        <div class="snow-art"></div>
-        <span class="art-icon">🎙️</span>
-      </div>
-
-      <h3>Weather in Action</h3>
-      <span class="category">Connect</span>
-
-      <p>
-        Meet weather experts and explore how
-        meteorologists share information.
-      </p>
-
-      <span class="resource-link">Discover meteorology →</span>
-
-    </a>
-
-  </div>
-
+  <p>
+    Explore the library, follow your curiosity,
+    and find the information you need to become
+    a meteorologist.
+  </p>
 </section>
 
-<!-- PROJECT INSTRUCTIONS -->
+<div class="landscape">
 
-<section id="project"
-  class="panel"
-  aria-labelledby="project-title">
+<svg viewBox="0 0 1200 675"
+     preserveAspectRatio="none"
+     aria-hidden="true">
 
-  <div class="eyebrow">Final project</div>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="#0b203b"/>
+    <stop offset="1" stop-color="#609caf"/>
+  </linearGradient>
 
-  <div class="section-heading">
-    <h2 id="project-title">Create a weather report</h2>
+  <linearGradient id="sea" x2="0" y2="1">
+    <stop stop-color="#23798c"/>
+    <stop offset="1" stop-color="#082b45"/>
+  </linearGradient>
 
-    <button class="listen"
-      onclick="readSection('project-content')">
-      🔊 Listen
-    </button>
-  </div>
+  <linearGradient id="storm" x2="1" y2="1">
+    <stop stop-color="#b3c5d5"/>
+    <stop offset="1" stop-color="#52667c"/>
+  </linearGradient>
 
-  <div id="project-content">
+  <filter id="glow">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+</defs>
 
-    <p class="intro">
-      What would you tell South Carolina viewers
-      about the weather? Create a 2–3 minute,
-      SC ETV-style weather forecast and hazard report.
-      Use science to explain your prediction.
+<rect width="1200" height="675" fill="url(#sky)"/>
+
+<g fill="#d9f4ff" opacity=".7">
+  <circle cx="50" cy="45" r="2"/>
+  <circle cx="435" cy="26" r="2"/>
+  <circle cx="700" cy="65" r="2"/>
+  <circle cx="1100" cy="40" r="2"/>
+  <circle cx="820" cy="25" r="2"/>
+  <circle cx="380" cy="90" r="2"/>
+</g>
+
+<circle cx="1080" cy="94" r="70"
+        fill="#ffda85" opacity=".18"
+        filter="url(#glow)"/>
+<circle cx="1080" cy="94" r="42" fill="#ffe0a2"/>
+
+<!-- Research Rain -->
+
+<g class="cloud" fill="#c0d8e7">
+  <rect x="65" y="95" width="295" height="80" rx="40"/>
+  <circle cx="130" cy="92" r="55"/>
+  <circle cx="216" cy="73" r="70"/>
+  <circle cx="290" cy="105" r="48"/>
+</g>
+
+<g fill="#81d5ee">
+  <g class="drop">
+    <path d="M120 190 Q90 235 120 248 Q150 235 120 190Z"/>
+  </g>
+  <g class="drop">
+    <path d="M212 190 Q182 235 212 248 Q242 235 212 190Z"/>
+  </g>
+  <g class="drop">
+    <path d="M300 190 Q270 235 300 248 Q330 235 300 190Z"/>
+  </g>
+</g>
+
+<!-- Research satellite -->
+
+<g transform="translate(575 90) rotate(-18)">
+
+  <rect x="-145" y="-18" width="100" height="42"
+        fill="#284b83" stroke="#8cceff" stroke-width="2"/>
+  <rect x="45" y="-18" width="100" height="42"
+        fill="#284b83" stroke="#8cceff" stroke-width="2"/>
+
+  <g stroke="#8cceff" stroke-width="1">
+    <path d="M-120 -18 V24 M-95 -18 V24 M-70 -18 V24"/>
+    <path d="M70 -18 V24 M95 -18 V24 M120 -18 V24"/>
+    <path d="M-145 3 H-45 M45 3 H145"/>
+  </g>
+
+  <rect x="-45" y="-28" width="90" height="62" rx="7"
+        fill="#cbdbe2" stroke="#eef7fa" stroke-width="3"/>
+
+  <rect x="-24" y="-13" width="48" height="30" rx="4"
+        fill="#557a90"/>
+
+  <path d="M-25 37 Q0 95 25 37"
+        fill="#d4e5ec" stroke="#fff" stroke-width="2"/>
+
+  <path d="M0 60 V37" stroke="#e6f4f9" stroke-width="4"/>
+
+  <g fill="none" stroke="#9ee7ff" stroke-width="3" class="signal">
+    <path d="M-25 87 Q0 105 25 87"/>
+    <path d="M-42 104 Q0 137 42 104"/>
+    <path d="M-60 124 Q0 170 60 124"/>
+  </g>
+
+</g>
+
+<!-- Mountains -->
+
+<path d="M0 385 L130 290 L205 340 L350 205
+L490 345 L635 260 L810 350 L970 240
+L1200 370 V530 H0Z" fill="#35586b"/>
+
+<path d="M0 408 L185 355 L310 400 L485 310
+L600 380 L790 320 L960 402 L1200 320
+V540 H0Z" fill="#294c53"/>
+
+<!-- Media tornado -->
+
+<g transform="translate(985 260)"
+   fill="none"
+   stroke="url(#storm)"
+   stroke-linecap="round">
+
+  <ellipse class="swirl" cx="0" cy="0"
+           rx="125" ry="25" stroke-width="18"/>
+  <ellipse class="swirl" cx="-6" cy="31"
+           rx="105" ry="21" stroke-width="16"/>
+  <ellipse class="swirl" cx="-15" cy="60"
+           rx="83" ry="19" stroke-width="14"/>
+  <ellipse class="swirl" cx="-20" cy="88"
+           rx="65" ry="16" stroke-width="12"/>
+  <ellipse class="swirl" cx="-28" cy="113"
+           rx="40" ry="12" stroke-width="10"/>
+  <ellipse class="swirl" cx="-37" cy="134"
+           rx="17" ry="8" stroke-width="8"/>
+
+</g>
+
+<g transform="translate(925 180) rotate(-12)">
+  <rect width="70" height="47" rx="6"
+        fill="#16374e" stroke="#d5e9f2" stroke-width="3"/>
+  <path d="M27 12 L27 35 L48 24Z" fill="#8bdcff"/>
+</g>
+
+<g transform="translate(1085 255) rotate(15)">
+  <rect width="55" height="40" rx="5"
+        fill="#17384f" stroke="#d5e9f2" stroke-width="3"/>
+  <path d="M21 9 L21 31 L39 20Z" fill="#8bdcff"/>
+</g>
+
+<!-- Ground and road -->
+
+<path d="M0 420 Q350 370 600 420 T1200 425 V560 H0Z"
+      fill="#3b645a"/>
+
+<path d="M0 480 Q330 415 620 470 T1200 462"
+      stroke="#68787d" stroke-width="65" fill="none"/>
+
+<path d="M0 480 Q330 415 620 470 T1200 462"
+      stroke="#ffe0a2" stroke-width="3"
+      stroke-dasharray="22 18" fill="none"/>
+
+<!-- Weather Observatory -->
+
+<g transform="translate(250 370)">
+  <rect x="-72" y="10" width="144" height="65" rx="6"
+        fill="#9db6c6"/>
+
+  <rect x="-54" y="23" width="48" height="30"
+        fill="#153f59"/>
+
+  <path d="M-49 43 L-38 30 L-27 43 L-15 33"
+        stroke="#8bdcff" stroke-width="2" fill="none"/>
+
+  <rect x="15" y="23" width="38" height="52"
+        fill="#395669"/>
+
+  <path d="M-50 10 Q0 -75 50 10Z"
+        fill="#d0e0e9" stroke="#eef7fa" stroke-width="3"/>
+
+  <path d="M0 -45 V-83 M-15 -73 H15"
+        stroke="#dcebf3" stroke-width="4"/>
+
+  <circle cy="-84" r="5" fill="#ffda85"/>
+</g>
+
+<!-- Weather Van -->
+
+<g transform="translate(750 407)">
+
+  <rect x="-110" y="-42" width="175" height="75" rx="12"
+        fill="#d2e2e7" stroke="#eff8ff" stroke-width="2"/>
+
+  <path d="M65 -35 H100 L126 0 V33 H65Z"
+        fill="#d2e2e7" stroke="#eff8ff" stroke-width="2"/>
+
+  <path d="M74 -27 H94 L114 -3 H74Z"
+        fill="#244d68"/>
+
+  <rect x="-97" y="-18" width="150" height="31"
+        rx="4" fill="#245977"/>
+
+  <text x="-22" y="2" fill="#fff"
+        font-size="15" text-anchor="middle"
+        font-family="Arial" font-weight="bold">
+    WEATHER LAB
+  </text>
+
+  <circle cx="-70" cy="34" r="21" fill="#10202d"/>
+  <circle cx="-70" cy="34" r="9" fill="#9db6c6"/>
+  <circle cx="93" cy="34" r="21" fill="#10202d"/>
+  <circle cx="93" cy="34" r="9" fill="#9db6c6"/>
+
+  <path d="M-30 -42 V-103" stroke="#dcebf3" stroke-width="5"/>
+
+  <g transform="translate(-30 -103)">
+    <path d="M-22 0 H22 M0 -22 V22"
+          stroke="#dcebf3" stroke-width="3"/>
+    <circle cx="-22" r="7" fill="#dcebf3"/>
+    <circle cx="22" r="7" fill="#dcebf3"/>
+    <circle cy="-22" r="7" fill="#dcebf3"/>
+  </g>
+
+  <path d="M35 -42 V-72"
+        stroke="#dcebf3" stroke-width="4"/>
+
+  <path d="M15 -76 Q35 -45 55 -76Z"
+        fill="#a9c9d9" stroke="#dcebf3" stroke-width="2"/>
+</g>
+
+<!-- Ocean -->
+
+<path d="M0 540 Q75 520 150 540 T300 540
+T450 540 T600 540 T750 540 T900 540 T1050 540
+T1200 540 V675 H0Z" fill="url(#sea)"/>
+
+<g fill="none" stroke="#9ce2e5" opacity=".3">
+  <path d="M0 570 Q75 554 150 570 T300 570 T450 570
+  T600 570 T750 570 T900 570 T1050 570 T1200 570"/>
+  <path d="M0 630 Q75 614 150 630 T300 630 T450 630
+  T600 630 T750 630 T900 630 T1050 630 T1200 630"/>
+</g>
+
+<g transform="translate(100 548) rotate(-12)">
+  <g class="float-book">
+    <rect width="48" height="65" rx="4" fill="#e1b57c"/>
+    <path d="M9 3 V61" stroke="#9a7044" stroke-width="4"/>
+    <path d="M16 18 H38 M16 25 H38" stroke="#76583d"/>
+  </g>
+</g>
+
+<g transform="translate(320 573) rotate(12)">
+  <g class="float-book">
+    <rect width="44" height="57" rx="4" fill="#97c9e5"/>
+    <path d="M8 3 V54" stroke="#497b9d" stroke-width="4"/>
+    <path d="M15 18 H36 M15 25 H36" stroke="#31536a"/>
+  </g>
+</g>
+
+<g transform="translate(800 550) rotate(-8)">
+  <g class="float-book">
+    <rect width="48" height="65" rx="4" fill="#9acdb4"/>
+    <path d="M9 3 V61" stroke="#568571" stroke-width="4"/>
+    <path d="M16 18 H38 M16 25 H38" stroke="#395f4b"/>
+  </g>
+</g>
+
+<g transform="translate(1040 573) rotate(15)">
+  <g class="float-book">
+    <rect width="44" height="57" rx="4" fill="#bba9df"/>
+    <path d="M8 3 V54" stroke="#716298" stroke-width="4"/>
+    <path d="M15 18 H36 M15 25 H36" stroke="#57426b"/>
+  </g>
+</g>
+
+</svg>
+
+<a href="databases.html" class="hotspot rain-link">
+  Research Rain
+  <small>Databases & articles</small>
+</a>
+
+<a href="toolkit.html" class="hotspot satellite-link">
+  Research Satellite Lab
+  <small>Questions, notes & citations</small>
+</a>
+
+<a href="media.html" class="hotspot media-link">
+  Media Tornado
+  <small>Watch, listen & explore</small>
+</a>
+
+<a href="data.html" class="hotspot data-link">
+  Weather Observatory
+  <small>Maps, models & data</small>
+</a>
+
+<a href="field-station.html" class="hotspot van-link">
+  Weather Van
+  <small>Field toolkit</small>
+</a>
+
+<a href="library.html" class="hotspot books-link">
+  Ocean of Books
+  <small>Read & discover</small>
+</a>
+
+</div>
+
+<p class="caption landscape-caption">
+  Choose any area of the landscape to explore.
+  This illustration is not a live weather map.
+</p>
+
+<section aria-labelledby="directoryTitle">
+
+<h2 id="directoryTitle">Explore the library</h2>
+
+<p>Choose the area that has what you need.</p>
+
+<div class="directory">
+
+  <article class="area">
+    <span class="icon" aria-hidden="true">🌊</span>
+    <small>Books and reading resources</small>
+    <h3>Ocean of Books</h3>
+    <p>
+      Find books at White Knoll Middle School,
+      graphic novels, eBooks, audiobooks,
+      and recommended science readings.
     </p>
+    <a href="library.html">Explore books →</a>
+  </article>
 
-    <div class="project-grid">
-
-      <article class="project-step">
-        <span class="step-number">1</span>
-        <h3>Choose a season</h3>
-        <p>
-          Choose a time of year and a weather
-          event to investigate.
-        </p>
-
-        <details>
-          <summary>Ideas to get started</summary>
-          <ul>
-            <li>Spring thunderstorms</li>
-            <li>Summer heat or thunderstorms</li>
-            <li>Fall tropical storms</li>
-            <li>Winter ice or snow</li>
-          </ul>
-          <p>
-            These are examples. Research your
-            chosen season before making a prediction.
-          </p>
-        </details>
-      </article>
-
-      <article class="project-step">
-        <span class="step-number">2</span>
-        <h3>Find your evidence</h3>
-        <p>
-          Ask a question and research your weather
-          event using more than one source.
-        </p>
-
-        <details>
-          <summary>What should I record?</summary>
-          <ul>
-            <li>Your research questions</li>
-            <li>Facts and observations</li>
-            <li>Information about each source</li>
-            <li>Why you trust the information</li>
-            <li>How your thinking changes</li>
-          </ul>
-          <p>
-            Record everything in your
-            Meteorologist's Inquiry Log.
-          </p>
-        </details>
-      </article>
-
-      <article class="project-step">
-        <span class="step-number">3</span>
-        <h3>Make a weather map</h3>
-        <p>
-          Create a digital map showing the
-          weather you expect in South Carolina.
-        </p>
-
-        <details>
-          <summary>What goes on my map?</summary>
-          <ul>
-            <li>Air masses</li>
-            <li>Warm or cold fronts</li>
-            <li>High and low air pressure</li>
-            <li>Areas that may experience severe weather</li>
-            <li>A key explaining your symbols</li>
-          </ul>
-        </details>
-      </article>
-
-      <article class="project-step">
-        <span class="step-number">4</span>
-        <h3>Show how weather works</h3>
-        <p>
-          Make a model showing how heat and
-          Earth's rotation move air and water.
-        </p>
-
-        <details>
-          <summary>What should my model explain?</summary>
-          <ul>
-            <li>Why some parts of Earth receive more heat.</li>
-            <li>How unequal heating moves air and water.</li>
-            <li>How Earth's rotation affects movement.</li>
-            <li>How air and ocean circulation affect climate.</li>
-          </ul>
-          <p>
-            Use your model to help explain weather
-            patterns in South Carolina.
-          </p>
-        </details>
-      </article>
-
-      <article class="project-step">
-        <span class="step-number">5</span>
-        <h3>Write your forecast</h3>
-        <p>
-          Write a 2–3 minute weather report.
-          Explain what might happen and why.
-        </p>
-
-        <details>
-          <summary>What should I say?</summary>
-          <ul>
-            <li>Introduce your location and season.</li>
-            <li>Describe the conditions on your map.</li>
-            <li>Explain the science behind your prediction.</li>
-            <li>Describe a possible weather hazard.</li>
-            <li>Explain a technology that helps reduce its effects.</li>
-            <li>Include citations and a reference list.</li>
-          </ul>
-        </details>
-      </article>
-
-      <article class="project-step">
-        <span class="step-number">6</span>
-        <h3>Share and reflect</h3>
-        <p>
-          Present your forecast to the class.
-          Then think about what you learned.
-        </p>
-
-        <details>
-          <summary>What do I turn in?</summary>
-          <ul>
-            <li>Your digital weather map</li>
-            <li>Your circulation model</li>
-            <li>Your typed script and references</li>
-            <li>Your completed Inquiry Log</li>
-            <li>Your final reflection</li>
-          </ul>
-          <p>
-            You will also present your forecast
-            live to the class.
-          </p>
-        </details>
-      </article>
-
-    </div>
-
-    <div class="tip">
-      <strong>Optional bonus point (+1)</strong>
-      <br>
-      Try a professional weather-reporter voice,
-      broadcast outfit, or homemade prop.
-      You do not need to buy anything.
-    </div>
-
-  </div>
-
-</section>
-
-<!-- STRIPLING INQUIRY MODEL -->
-
-<section id="inquiry" aria-labelledby="inquiry-title">
-
-  <div class="eyebrow">How to research</div>
-
-  <h2 id="inquiry-title">From a question to a forecast</h2>
-
-  <p class="intro">
-    Research is more than finding an answer.
-    It is asking questions, checking information,
-    making connections, and sharing what you learn.
-  </p>
-
-  <div class="inquiry-grid">
-
-    <article class="inquiry-card" id="connect-copy">
-      <span class="step-number">1</span>
-      <h3>Connect</h3>
-      <p>Start with something you already know.</p>
-      <div class="prompt">
-        What kinds of weather have I experienced?
-      </div>
-      <button class="listen"
-        onclick="readSection('connect-copy')">
-        🔊 Listen
-      </button>
-    </article>
-
-    <article class="inquiry-card" id="wonder-copy">
-      <span class="step-number">2</span>
-      <h3>Wonder</h3>
-      <p>Ask a question you want to investigate.</p>
-      <div class="prompt">
-        Why do some thunderstorms become severe?
-      </div>
-      <button class="listen"
-        onclick="readSection('wonder-copy')">
-        🔊 Listen
-      </button>
-    </article>
-
-    <article class="inquiry-card" id="investigate-copy">
-      <span class="step-number">3</span>
-      <h3>Investigate</h3>
-      <p>Search for information and check your sources.</p>
-      <div class="prompt">
-        What evidence helps answer my question?
-      </div>
-      <button class="listen"
-        onclick="readSection('investigate-copy')">
-        🔊 Listen
-      </button>
-    </article>
-
-    <article class="inquiry-card" id="construct-copy">
-      <span class="step-number">4</span>
-      <h3>Construct</h3>
-      <p>Put your evidence and ideas together.</p>
-      <div class="prompt">
-        What does my evidence tell me about the weather?
-      </div>
-      <button class="listen"
-        onclick="readSection('construct-copy')">
-        🔊 Listen
-      </button>
-    </article>
-
-    <article class="inquiry-card" id="express-copy">
-      <span class="step-number">5</span>
-      <h3>Express</h3>
-      <p>Share what you learned in your forecast.</p>
-      <div class="prompt">
-        How can I explain my findings clearly?
-      </div>
-      <button class="listen"
-        onclick="readSection('express-copy')">
-        🔊 Listen
-      </button>
-    </article>
-
-    <article class="inquiry-card" id="reflect-copy">
-      <span class="step-number">6</span>
-      <h3>Reflect</h3>
-      <p>Think about your learning throughout your research.</p>
-      <div class="prompt">
-        What changed in my thinking?
-        What do I still wonder?
-      </div>
-      <button class="listen"
-        onclick="readSection('reflect-copy')">
-        🔊 Listen
-      </button>
-    </article>
-
-  </div>
-
-  <p class="intro" style="margin-top:16px;font-size:.9rem">
-    Research steps adapted from Barbara Stripling's
-    Model of Inquiry. You may return to earlier
-    steps as you learn more.
-  </p>
-
-</section>
-
-<!-- VOCABULARY -->
-
-<section class="panel"
-  id="vocabulary"
-  aria-labelledby="vocab-title">
-
-  <div class="section-heading">
-    <h2 id="vocab-title">Weather words</h2>
-
-    <button class="listen"
-      onclick="readSection('vocabDisplay')">
-      🔊 Read definition
-    </button>
-  </div>
-
-  <p class="intro">
-    Not sure what a word means?
-    Select it to see a simple explanation.
-  </p>
-
-  <div class="word-buttons"
-    id="wordButtons"
-    role="group"
-    aria-label="Choose a vocabulary word">
-  </div>
-
-  <div class="vocab-display"
-    id="vocabDisplay"
-    aria-live="polite">
-
-    <h3 id="vocabWord">Air mass</h3>
-
-    <p id="vocabDefinition">
-      A large body of air with similar
-      temperature and moisture.
+  <article class="area">
+    <span class="icon" aria-hidden="true">🌧️</span>
+    <small>Articles and research databases</small>
+    <h3>Research Rain</h3>
+    <p>
+      Find information in DISCUS, science articles,
+      and trusted educational resources.
     </p>
+    <a href="databases.html">Find information →</a>
+  </article>
 
-    <p class="vocab-example" id="vocabExample">
-      Example: Warm, moist air can move into
-      South Carolina from the Gulf of Mexico.
+  <article class="area">
+    <span class="icon" aria-hidden="true">🌪️</span>
+    <small>Videos and multimedia</small>
+    <h3>Media Tornado</h3>
+    <p>
+      Watch weather processes in action through
+      videos, animations, and interactive models.
     </p>
+    <a href="media.html">Explore media →</a>
+  </article>
 
-  </div>
+  <article class="area">
+    <span class="icon" aria-hidden="true">📡</span>
+    <small>Scientific observations</small>
+    <h3>Weather Observatory</h3>
+    <p>
+      Explore weather maps, radar, atmospheric
+      circulation, ocean currents, and real data.
+    </p>
+    <a href="data.html">Explore weather data →</a>
+  </article>
 
+  <article class="area">
+    <span class="icon" aria-hidden="true">🛰️</span>
+    <small>Research assistance</small>
+    <h3>Research Satellite Lab</h3>
+    <p>
+      Build questions, organize findings,
+      compare evidence, and connect information
+      to its source.
+    </p>
+    <a href="toolkit.html">Open research tools →</a>
+  </article>
+
+  <article class="area">
+    <span class="icon" aria-hidden="true">🚐</span>
+    <small>Field tools and community resources</small>
+    <h3>Weather Van</h3>
+    <p>
+      Discover weather instruments, recording tools,
+      local experts, and resources beyond the classroom.
+    </p>
+    <a href="field-station.html">Open the field toolkit →</a>
+  </article>
+
+</div>
 </section>
 
-<!-- SCRIPT PRACTICE -->
+<section class="welcome">
 
-<section id="practice"
-  class="panel"
-  aria-labelledby="practice-title">
+  <div class="eyebrow">Your investigation</div>
+  <h2>Where should I begin?</h2>
 
-  <div class="eyebrow">Forecast practice</div>
-
-  <h2 id="practice-title">You're on the air!</h2>
-
-  <p class="intro">
-    Practice reading your weather report.
-    Aim for 2–3 minutes, and remember to speak
-    clearly.
-  </p>
-
-  <div class="practice-grid">
+  <div class="steps">
 
     <div>
-      <label for="scriptText">Your forecast script</label>
-
-      <textarea id="scriptText"
-        placeholder="Good afternoon! Here's what you can expect across South Carolina today..."></textarea>
-
-      <p style="font-size:.85rem;color:var(--muted)">
-        Your draft is saved in this browser when
-        local storage is available. Copy it into
-        your school document before submitting.
+      <h3>01. Ask</h3>
+      <p>
+        Think of a weather question you want to answer.
+        The Research Satellite Lab can help.
       </p>
-
-      <button id="readScript">
-        🔊 Read my script
-      </button>
-
-      <button id="copyScript">
-        Copy script
-      </button>
-
-      <p id="copyStatus" role="status"></p>
-
     </div>
 
-    <div class="stats">
-
-      <div class="stat">
-        <span>Word count</span>
-        <strong id="wordCount">0</strong>
-      </div>
-
-      <div class="stat">
-        <span>Estimated time</span>
-        <strong id="estimatedTime">0:00</strong>
-      </div>
-
-      <p style="color:var(--muted);font-size:.85rem;margin-top:12px">
-        About 260–390 words may take 2–3 minutes
-        at 130 words per minute. Your actual
-        speaking speed may be different.
+    <div>
+      <h3>02. Explore</h3>
+      <p>
+        Use books, articles, videos, maps,
+        and data to investigate your question.
       </p>
+    </div>
 
-      <div class="timer" id="timerDisplay"
-        role="timer">0:00</div>
-
-      <div class="timer-buttons">
-        <button id="startTimer">Start</button>
-        <button id="pauseTimer">Pause</button>
-        <button id="resetTimer">Reset</button>
-      </div>
-
-      <p id="timerFeedback"
-        role="status"
-        style="text-align:center;margin-top:15px">
-        Ready to practice?
+    <div>
+      <h3>03. Share</h3>
+      <p>
+        Organize your evidence and prepare
+        a weather forecast that helps your
+        audience understand what may happen.
       </p>
-
     </div>
 
   </div>
-
-</section>
-
-<!-- SAVED STUDENT CHECKLIST -->
-
-<section id="progress"
-  class="panel"
-  aria-labelledby="progress-title">
-
-  <h2 id="progress-title">My progress</h2>
-
-  <p class="intro">
-    Check off each step as you finish.
-    Your progress is saved in this browser
-    when local storage is available.
-  </p>
-
-  <p id="progressText" aria-live="polite">
-    0 of 9 complete
-  </p>
-
-  <div class="progress-track"
-    role="progressbar"
-    id="progressBar"
-    aria-label="Project completion"
-    aria-valuemin="0"
-    aria-valuemax="9"
-    aria-valuenow="0">
-
-    <div class="progress-fill" id="progressFill"></div>
-
-  </div>
-
-  <div id="checklist">
-
-    <div class="check-item">
-      <input type="checkbox" id="task1">
-      <label for="task1">
-        I chose a season and weather event.
-      </label>
-    </div>
-
-    <div class="check-item">
-      <input type="checkbox" id="task2">
-      <label for="task2">
-        I wrote my research question.
-      </label>
-    </div>
-
-    <div class="check-item">
-      <input type="checkbox" id="task3">
-      <label for="task3">
-        I checked my sources and collected evidence.
-      </label>
-    </div>
-
-    <div class="check-item">
-      <input type="checkbox" id="task4">
-      <label for="task4">
-        I created my weather map.
-      </label>
-    </div>
-
-    <div class="check-item">
-      <input type="checkbox" id="task5">
-      <label for="task5">
-        I made my air and ocean circulation model.
-      </label>
-    </div>
-
-    <div class="check-item">
-      <input type="checkbox" id="task6">
-      <label for="task6">
-        I finished my script and references.
-      </label>
-    </div>
-
-    <div class="check-item">
-      <input type="checkbox" id="task7">
-      <label for="task7">
-        I practiced and presented my forecast.
-      </label>
-    </div>
-
-    <div class="check-item">
-      <input type="checkbox" id="task8">
-      <label for="task8">
-        I completed my final reflection.
-      </label>
-    </div>
-
-    <div class="check-item">
-      <input type="checkbox" id="task9">
-      <label for="task9">
-        I submitted my project and Inquiry Log.
-      </label>
-    </div>
-
-  </div>
-
-  <button id="resetProgress" style="margin-top:20px">
-    Reset checklist
-  </button>
 
 </section>
 
 <footer>
-  <p>
-    <strong>The Atmospheric Engine:
-    Air Masses and Wild Weather</strong>
-  </p>
-
-  <p>
-    Sixth-grade Earth and Space Science
-    · Collaborative Unit Plan
-  </p>
-
-  <p>
-    Designed by Riley Sellers, MLIS candidate,
-    University of South Carolina.
-  </p>
-
-  <p>
-    An independently developed educational
-    resource designed for classroom use.
-    Not an official school, SC ETV,
-    or weather agency website.
-  </p>
-
-  <p>
-    No student account is required.
-    Drafts, preferences, and checklist progress
-    are stored locally in your browser when
-    supported. Weather and linked resources
-    use external services.
-  </p>
-
+  <p><strong>The Atmospheric Engine: Air Masses and Wild Weather</strong></p>
+  <p>Designed by Riley Sellers, MLIS candidate, University of South Carolina.</p>
+  <p>Independent educational resource. Not an official school website.</p>
 </footer>
 
 </main>
 
 <script>
-"use strict";
+const $=id=>document.getElementById(id);
 
-/* Safe browser storage */
+function get(key,fallback){
+  try{return localStorage.getItem(key)??fallback}
+  catch{return fallback}
+}
 
-function save(key, value) {
-  try {
-    localStorage.setItem(key, value);
-  } catch (error) {
-    console.warn("Browser storage unavailable.");
+function set(key,value){
+  try{localStorage.setItem(key,value)}catch{}
+}
+
+let size=Number(get("weatherFontSize",100))||100;
+
+function font(value){
+  size=Math.max(90,Math.min(150,value));
+  document.documentElement.style.fontSize=size+"%";
+  set("weatherFontSize",size);
+}
+
+font(size);
+$("smaller").onclick=()=>font(size-10);
+$("normal").onclick=()=>font(100);
+$("larger").onclick=()=>font(size+10);
+
+function toggle(id,cls,key,on){
+  document.body.classList.toggle(cls,on);
+  $(id).setAttribute("aria-pressed",String(on));
+  set(key,on);
+  if(id==="motion"){
+    document.documentElement.classList.toggle("no-motion",on);
+    $(id).textContent=on?"Resume motion":"Pause motion";
   }
 }
 
-function load(key, fallback = null) {
-  try {
-    return localStorage.getItem(key) ?? fallback;
-  } catch (error) {
-    return fallback;
-  }
-}
-
-/* Accessibility preferences */
-
-let fontSize = Number(load("weatherFontSize", 100));
-
-if (!Number.isFinite(fontSize)) {
-  fontSize = 100;
-}
-
-function setFontSize(size) {
-  fontSize = Math.max(90, Math.min(150, size));
-  document.documentElement.style.fontSize =
-    fontSize + "%";
-  save("weatherFontSize", fontSize);
-}
-
-setFontSize(fontSize);
-
-document.getElementById("smaller").onclick =
-  () => setFontSize(fontSize - 10);
-
-document.getElementById("normal").onclick =
-  () => setFontSize(100);
-
-document.getElementById("larger").onclick =
-  () => setFontSize(fontSize + 10);
-
-const contrastButton =
-  document.getElementById("contrast");
-
-function setContrast(active) {
-  document.body.classList.toggle(
-    "high-contrast", active
+[
+  ["contrast","high-contrast","weatherContrast"],
+  ["motion","no-motion","weatherMotion"],
+  ["simple","simple","weatherSimple"]
+].forEach(([id,cls,key])=>{
+  toggle(id,cls,key,
+    get(key,"false")==="true"||
+    (id==="motion"&&matchMedia("(prefers-reduced-motion: reduce)").matches)
   );
-  contrastButton.setAttribute(
-    "aria-pressed", String(active)
-  );
-  save("weatherContrast", active);
-}
+  $(id).onclick=()=>toggle(id,cls,key,!document.body.classList.contains(cls));
+});
 
-setContrast(
-  load("weatherContrast") === "true"
-);
+let utterance;
 
-contrastButton.onclick = () => {
-  setContrast(
-    !document.body.classList.contains("high-contrast")
-  );
-};
-
-const motionButton =
-  document.getElementById("motion");
-
-function setMotion(paused) {
-  document.body.classList.toggle(
-    "no-motion", paused
-  );
-
-  document.documentElement.classList.toggle(
-    "no-motion", paused
-  );
-
-  motionButton.setAttribute(
-    "aria-pressed", String(paused)
-  );
-
-  motionButton.textContent =
-    paused ? "Resume motion" : "Pause motion";
-
-  save("weatherMotion", paused);
-}
-
-const reducedMotion =
-  window.matchMedia("(prefers-reduced-motion: reduce)");
-
-setMotion(
-  load("weatherMotion") === "true" ||
-  reducedMotion.matches
-);
-
-motionButton.onclick = () => {
-  setMotion(
-    !document.body.classList.contains("no-motion")
-  );
-};
-
-/* Read aloud */
-
-function speak(text) {
-  if (!("speechSynthesis" in window)) {
+$("listen").onclick=()=>{
+  if(!("speechSynthesis" in window)){
     alert("Read aloud is unavailable in this browser.");
     return;
   }
-
-  if (!text.trim()) return;
-
-  window.speechSynthesis.cancel();
-
-  const speech = new SpeechSynthesisUtterance(text);
-  speech.lang = "en-US";
-  speech.rate = 0.9;
-
-  window.speechSynthesis.speak(speech);
-}
-
-function readSection(id) {
-  const source = document.getElementById(id);
-  if (!source) return;
-
-  const copy = source.cloneNode(true);
-
-  copy.querySelectorAll("button, svg, [aria-hidden='true']")
-    .forEach(element => element.remove());
-
-  const holder = document.createElement("div");
-
-  holder.style.position = "fixed";
-  holder.style.left = "-10000px";
-  holder.setAttribute("aria-hidden", "true");
-  holder.appendChild(copy);
-
-  document.body.appendChild(holder);
-  const text = holder.innerText;
-  holder.remove();
-
-  speak(text);
-}
-
-document.getElementById("stopSpeech").onclick = () => {
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
-};
-
-window.addEventListener("pagehide", () => {
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
-});
-
-/* Local weather data */
-
-function describeWeather(code) {
-  if (code === 0)
-    return ["Clear skies", "☀️"];
-
-  if (code === 1 || code === 2)
-    return ["Partly cloudy", "🌤️"];
-
-  if (code === 3)
-    return ["Cloudy", "☁️"];
-
-  if (code === 45 || code === 48)
-    return ["Foggy", "🌫️"];
-
-  if ([51,53,55,56,57].includes(code))
-    return ["Drizzle", "🌦️"];
-
-  if ([61,63,65,66,67,80,81,82].includes(code))
-    return ["Rain", "🌧️"];
-
-  if ([71,73,75,77,85,86].includes(code))
-    return ["Snow", "❄️"];
-
-  if ([95,96,99].includes(code))
-    return ["Thunderstorms", "⛈️"];
-
-  return ["Weather conditions available", "🌎"];
-}
-
-async function updateWeather() {
-
-  const status =
-    document.getElementById("weatherStatus");
-
-  const refresh =
-    document.getElementById("refreshWeather");
-
-  status.textContent = "Updating weather...";
-  refresh.disabled = true;
-
-  try {
-
-    const url =
-      "https://api.open-meteo.com/v1/forecast" +
-      "?latitude=33.94&longitude=-81.23" +
-      "&current=temperature_2m,relative_humidity_2m," +
-      "surface_pressure,wind_speed_10m,weather_code" +
-      "&temperature_unit=fahrenheit" +
-      "&wind_speed_unit=mph" +
-      "&timezone=America%2FNew_York";
-
-    const response = await fetch(url);
-
-    if (!response.ok) {
-      throw new Error("Weather unavailable");
-    }
-
-    const data = await response.json();
-    const weather = data.current;
-
-    if (!weather) {
-      throw new Error("No current weather data");
-    }
-
-    const [condition, icon] =
-      describeWeather(weather.weather_code);
-
-    document.getElementById("temperature").textContent =
-      Math.round(weather.temperature_2m) + "°F";
-
-    document.getElementById("humidity").textContent =
-      Math.round(weather.relative_humidity_2m) + "%";
-
-    document.getElementById("pressure").textContent =
-      (weather.surface_pressure * 0.02953).toFixed(2)
-      + " inHg";
-
-    document.getElementById("wind").textContent =
-      Math.round(weather.wind_speed_10m) + " mph";
-
-    document.getElementById("condition").textContent =
-      condition;
-
-    document.getElementById("weatherIcon").textContent =
-      icon;
-
-    const dataTime =
-      String(weather.time || "").replace("T", " ");
-
-    status.textContent =
-      "Weather data: " + dataTime + " Eastern time";
-
-  } catch (error) {
-
-    document.getElementById("temperature").textContent =
-      "--°F";
-
-    document.getElementById("humidity").textContent =
-      "--%";
-
-    document.getElementById("pressure").textContent =
-      "-- inHg";
-
-    document.getElementById("wind").textContent =
-      "-- mph";
-
-    document.getElementById("condition").textContent =
-      "Weather unavailable";
-
-    document.getElementById("weatherIcon").textContent =
-      "☁️";
-
-    status.textContent =
-      "Weather could not load. Try refreshing.";
-
-  } finally {
-    refresh.disabled = false;
-  }
-}
-
-document.getElementById("refreshWeather").onclick =
-  updateWeather;
-
-updateWeather();
-setInterval(updateWeather, 300000);
-
-/* Interactive vocabulary */
-
-const vocabulary = [
-  {
-    word: "Air mass",
-    definition:
-      "A large body of air with similar temperature and moisture.",
-    example:
-      "Warm, moist air can move into South Carolina from the Gulf of Mexico."
-  },
-  {
-    word: "Cold front",
-    definition:
-      "The boundary where a colder air mass moves into warmer air.",
-    example:
-      "A cold front may bring thunderstorms followed by cooler weather."
-  },
-  {
-    word: "Warm front",
-    definition:
-      "The boundary where warmer air moves into an area of cooler air.",
-    example:
-      "A warm front may bring clouds, steady rain, and warmer temperatures."
-  },
-  {
-    word: "Air pressure",
-    definition:
-      "The force of the air pressing on a surface.",
-    example:
-      "Low-pressure systems are often connected with clouds and precipitation."
-  },
-  {
-    word: "Humidity",
-    definition:
-      "A measure of water vapor in the air.",
-    example:
-      "A humid summer day may feel uncomfortable because sweat evaporates more slowly."
-  },
-  {
-    word: "Convection",
-    definition:
-      "Heat transfer caused by the movement of liquids or gases.",
-    example:
-      "Warm air can rise as cooler, denser air sinks."
-  },
-  {
-    word: "Circulation",
-    definition:
-      "The movement of air or water in large patterns.",
-    example:
-      "Ocean currents help move heat from warmer areas to cooler areas."
-  },
-  {
-    word: "Climate",
-    definition:
-      "The usual weather patterns of a place over a long period of time.",
-    example:
-      "South Carolina generally has hot summers and mild winters."
-  },
-  {
-    word: "Forecast",
-    definition:
-      "A prediction of future weather based on scientific information.",
-    example:
-      "A meteorologist uses weather data to predict whether storms may develop."
-  },
-  {
-    word: "Evidence",
-    definition:
-      "Information that helps support or explain an idea.",
-    example:
-      "A weather map showing an approaching cold front can support a forecast."
-  },
-  {
-    word: "Credible",
-    definition:
-      "Trustworthy and supported by reliable information.",
-    example:
-      "Check who created a weather report and what data supports it."
-  },
-  {
-    word: "Corroborate",
-    definition:
-      "Check information against another independent source.",
-    example:
-      "Compare a weather report with information from the National Weather Service."
-  }
-];
-
-const wordButtons =
-  document.getElementById("wordButtons");
-
-function showWord(index) {
-
-  const item = vocabulary[index];
-
-  document.getElementById("vocabWord").textContent =
-    item.word;
-
-  document.getElementById("vocabDefinition").textContent =
-    item.definition;
-
-  document.getElementById("vocabExample").textContent =
-    "Example: " + item.example;
-
-  wordButtons.querySelectorAll("button")
-    .forEach((button, i) => {
-      button.setAttribute(
-        "aria-pressed", String(i === index)
-      );
-    });
-}
-
-vocabulary.forEach((item, index) => {
-
-  const button = document.createElement("button");
-
-  button.type = "button";
-  button.textContent = item.word;
-  button.setAttribute("aria-pressed", "false");
-
-  button.onclick = () => showWord(index);
-
-  wordButtons.appendChild(button);
-
-});
-
-showWord(0);
-
-/* Forecast script */
-
-const scriptText =
-  document.getElementById("scriptText");
-
-scriptText.value =
-  load("weatherScript", "");
-
-function formatTime(seconds) {
-  return Math.floor(seconds / 60)
-    + ":" + String(seconds % 60).padStart(2, "0");
-}
-
-function updateScript() {
-
-  const text = scriptText.value.trim();
-
-  const words = text
-    ? text.split(/\s+/).length
-    : 0;
-
-  document.getElementById("wordCount").textContent =
-    words;
-
-  document.getElementById("estimatedTime").textContent =
-    formatTime(Math.round(words / 130 * 60));
-
-  save("weatherScript", scriptText.value);
-}
-
-scriptText.addEventListener("input", updateScript);
-
-updateScript();
-
-document.getElementById("readScript").onclick = () => {
-  if (!scriptText.value.trim()) {
-    document.getElementById("copyStatus").textContent =
-      "Write or paste your script first.";
-    return;
-  }
-
-  speak(scriptText.value);
-};
-
-document.getElementById("copyScript").onclick =
-  async () => {
-
-    const status =
-      document.getElementById("copyStatus");
-
-    try {
-
-      await navigator.clipboard.writeText(
-        scriptText.value
-      );
-
-      status.textContent = "Script copied.";
-
-    } catch (error) {
-
-      scriptText.focus();
-      scriptText.select();
-
-      status.textContent =
-        "Script selected. Use Ctrl+C or Command+C to copy.";
-    }
-};
-
-/* Practice stopwatch */
-
-let elapsed = 0;
-let timerStart = null;
-let timerInterval = null;
-
-function renderTimer() {
-
-  const current = elapsed +
-    (timerStart === null
-      ? 0
-      : Date.now() - timerStart);
-
-  const seconds = Math.floor(current / 1000);
-
-  document.getElementById("timerDisplay").textContent =
-    formatTime(seconds);
-
-  const feedback =
-    document.getElementById("timerFeedback");
-
-  const message = seconds < 120
-    ? "Keep practicing. Aim for 2–3 minutes."
-    : seconds <= 180
-    ? "You're within the target time!"
-    : "Over 3 minutes. Try shortening your report.";
-
-  if (feedback.textContent !== message) {
-    feedback.textContent = message;
-  }
-}
-
-document.getElementById("startTimer").onclick = () => {
-
-  if (timerStart !== null) return;
-
-  timerStart = Date.now();
-
-  timerInterval = setInterval(renderTimer, 250);
-
-  renderTimer();
-};
-
-document.getElementById("pauseTimer").onclick = () => {
-
-  if (timerStart === null) return;
-
-  elapsed += Date.now() - timerStart;
-  timerStart = null;
-
-  clearInterval(timerInterval);
-
-  renderTimer();
-};
-
-document.getElementById("resetTimer").onclick = () => {
-
-  clearInterval(timerInterval);
-
-  elapsed = 0;
-  timerStart = null;
-
-  document.getElementById("timerDisplay").textContent =
-    "0:00";
-
-  document.getElementById("timerFeedback").textContent =
-    "Ready to practice?";
-};
-
-/* Saved progress checklist */
-
-const tasks = Array.from(
-  document.querySelectorAll("#checklist input")
-);
-
-tasks.forEach(task => {
-
-  task.checked =
-    load("weatherProgress_" + task.id) === "true";
-
-  task.addEventListener("change", () => {
-
-    save(
-      "weatherProgress_" + task.id,
-      task.checked
-    );
-
-    updateProgress();
-
-  });
-});
-
-function updateProgress() {
-
-  const completed =
-    tasks.filter(task => task.checked).length;
-
-  document.getElementById("progressText").textContent =
-    completed + " of " + tasks.length + " complete";
-
-  document.getElementById("progressFill").style.width =
-    completed / tasks.length * 100 + "%";
-
-  document.getElementById("progressBar").setAttribute(
-    "aria-valuenow", String(completed)
+  speechSynthesis.cancel();
+  utterance=new SpeechSynthesisUtterance(
+    "Welcome to The Atmospheric Engine. "+
+    "Explore the Ocean of Books to find readings. "+
+    "Visit Research Rain for databases and articles. "+
+    "Watch videos in the Media Tornado. "+
+    "Explore weather data at the Weather Observatory. "+
+    "Organize your research in the Research Satellite Lab. "+
+    "Find instruments and community resources in the Weather Van."
   );
-}
-
-document.getElementById("resetProgress").onclick = () => {
-
-  if (!confirm("Clear your project checklist?")) return;
-
-  tasks.forEach(task => {
-
-    task.checked = false;
-
-    save("weatherProgress_" + task.id, false);
-
-  });
-
-  updateProgress();
-
+  utterance.rate=.9;
+  speechSynthesis.speak(utterance);
 };
 
-updateProgress();
-
+$("stop").onclick=()=>{
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+};
 </script>
 
 </body>
