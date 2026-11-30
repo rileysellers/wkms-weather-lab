@@ -5,424 +5,4404 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Media Tornado | The Atmospheric Engine</title>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+
 <style>
+
 :root{
-  --bg:#101a30;--panel:#1c2c47;--text:#f4f6ff;
-  --muted:#c9d5e9;--accent:#c7c2ff;--gold:#ffda85;--border:#506080
+  --bg:#101a30;
+  --panel:#1c2c47;
+  --text:#f4f6ff;
+  --muted:#c9d5e9;
+  --accent:#cec8ff;
+  --gold:#ffda85;
+  --border:#596b89;
 }
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Atkinson Hyperlegible",Arial,sans-serif;line-height:1.6}
-h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2}
+
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Atkinson Hyperlegible",Arial,sans-serif;
+  line-height:1.6;
+}
+
+h1,h2,h3,h4{
+  font-family:"Space Grotesk",Arial,sans-serif;
+  line-height:1.2;
+}
+
 a{color:var(--accent)}
-button,input,select{font:inherit}
-button{cursor:pointer;min-height:44px;padding:10px 14px;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:9px;font-weight:700}
-button:hover{border-color:var(--accent)}
-button[aria-pressed=true]{background:var(--accent);color:#101a30}
-:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+
+button,input,select,textarea{font:inherit}
+
+button{
+  cursor:pointer;
+  min-height:44px;
+  padding:10px 14px;
+  background:var(--panel);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:9px;
+  font-weight:700;
+}
+
+button:hover{
+  border-color:var(--accent);
+}
+
+button[aria-pressed="true"]{
+  background:var(--accent);
+  color:#101a30;
+}
+
+:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:4px;
+}
+
 [hidden]{display:none!important}
-.skip{position:fixed;top:-100px;left:12px;z-index:100;background:var(--gold);color:#000;padding:12px}
+
+.skip{
+  position:fixed;
+  top:-100px;
+  left:12px;
+  z-index:100;
+  background:var(--gold);
+  color:#000;
+  padding:12px;
+}
+
 .skip:focus{top:10px}
-header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--border);padding:14px max(16px,calc((100vw - 1200px)/2))}
-header a{font-weight:700;text-decoration:none}
-.controls,.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.controls button{font-size:.82rem}
-main{width:min(1200px,100% - 32px);margin:auto}
-section{margin:35px 0}
-.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:2px;font-size:.78rem;font-weight:700}
-h1{font-size:clamp(3rem,8vw,5.8rem);margin:12px 0;letter-spacing:-2px}
-h1 span{color:var(--accent)}
-.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:25px}
-.hero p,.intro{color:var(--muted)}
-.primary,.secondary{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:11px 16px;border-radius:8px;text-decoration:none;font-weight:700}
-.primary{background:var(--accent);color:#101a30}
-.secondary{border:1px solid var(--border);color:var(--text)}
-.scene{position:relative;min-height:340px;border:1px solid var(--border);border-radius:20px;background:radial-gradient(ellipse at 50% 30%,#354966,#131e34);overflow:hidden;display:grid;place-items:center}
-.scene svg{width:min(100%,390px)}
-.vortex{stroke-dasharray:85 15;animation:spin 7s linear infinite}
-.vortex:nth-child(even){animation-duration:5s}
-@keyframes spin{to{stroke-dashoffset:-200}}
-.film{animation:float 4s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-8px)}}
-.scene-label{position:absolute;bottom:13px;left:0;right:0;text-align:center;font-size:.8rem;color:var(--muted)}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:clamp(16px,4vw,26px)}
-.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
-label{display:block;font-weight:700;margin-bottom:6px}
-input,select{width:100%;min-height:46px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:12px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.media-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.thumbnail{position:relative;min-height:145px;background:linear-gradient(135deg,#354b6e,#16243d);display:grid;place-items:center;font-size:3.4rem;border:0;border-radius:0}
-.thumbnail::before,.thumbnail::after{content:"";position:absolute;left:0;right:0;height:13px;background:repeating-linear-gradient(90deg,transparent 0 12px,#9aaed850 12px 22px,transparent 22px 30px)}
-.thumbnail::before{top:5px}
-.thumbnail::after{bottom:5px}
-.card-body{padding:18px;display:flex;flex-direction:column;flex:1}
-.card-body h3{font-size:1.2rem;margin:9px 0}
-.card-body p{color:var(--muted);font-size:.92rem}
-.card-body .actions{margin-top:auto}
-.small{font-size:.85rem;color:var(--muted)}
-.tag{display:inline-block;border:1px solid var(--border);border-radius:5px;padding:4px 7px;font-size:.75rem;margin:3px 2px}
-dialog{background:var(--panel);color:var(--text);border:1px solid var(--accent);border-radius:16px;padding:24px;width:min(700px,calc(100% - 24px));max-height:90vh;overflow:auto}
-dialog::backdrop{background:#000b}
-.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.tip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.tip-grid article{padding:18px;background:var(--panel);border:1px solid var(--border);border-radius:12px}
-.tip-grid h3{margin-top:0}
-footer{border-top:1px solid var(--border);padding:25px 0;font-size:.85rem;color:var(--muted)}
-body.high-contrast{--bg:#000;--panel:#111;--text:#fff;--muted:#fff;--accent:#ffff66;--gold:#ffff66;--border:#fff}
-body.simple .scene,body.high-contrast .scene{display:none}
-body.simple .hero,body.high-contrast .hero{grid-template-columns:1fr}
-body.no-motion *,body.simple *{animation:none!important;transition:none!important}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-width:850px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.grid,.filters,.tip-grid{grid-template-columns:1fr}}
+
+/* ======================================
+   HEADER
+   ====================================== */
+
+header{
+  position:relative;
+  z-index:10;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  background:#121e34;
+  padding:14px max(16px,calc((100vw - 1240px)/2));
+}
+
+header a{
+  font-weight:700;
+  text-decoration:none;
+}
+
+.controls,.actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+.controls button{
+  font-size:.82rem;
+}
+
+/* ======================================
+   STORM ENVIRONMENT
+   ====================================== */
+
+.storm-world{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    linear-gradient(
+      to bottom,
+      #394760 0%,
+      #293b56 12%,
+      #1b2d47 30%,
+      #142239 55%,
+      #101a30 80%,
+      #0b1426 100%
+    );
+}
+
+.storm-background{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+/* Large tornado behind the content */
+
+.background-funnel{
+  position:absolute;
+  width:clamp(700px,95vw,1400px);
+  height:115vh;
+  right:-20vw;
+  top:-8vh;
+  opacity:.18;
+  animation:funnelSway 20s ease-in-out infinite;
+}
+
+.background-funnel svg{
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+
+@keyframes funnelSway{
+
+  0%,100%{
+    transform:translateX(0) rotate(-3deg);
+  }
+
+  50%{
+    transform:translateX(-5vw) rotate(3deg);
+  }
+}
+
+.wind-band{
+  fill:none;
+  stroke-linecap:round;
+  stroke-dasharray:170 60 70 40;
+  animation:windRotate 12s linear infinite;
+}
+
+.wind-band:nth-child(3n){
+  animation-duration:17s;
+  animation-direction:reverse;
+}
+
+.wind-band:nth-child(2n){
+  animation-duration:10s;
+}
+
+@keyframes windRotate{
+  to{stroke-dashoffset:-340}
+}
+
+/* Soft moving storm clouds */
+
+.storm-cloud{
+  position:absolute;
+  top:0;
+  width:650px;
+  height:170px;
+  border-radius:50%;
+  background:#97aac326;
+  filter:blur(45px);
+  animation:cloudDrift 32s ease-in-out infinite;
+}
+
+.storm-cloud.one{
+  top:4%;
+  left:-12%;
+}
+
+.storm-cloud.two{
+  top:20%;
+  right:-15%;
+  animation-delay:-12s;
+}
+
+.storm-cloud.three{
+  top:50%;
+  left:-25%;
+  animation-delay:-22s;
+  opacity:.5;
+}
+
+@keyframes cloudDrift{
+  50%{
+    transform:translateX(120px);
+  }
+}
+
+/* Gentle curved wind trails */
+
+.wind-trail{
+  position:absolute;
+  width:190px;
+  height:30px;
+  border-top:1px solid #d5e3ff2b;
+  border-radius:50%;
+  left:-220px;
+  animation:windTravel 15s linear infinite;
+}
+
+@keyframes windTravel{
+
+  0%{
+    transform:translateX(0) rotate(-8deg);
+    opacity:0;
+  }
+
+  20%{
+    opacity:1;
+  }
+
+  80%{
+    opacity:.6;
+  }
+
+  100%{
+    transform:translateX(calc(100vw + 450px))
+      rotate(8deg);
+    opacity:0;
+  }
+}
+
+main{
+  position:relative;
+  z-index:2;
+  width:min(1240px,100% - 36px);
+  margin:auto;
+  padding-bottom:35px;
+}
+
+section{
+  margin:38px 0;
+}
+
+/* ======================================
+   HERO
+   ====================================== */
+
+.hero{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:30px;
+  padding:25px 0;
+}
+
+.eyebrow{
+  color:var(--accent);
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:.78rem;
+  font-weight:700;
+}
+
+h1{
+  font-size:clamp(3rem,8vw,5.8rem);
+  margin:12px 0 20px;
+  letter-spacing:-2px;
+}
+
+h1 span{
+  color:var(--accent);
+}
+
+h2{
+  font-size:clamp(1.5rem,3.5vw,2.2rem);
+}
+
+.hero p,.intro{
+  color:var(--muted);
+}
+
+.hero p{
+  max-width:65ch;
+}
+
+.primary,.secondary{
+  display:inline-flex;
+  min-height:44px;
+  align-items:center;
+  justify-content:center;
+  padding:11px 16px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:700;
+}
+
+.primary{
+  background:var(--accent);
+  color:#101a30;
+}
+
+.secondary{
+  border:1px solid var(--border);
+  color:var(--text);
+  background:#17273e;
+}
+
+/* ======================================
+   HERO TORNADO
+   ====================================== */
+
+.scene{
+  position:relative;
+  min-height:370px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+
+.scene svg{
+  display:block;
+  width:min(100%,470px);
+}
+
+.vortex{
+  fill:none;
+  stroke-linecap:round;
+  stroke-dasharray:130 30 45 20;
+  animation:spin 8s linear infinite;
+}
+
+.vortex:nth-child(even){
+  animation-duration:12s;
+  animation-direction:reverse;
+}
+
+@keyframes spin{
+  to{stroke-dashoffset:-450}
+}
+
+.funnel-shape{
+  animation:smallSway 12s ease-in-out infinite;
+  transform-origin:50% 15%;
+}
+
+@keyframes smallSway{
+  50%{transform:rotate(3deg)}
+}
+
+.film{
+  animation:filmFloat 6s ease-in-out infinite;
+}
+
+.film.second{animation-delay:-2s}
+.film.third{animation-delay:-4s}
+
+@keyframes filmFloat{
+  50%{transform:translateY(-12px) rotate(3deg)}
+}
+
+.scene-label{
+  position:absolute;
+  bottom:10px;
+  left:0;
+  right:0;
+  text-align:center;
+  font-size:.78rem;
+  color:var(--muted);
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+/* ======================================
+   SECTION DIVIDERS
+   ====================================== */
+
+.wind-divider{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:45px 0 22px;
+  color:var(--accent);
+  font-size:.76rem;
+  letter-spacing:2px;
+  font-weight:700;
+  text-transform:uppercase;
+}
+
+.wind-divider::before,
+.wind-divider::after{
+  content:"";
+  flex:1;
+  height:15px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='15' viewBox='0 0 150 15'%3E%3Cpath d='M0 7 Q35 0 70 7 T150 7 M20 12 Q55 5 90 12' fill='none' stroke='%23cec8ff' stroke-opacity='.35' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x center;
+}
+
+/* ======================================
+   QUICK DIRECTORY
+   ====================================== */
+
+.quick-nav{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  margin:20px 0;
+}
+
+.quick-nav a{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  min-height:125px;
+  padding:18px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:700;
+}
+
+.quick-nav a:hover{
+  border-color:var(--accent);
+}
+
+.quick-nav span{
+  font-size:1.8rem;
+  margin-bottom:8px;
+}
+
+.quick-nav small{
+  color:var(--muted);
+  font-weight:400;
+  margin-top:5px;
+}
+
+/* ======================================
+   COMMON PANELS
+   ====================================== */
+
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:clamp(16px,4vw,28px);
+}
+
+.small{
+  font-size:.85rem;
+  color:var(--muted);
+}
+
+.tip{
+  padding:15px 18px;
+  background:var(--bg);
+  border-left:4px solid var(--gold);
+  border-radius:7px;
+  margin:18px 0;
+}
+
+.tip strong{
+  color:var(--gold);
+}
+
+.tip p:last-child{
+  margin-bottom:0;
+}
+
+/* ======================================
+   WATCH LIKE A RESEARCHER
+   ====================================== */
+
+.tip-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+
+.tip-grid article{
+  padding:20px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+
+.tip-grid h3{
+  margin:8px 0;
+}
+
+.tip-grid p{
+  color:var(--muted);
+  margin-bottom:0;
+}
+
+.tip-number{
+  font-size:1.8rem;
+  font-weight:700;
+  color:var(--accent);
+  font-family:"Space Grotesk",sans-serif;
+}
+
+/* ======================================
+   SEARCH AND FILTERS
+   ====================================== */
+
+.filters{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:12px;
+  align-items:end;
+}
+
+label{
+  display:block;
+  font-weight:700;
+  margin-bottom:6px;
+}
+
+input,select,textarea{
+  width:100%;
+  min-height:46px;
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:12px;
+}
+
+textarea{
+  min-height:105px;
+  resize:vertical;
+}
+
+.field{
+  margin:16px 0;
+}
+
+.fields{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+/* ======================================
+   MEDIA CARDS
+   ====================================== */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  align-items:stretch;
+}
+
+.media-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  transition:border-color .2s;
+}
+
+.media-card:hover{
+  border-color:var(--accent);
+}
+
+.thumbnail{
+  position:relative;
+  min-height:155px;
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      #56678c,
+      transparent 80%
+    ),
+    linear-gradient(
+      135deg,
+      #304662,
+      #16243d
+    );
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  font-size:3.5rem;
+  border:0;
+  border-radius:0;
+  isolation:isolate;
+  overflow:hidden;
+}
+
+.thumbnail::before,
+.thumbnail::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  height:12px;
+  background:repeating-linear-gradient(
+    90deg,
+    transparent 0 12px,
+    #b9c9e450 12px 22px,
+    transparent 22px 30px
+  );
+}
+
+.thumbnail::before{top:6px}
+.thumbnail::after{bottom:6px}
+
+.thumbnail[data-type="Interactive"]{
+  background:radial-gradient(
+    ellipse at center,
+    #425b72,
+    #183044
+  );
+}
+
+.thumbnail[data-type="DVD"]{
+  background:radial-gradient(
+    ellipse at center,
+    #65617f,
+    #282b46
+  );
+}
+
+.play-mark{
+  position:absolute;
+  bottom:20px;
+  right:15px;
+  display:grid;
+  place-items:center;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:#101a30d9;
+  color:var(--accent);
+  border:1px solid #cec8ff80;
+  font-size:.9rem;
+}
+
+.card-body{
+  padding:19px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  min-width:0;
+}
+
+.card-body h3{
+  font-size:1.18rem;
+  line-height:1.3;
+  margin:10px 0;
+  overflow-wrap:anywhere;
+}
+
+.card-body p{
+  color:var(--muted);
+  font-size:.92rem;
+  overflow-wrap:anywhere;
+}
+
+.card-body .description{
+  flex:1;
+}
+
+.card-body .actions{
+  margin-top:auto;
+  padding-top:10px;
+}
+
+.card-body .actions button,
+.card-body .primary{
+  font-size:.82rem;
+}
+
+.tag{
+  display:inline-block;
+  border:1px solid var(--border);
+  border-radius:5px;
+  padding:4px 7px;
+  font-size:.74rem;
+  margin:3px 3px 3px 0;
+}
+
+.topic-heading{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--border);
+  margin-top:35px;
+}
+
+.topic-heading span{
+  font-size:1.7rem;
+}
+
+details{
+  margin:16px 0;
+}
+
+summary{
+  cursor:pointer;
+  color:var(--accent);
+  font-weight:700;
+}
+
+/* ======================================
+   VIEWING NOTEBOOK
+   ====================================== */
+
+.note-preview{
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:18px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.saved-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.saved-row div{
+  min-width:0;
+}
+
+.saved-row a{
+  overflow-wrap:anywhere;
+  font-weight:700;
+}
+
+.saved-row p{
+  margin:5px 0;
+}
+
+.observation{
+  padding:16px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  margin:14px 0;
+  overflow-wrap:anywhere;
+}
+
+.observation p{
+  white-space:pre-wrap;
+}
+
+/* ======================================
+   MEDIA POPUPS
+   ====================================== */
+
+dialog{
+  background:var(--panel);
+  color:var(--text);
+  border:1px solid var(--accent);
+  border-radius:16px;
+  padding:0;
+  width:min(730px,calc(100% - 24px));
+  max-height:90vh;
+  overflow:auto;
+}
+
+dialog::backdrop{
+  background:#000c;
+  backdrop-filter:blur(4px);
+}
+
+.dialog-head{
+  position:sticky;
+  top:0;
+  z-index:3;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  background:var(--panel);
+  padding:16px 20px;
+  border-bottom:1px solid var(--border);
+}
+
+.dialog-head h2{
+  font-size:1.3rem;
+  margin:0;
+  overflow-wrap:anywhere;
+}
+
+.dialog-body{
+  padding:22px;
+  overflow-wrap:anywhere;
+}
+
+.info{
+  padding:16px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  margin:14px 0;
+}
+
+.info h3{
+  margin-top:0;
+}
+
+footer{
+  border-top:1px solid var(--border);
+  padding:25px 0;
+  font-size:.85rem;
+  color:var(--muted);
+}
+
+/* ======================================
+   ACCESSIBILITY
+   ====================================== */
+
+body.high-contrast{
+  --bg:#000;
+  --panel:#111;
+  --text:#fff;
+  --muted:#fff;
+  --accent:#ffff66;
+  --gold:#ffff66;
+  --border:#fff;
+}
+
+body.high-contrast header,
+body.high-contrast .storm-world,
+body.high-contrast .secondary,
+body.high-contrast .thumbnail{
+  background:#000;
+}
+
+body.high-contrast a{
+  text-decoration:underline;
+}
+
+body.high-contrast .storm-background,
+body.simple .storm-background,
+body.high-contrast .scene,
+body.simple .scene{
+  display:none;
+}
+
+body.simple .storm-world{
+  background:var(--bg);
+}
+
+body.simple .hero,
+body.high-contrast .hero{
+  grid-template-columns:1fr;
+}
+
+body.simple .thumbnail{
+  min-height:75px;
+  font-size:2rem;
+  background:var(--bg);
+}
+
+body.simple .thumbnail::before,
+body.simple .thumbnail::after,
+body.simple .play-mark{
+  display:none;
+}
+
+body.simple .wind-divider::before,
+body.simple .wind-divider::after,
+body.high-contrast .wind-divider::before,
+body.high-contrast .wind-divider::after{
+  background:none;
+  border-top:1px solid var(--border);
+}
+
+body.no-motion *,
+body.simple *,
+body.no-motion *::before,
+body.no-motion *::after{
+  animation:none!important;
+  transition:none!important;
+  scroll-behavior:auto!important;
+}
+
+html.no-motion,
+html.simple{
+  scroll-behavior:auto;
+}
+
+@media(prefers-reduced-motion:reduce){
+
+  html{
+    scroll-behavior:auto;
+  }
+
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+}
+
+/* ======================================
+   RESPONSIVE LAYOUT
+   ====================================== */
+
+@media(max-width:900px){
+
+  .hero{
+    grid-template-columns:1fr;
+  }
+
+  .scene{
+    min-height:260px;
+    max-height:310px;
+  }
+
+  .scene svg{
+    max-height:290px;
+  }
+
+  .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .quick-nav{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .background-funnel{
+    right:-45vw;
+    opacity:.12;
+  }
+}
+
+@media(max-width:600px){
+
+  .grid,
+  .filters,
+  .tip-grid,
+  .fields{
+    grid-template-columns:1fr;
+  }
+
+  .scene{
+    max-height:270px;
+  }
+
+  .quick-nav a{
+    padding:13px;
+    min-height:115px;
+  }
+
+  .background-funnel{
+    right:-320px;
+    opacity:.09;
+  }
+
+  h1{
+    letter-spacing:-1px;
+  }
+}
+
+html.large-text .grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+@media(max-width:600px){
+
+  html.large-text .grid,
+  html.large-text .quick-nav{
+    grid-template-columns:1fr;
+  }
+}
+
 </style>
 </head>
+
 <body>
 
 <a class="skip" href="#main">Skip to content</a>
 
 <header>
-<a href="index.html">← Explore the Library</a>
-<div class="controls">
-  <button id="smaller" aria-label="Decrease text size">A−</button>
-  <button id="normal" aria-label="Reset text size">A</button>
-  <button id="larger" aria-label="Increase text size">A+</button>
-  <button id="contrast" aria-pressed="false">High contrast</button>
-  <button id="motion" aria-pressed="false">Pause motion</button>
-  <button id="simple" aria-pressed="false">Simple view</button>
-  <button id="stop">Stop audio</button>
-</div>
+
+  <a href="index.html">
+
+    ← Explore the Library
+
+  </a>
+
+  <div class="controls"
+    role="group"
+    aria-label="Accessibility settings">
+
+    <button id="smaller"
+      aria-label="Decrease text size">A−</button>
+
+    <button id="normal"
+      aria-label="Reset text size">A</button>
+
+    <button id="larger"
+      aria-label="Increase text size">A+</button>
+
+    <button id="contrast"
+      aria-pressed="false">High contrast</button>
+
+    <button id="motion"
+      aria-pressed="false">Pause motion</button>
+
+    <button id="simple"
+      aria-pressed="false">Simple view</button>
+
+    <button id="stop">Stop audio</button>
+
+  </div>
+
 </header>
+
+<div class="storm-world">
+
+<!-- =====================================
+     FULL PAGE ANIMATED STORM BACKGROUND
+     ===================================== -->
+
+<div class="storm-background"
+  id="stormBackground"
+  aria-hidden="true">
+
+  <div class="storm-cloud one"></div>
+
+  <div class="storm-cloud two"></div>
+
+  <div class="storm-cloud three"></div>
+
+  <div class="background-funnel">
+
+    <svg viewBox="0 0 1000 1000"
+      preserveAspectRatio="xMidYMid meet">
+
+      <defs>
+
+        <linearGradient id="backgroundFunnelFill"
+          x1="0" y1="0"
+          x2="1" y2="0">
+
+          <stop stop-color="#a9bdd9"
+            stop-opacity=".12"/>
+
+          <stop offset=".4"
+            stop-color="#d7e2f5"
+            stop-opacity=".65"/>
+
+          <stop offset=".65"
+            stop-color="#91a6c4"
+            stop-opacity=".5"/>
+
+          <stop offset="1"
+            stop-color="#c5d5ed"
+            stop-opacity=".08"/>
+
+        </linearGradient>
+
+        <linearGradient id="backgroundWind"
+          x2="1" y2="0">
+
+          <stop stop-color="#d6e4ff"
+            stop-opacity=".25"/>
+
+          <stop offset=".5"
+            stop-color="#d6e4ff"/>
+
+          <stop offset="1"
+            stop-color="#b4c4e0"
+            stop-opacity=".2"/>
+
+        </linearGradient>
+
+        <filter id="softWind">
+
+          <feGaussianBlur stdDeviation="5"/>
+
+        </filter>
+
+      </defs>
+
+      <!-- Broad cloud funnel -->
+
+      <path d="M65 85
+
+        Q500 -50 935 85
+
+        C850 230 770 340 660 455
+
+        C540 590 500 730 425 865
+
+        Q385 900 375 960
+
+        Q350 900 355 865
+
+        C330 710 300 625 240 490
+
+        C165 340 105 230 65 85Z"
+
+        fill="url(#backgroundFunnelFill)"
+
+        filter="url(#softWind)"/>
+
+      <!-- Rotating layers of wind -->
+
+      <g stroke="url(#backgroundWind)">
+
+        <ellipse class="wind-band"
+          cx="500" cy="95"
+          rx="435" ry="95"
+          stroke-width="22"/>
+
+        <ellipse class="wind-band"
+          cx="480" cy="170"
+          rx="385" ry="82"
+          stroke-width="25"/>
+
+        <ellipse class="wind-band"
+          cx="470" cy="245"
+          rx="345" ry="75"
+          stroke-width="22"/>
+
+        <ellipse class="wind-band"
+          cx="450" cy="315"
+          rx="300" ry="65"
+          stroke-width="21"/>
+
+        <ellipse class="wind-band"
+          cx="430" cy="390"
+          rx="250" ry="58"
+          stroke-width="21"/>
+
+        <ellipse class="wind-band"
+          cx="420" cy="455"
+          rx="205" ry="50"
+          stroke-width="20"/>
+
+        <ellipse class="wind-band"
+          cx="405" cy="520"
+          rx="165" ry="44"
+          stroke-width="18"/>
+
+        <ellipse class="wind-band"
+          cx="390" cy="585"
+          rx="130" ry="36"
+          stroke-width="16"/>
+
+        <ellipse class="wind-band"
+          cx="380" cy="645"
+          rx="105" ry="29"
+          stroke-width="15"/>
+
+        <ellipse class="wind-band"
+          cx="375" cy="705"
+          rx="79" ry="24"
+          stroke-width="12"/>
+
+        <ellipse class="wind-band"
+          cx="380" cy="760"
+          rx="60" ry="19"
+          stroke-width="10"/>
+
+        <ellipse class="wind-band"
+          cx="385" cy="815"
+          rx="45" ry="15"
+          stroke-width="9"/>
+
+        <ellipse class="wind-band"
+          cx="385" cy="865"
+          rx="30" ry="10"
+          stroke-width="8"/>
+
+        <ellipse class="wind-band"
+          cx="380" cy="910"
+          rx="17" ry="8"
+          stroke-width="7"/>
+
+      </g>
+
+    </svg>
+
+  </div>
+
+</div>
 
 <main id="main" tabindex="-1">
 
+<!-- =====================================
+     HERO
+     ===================================== -->
+
 <section class="hero">
+
   <div>
-    <div class="eyebrow">Videos · Animations · Interactive learning</div>
-    <h1>Media <span>Tornado</span></h1>
-    <p>
-      Some things make more sense when you
-      can see them moving. Watch weather
-      systems develop, explore satellite
-      imagery, and discover how scientists
-      observe the atmosphere.
-    </p>
-    <div class="actions">
-      <a class="primary" href="#media">Explore media ↓</a>
-      <button id="listenIntro">🔊 Listen</button>
+
+    <div class="eyebrow">
+
+      The Weather Learning Library
+
     </div>
+
+    <h1>Media <span>Tornado</span></h1>
+
+    <p>
+
+      Weather is always moving.
+      Sometimes the best way to understand
+      it is to watch it happen.
+
+    </p>
+
+    <p>
+
+      Follow a storm from space, watch air
+      masses collide, explore interactive
+      weather models, or see how meteorologists
+      turn information into forecasts.
+
+    </p>
+
+    <div class="actions">
+
+      <a class="primary" href="#media">
+
+        Explore media
+
+      </a>
+
+      <a class="secondary" href="#mediaNotes">
+
+        My viewing notes
+
+      </a>
+
+      <button id="listenIntro">
+
+        🔊 Listen
+
+      </button>
+
+    </div>
+
   </div>
+
+  <!-- Tornado and floating media illustrations -->
 
   <div class="scene" aria-hidden="true">
-    <svg viewBox="0 0 420 350">
+
+    <svg viewBox="0 0 480 390">
+
       <defs>
-        <linearGradient id="vortexColor" x2="1" y2="1">
-          <stop stop-color="#e2e9ff"/>
-          <stop offset="1" stop-color="#7e96ba"/>
+
+        <linearGradient id="heroFunnel"
+          x1="0" y1="0"
+          x2="1" y2="1">
+
+          <stop stop-color="#e3eaff"/>
+
+          <stop offset=".5"
+            stop-color="#91a6c5"/>
+
+          <stop offset="1"
+            stop-color="#627b9e"/>
+
         </linearGradient>
+
+        <linearGradient id="funnelBody"
+          x1="0" y1="0"
+          x2="1" y2="0">
+
+          <stop stop-color="#9caec7"
+            stop-opacity=".15"/>
+
+          <stop offset=".5"
+            stop-color="#d5e2f3"
+            stop-opacity=".55"/>
+
+          <stop offset="1"
+            stop-color="#9caec7"
+            stop-opacity=".15"/>
+
+        </linearGradient>
+
       </defs>
-      <g fill="none" stroke="url(#vortexColor)" stroke-linecap="round">
-        <ellipse class="vortex" cx="210" cy="65" rx="155" ry="29" stroke-width="18"/>
-        <ellipse class="vortex" cx="207" cy="110" rx="135" ry="27" stroke-width="16"/>
-        <ellipse class="vortex" cx="200" cy="152" rx="112" ry="23" stroke-width="15"/>
-        <ellipse class="vortex" cx="193" cy="192" rx="88" ry="20" stroke-width="13"/>
-        <ellipse class="vortex" cx="183" cy="229" rx="62" ry="15" stroke-width="11"/>
-        <ellipse class="vortex" cx="174" cy="263" rx="39" ry="12" stroke-width="9"/>
-        <ellipse class="vortex" cx="168" cy="293" rx="18" ry="8" stroke-width="7"/>
+
+      <!-- Storm cloud -->
+
+      <g fill="#8395b0" opacity=".35">
+
+        <ellipse cx="240" cy="54"
+          rx="215" ry="42"/>
+
+        <circle cx="120" cy="40" r="35"/>
+
+        <circle cx="220" cy="35" r="48"/>
+
+        <circle cx="330" cy="36" r="40"/>
+
       </g>
-      <g transform="translate(30 70) rotate(-15)">
-        <g class="film">
-          <rect width="88" height="60" rx="7" fill="#1b2c49" stroke="#d0dafa" stroke-width="3"/>
-          <path d="M35 16 V44 L59 30Z" fill="#c7c2ff"/>
+
+      <!-- Funnel -->
+
+      <g class="funnel-shape">
+
+        <path d="M58 65
+
+          Q240 0 425 65
+
+          C345 160 290 220 233 280
+
+          Q198 315 195 353
+
+          Q170 310 170 275
+
+          C145 185 85 125 58 65Z"
+
+          fill="url(#funnelBody)"/>
+
+        <g stroke="url(#heroFunnel)">
+
+          <ellipse class="vortex"
+            cx="240" cy="70"
+            rx="178" ry="33"
+            stroke-width="18"/>
+
+          <ellipse class="vortex"
+            cx="228" cy="111"
+            rx="150" ry="28"
+            stroke-width="17"/>
+
+          <ellipse class="vortex"
+            cx="220" cy="150"
+            rx="123" ry="24"
+            stroke-width="16"/>
+
+          <ellipse class="vortex"
+            cx="212" cy="190"
+            rx="100" ry="21"
+            stroke-width="14"/>
+
+          <ellipse class="vortex"
+            cx="204" cy="227"
+            rx="75" ry="18"
+            stroke-width="12"/>
+
+          <ellipse class="vortex"
+            cx="196" cy="260"
+            rx="51" ry="14"
+            stroke-width="11"/>
+
+          <ellipse class="vortex"
+            cx="192" cy="292"
+            rx="33" ry="11"
+            stroke-width="9"/>
+
+          <ellipse class="vortex"
+            cx="190" cy="322"
+            rx="17" ry="7"
+            stroke-width="7"/>
+
+          <ellipse class="vortex"
+            cx="194" cy="345"
+            rx="8" ry="5"
+            stroke-width="5"/>
+
         </g>
+
       </g>
-      <g transform="translate(300 155) rotate(15)">
+
+      <!-- Floating video frame -->
+
+      <g transform="translate(25 92) rotate(-12)">
+
         <g class="film">
-          <rect width="75" height="52" rx="7" fill="#1b2c49" stroke="#d0dafa" stroke-width="3"/>
-          <path d="M29 12 V40 L51 26Z" fill="#c7c2ff"/>
+
+          <rect width="100" height="68"
+            rx="8"
+            fill="#1b2c49"
+            stroke="#d0dafa"
+            stroke-width="3"/>
+
+          <rect x="10" y="10"
+            width="80" height="48"
+            rx="4"
+            fill="#43567d"/>
+
+          <path d="M40 20 V48 L65 34Z"
+            fill="#e4e0ff"/>
+
         </g>
+
       </g>
-      <g transform="translate(56 227) rotate(-12)">
-        <circle cx="27" cy="27" r="26" fill="#c7c2ff"/>
-        <circle cx="27" cy="27" r="8" fill="#263754"/>
-        <path d="M27 1 A26 26 0 0 1 53 27 L35 27 A8 8 0 0 0 27 19Z" fill="#e6e2ff"/>
+
+      <!-- Floating interactive display -->
+
+      <g transform="translate(350 150) rotate(13)">
+
+        <g class="film second">
+
+          <rect width="92" height="66"
+            rx="8"
+            fill="#243e58"
+            stroke="#c5d8f0"
+            stroke-width="3"/>
+
+          <circle cx="46" cy="33"
+            r="23"
+            fill="#507f9d"/>
+
+          <path d="M25 35 Q45 5 65 33
+            Q45 62 25 35Z"
+            fill="none"
+            stroke="#d5f2ec"
+            stroke-width="2"/>
+
+          <path d="M46 10 V56 M23 33 H69"
+            stroke="#d5f2ec"
+            stroke-width="1"
+            opacity=".7"/>
+
+        </g>
+
       </g>
+
+      <!-- Floating DVD -->
+
+      <g transform="translate(64 250) rotate(-14)">
+
+        <g class="film third">
+
+          <circle cx="32" cy="32"
+            r="32"
+            fill="#c7c2ff"
+            stroke="#ebe8ff"
+            stroke-width="2"/>
+
+          <circle cx="32" cy="32"
+            r="9"
+            fill="#263754"/>
+
+          <path d="M32 0 A32 32 0 0 1 64 32
+            L41 32 A9 9 0 0 0 32 23Z"
+            fill="#f0edff"/>
+
+          <path d="M32 64 A32 32 0 0 1 0 32
+            L23 32 A9 9 0 0 0 32 41Z"
+            fill="#8d90c7"/>
+
+        </g>
+
+      </g>
+
+      <!-- Wind trails -->
+
+      <g fill="none"
+        stroke="#d3dfff"
+        opacity=".3"
+        stroke-width="2"
+        stroke-linecap="round">
+
+        <path d="M22 190 Q65 175 120 192"/>
+
+        <path d="M320 95 Q395 77 465 95"/>
+
+        <path d="M280 300 Q350 275 445 290"/>
+
+        <path d="M65 340 Q110 325 150 340"/>
+
+      </g>
+
     </svg>
-    <div class="scene-label">Weather in motion</div>
+
+    <div class="scene-label">
+
+      Weather in motion
+
+    </div>
+
   </div>
+
 </section>
 
+<!-- QUICK DIRECTORY -->
+
+<nav class="quick-nav"
+  aria-label="Media collection sections">
+
+  <a href="#media"
+    data-filter-link="Video">
+
+    <span aria-hidden="true">🎬</span>
+
+    Watch
+
+    <small>Short videos and animations.</small>
+
+  </a>
+
+  <a href="#media"
+    data-filter-link="Interactive">
+
+    <span aria-hidden="true">🎮</span>
+
+    Explore
+
+    <small>Games and weather simulations.</small>
+
+  </a>
+
+  <a href="#media"
+    data-filter-link="DVD">
+
+    <span aria-hidden="true">💿</span>
+
+    Discover
+
+    <small>Science documentaries and DVDs.</small>
+
+  </a>
+
+  <a href="#mediaNotes">
+
+    <span aria-hidden="true">📝</span>
+
+    Record
+
+    <small>Save useful findings and timestamps.</small>
+
+  </a>
+
+</nav>
+
+<!-- =====================================
+     RESEARCH SKILLS
+     ===================================== -->
+
 <section class="panel">
-  <h2>Watch like a researcher</h2>
-  <div class="tip-grid">
-    <article>
-      <h3>Before</h3>
-      <p>Decide what question you want the video to help answer.</p>
-    </article>
-    <article>
-      <h3>During</h3>
-      <p>Pause, replay, and record the timestamp of useful information.</p>
-    </article>
-    <article>
-      <h3>After</h3>
-      <p>Explain what you learned and compare it with another source.</p>
-    </article>
+
+  <div class="eyebrow">
+
+    A librarian's tip
+
   </div>
+
+  <h2>Watch like a researcher</h2>
+
+  <p>
+
+    Videos can be sources of information,
+    just like books and articles.
+
+    Here's how to make the most of them.
+
+  </p>
+
+  <div class="tip-grid">
+
+    <article>
+
+      <div class="tip-number">01</div>
+
+      <h3>Before watching</h3>
+
+      <p>
+
+        Decide what you want to learn.
+        Keep your research question nearby.
+
+      </p>
+
+    </article>
+
+    <article>
+
+      <div class="tip-number">02</div>
+
+      <h3>While watching</h3>
+
+      <p>
+
+        Pause, replay, or turn on captions.
+        Write down the time of any useful information.
+
+      </p>
+
+    </article>
+
+    <article>
+
+      <div class="tip-number">03</div>
+
+      <h3>After watching</h3>
+
+      <p>
+
+        Explain what you learned in your own words.
+        Compare it with another trustworthy source.
+
+      </p>
+
+    </article>
+
+  </div>
+
+  <div class="tip">
+
+    <strong>What is a timestamp?</strong>
+
+    <p>
+
+      A timestamp tells you where information
+      appears in a video.
+
+      If something useful happens two minutes
+      and fourteen seconds into a video,
+      record it as <strong>2:14</strong>.
+
+      That makes the information easier to find again.
+
+    </p>
+
+  </div>
+
 </section>
+
+<!-- =====================================
+     MEDIA COLLECTION
+     ===================================== -->
+
+<div class="wind-divider">
+
+  Explore the storm
+
+</div>
 
 <section id="media">
-  <h2>Explore the media collection</h2>
 
-  <div class="panel filters">
-    <div>
-      <label for="search">Search media</label>
-      <input id="search" type="search" placeholder="Hurricanes, satellite, circulation...">
+  <div class="eyebrow">
+
+    Multimedia collection
+
+  </div>
+
+  <h2>Weather worth watching</h2>
+
+  <p class="intro">
+
+    Explore short animations, real satellite
+    observations, interactive activities,
+    and science documentaries.
+
+    Choose a resource that helps answer
+    your research question.
+
+  </p>
+
+  <div class="panel">
+
+    <div class="filters">
+
+      <div>
+
+        <label for="search">
+
+          Search media
+
+        </label>
+
+        <input id="search"
+          type="search"
+          placeholder="Fronts, tornadoes, oceans...">
+
+      </div>
+
+      <div>
+
+        <label for="type">
+
+          Format
+
+        </label>
+
+        <select id="type">
+
+          <option value="All">All formats</option>
+
+          <option value="Video">Videos and animations</option>
+
+          <option value="Interactive">Interactive activities</option>
+
+          <option value="DVD">DVDs</option>
+
+          <option value="Streaming library">Streaming collections</option>
+
+        </select>
+
+      </div>
+
+      <div>
+
+        <label for="topic">
+
+          Subject
+
+        </label>
+
+        <select id="topic">
+
+          <option value="All">All subjects</option>
+
+          <option>Weather basics</option>
+
+          <option>Severe weather</option>
+
+          <option>Oceans and climate</option>
+
+          <option>Weather technology</option>
+
+          <option>Multiple topics</option>
+
+        </select>
+
+      </div>
+
     </div>
-    <div>
-      <label for="type">Format</label>
-      <select id="type">
-        <option value="All">All formats</option>
-        <option>DVD</option>
-        <option>Video collection</option>
-        <option>Interactive</option>
-        <option>Streaming library</option>
-      </select>
-    </div>
-    <div>
-      <label for="access">Access</label>
+
+    <div class="field">
+
+      <label for="access">
+
+        How can I access it?
+
+      </label>
+
       <select id="access">
+
         <option value="All">Any access</option>
+
         <option>Public website</option>
+
         <option>Library borrowing</option>
+
         <option>School access</option>
+
       </select>
+
     </div>
+
+    <p id="count"
+      class="small"
+      role="status"></p>
+
+    <button id="resetFilters">
+
+      Clear filters
+
+    </button>
+
   </div>
 
-  <p id="count" class="small" role="status"></p>
-  <div id="mediaGrid" class="grid"></div>
+  <div id="mediaGroups"></div>
+
 </section>
 
+<!-- =====================================
+     ACCESSIBILITY AND LEARNING CHOICES
+     ===================================== -->
+
 <section class="panel">
-  <h2>Choose the way you learn best</h2>
-  <p>
-    Look for closed captions, transcripts, playback
-    speed controls, and written explanations.
-    Accessibility features vary between individual
-    videos and media platforms.
+
+  <div class="eyebrow">
+
+    Make media work for you
+
+  </div>
+
+  <h2>Choose how you learn</h2>
+
+  <div class="tip-grid">
+
+    <article>
+
+      <h3>💬 Read along</h3>
+
+      <p>
+
+        Look for closed captions or a transcript.
+        Reading while listening may help you
+        understand unfamiliar science words.
+
+      </p>
+
+    </article>
+
+    <article>
+
+      <h3>⏸️ Take your time</h3>
+
+      <p>
+
+        Pause, replay, or adjust the playback
+        speed when those controls are available.
+
+      </p>
+
+    </article>
+
+    <article>
+
+      <h3>📖 Try another format</h3>
+
+      <p>
+
+        If a video or game is difficult to use,
+        explore a written explanation of the
+        same weather concept.
+
+      </p>
+
+    </article>
+
+  </div>
+
+  <p class="small">
+
+    Accessibility features vary across
+    individual resources and platforms.
+    The Listen buttons on this page read our
+    resource descriptions, not the external
+    videos or their transcripts.
+
   </p>
-  <p>
-    If a video is difficult to access, use the
-    written science readings in Research Rain
-    to explore the same topic.
-  </p>
+
   <div class="actions">
-    <a class="secondary" href="databases.html">Read science articles</a>
-    <a class="secondary" href="toolkit.html">Organize media notes</a>
+
+    <a class="secondary" href="databases.html">
+
+      Read science articles
+
+    </a>
+
+    <a class="secondary" href="library.html">
+
+      Find books
+
+    </a>
+
+    <a class="secondary" href="data.html">
+
+      Explore weather models
+
+    </a>
+
   </div>
+
 </section>
 
-<section class="panel">
+<!-- =====================================
+     MEDIA NOTEBOOK
+     ===================================== -->
+
+<div class="wind-divider">
+
+  Catch useful information
+
+</div>
+
+<section class="panel" id="mediaNotes">
+
+  <div class="eyebrow">
+
+    Viewing notebook
+
+  </div>
+
+  <h2>What did you discover?</h2>
+
+  <p>
+
+    Save individual findings from videos
+    and interactive activities.
+
+    Record where the information came from
+    so you can find it again and give credit
+    to the original creator.
+
+  </p>
+
+  <form id="noteForm">
+
+    <div class="field">
+
+      <label for="noteSource">
+
+        Which resource did I explore?
+
+      </label>
+
+      <select id="noteSource" required></select>
+
+    </div>
+
+    <div class="field"
+      id="customSourceField"
+      hidden>
+
+      <label for="customSource">
+
+        Other resource title, creator and link
+
+      </label>
+
+      <textarea id="customSource"
+        placeholder="Title, organization, URL..."></textarea>
+
+    </div>
+
+    <div class="fields">
+
+      <div class="field">
+
+        <label for="noteTime">
+
+          Timestamp or activity section
+
+        </label>
+
+        <input id="noteTime"
+          placeholder="2:14, Part 2, Simulation results...">
+
+      </div>
+
+      <div class="field">
+
+        <label for="noteTopic">
+
+          Topic
+
+        </label>
+
+        <input id="noteTopic"
+          placeholder="Cold fronts, air pressure...">
+
+      </div>
+
+    </div>
+
+    <div class="field">
+
+      <label for="finding">
+
+        What did I learn?
+
+      </label>
+
+      <textarea id="finding"
+        required
+        placeholder="Explain one useful finding in your own words."></textarea>
+
+    </div>
+
+    <div class="field">
+
+      <label for="connection">
+
+        How does it connect to my research question?
+
+      </label>
+
+      <textarea id="connection"></textarea>
+
+    </div>
+
+    <div class="field">
+
+      <label for="verification">
+
+        What other source could help me check this information?
+
+      </label>
+
+      <textarea id="verification"
+        placeholder="A book, article, weather map, or another trusted resource..."></textarea>
+
+    </div>
+
+    <button class="primary" type="submit">
+
+      Save finding
+
+    </button>
+
+  </form>
+
+  <p class="small"
+    id="noteStatus"
+    role="status"></p>
+
+  <h3>My collected findings</h3>
+
+  <div id="noteList"></div>
+
+  <div class="actions">
+
+    <button id="copyNotes">
+
+      Copy my findings
+
+    </button>
+
+    <button id="clearNotes">
+
+      Clear findings
+
+    </button>
+
+  </div>
+
+  <details>
+
+    <summary>Preview my viewing notes</summary>
+
+    <div class="note-preview"
+      id="notePreview"></div>
+
+  </details>
+
+  <a class="secondary" href="toolkit.html">
+
+    Organize my evidence in the Satellite Lab →
+
+  </a>
+
+</section>
+
+<!-- =====================================
+     SAVED MEDIA
+     ===================================== -->
+
+<div class="wind-divider">
+
+  Keep your discoveries
+
+</div>
+
+<section class="panel" id="saved">
+
+  <div class="eyebrow">
+
+    Your personal collection
+
+  </div>
+
   <h2>My viewing list</h2>
+
+  <p>
+
+    Save media you want to explore again.
+    Copy the source information into your
+    Inquiry Log when you are ready.
+
+  </p>
+
   <div id="savedList"></div>
-  <div class="actions">
-    <button id="copyList">Copy media sources</button>
-    <button id="clearList">Clear list</button>
+
+  <div class="actions" style="margin-top:18px">
+
+    <button id="copyList">
+
+      Copy media sources
+
+    </button>
+
+    <button id="clearList">
+
+      Clear viewing list
+
+    </button>
+
   </div>
-  <p id="status" role="status"></p>
+
+  <p id="status"
+    class="small"
+    role="status"></p>
+
+  <p class="small">
+
+    Your viewing list and notes are stored
+    in this browser when local storage is available.
+
+    Keep a separate copy of your work
+    before switching devices.
+
+  </p>
+
+</section>
+
+<!-- =====================================
+     WEATHER BROADCAST CONNECTION
+     ===================================== -->
+
+<section class="panel">
+
+  <h2>From watching to presenting</h2>
+
+  <p>
+
+    As you explore weather videos,
+    pay attention to how meteorologists
+    explain information to an audience.
+
+  </p>
+
+  <p>
+
+    Do they use maps?
+    Do they explain unfamiliar words?
+    How do they show where weather
+    might become dangerous?
+
+  </p>
+
+  <p>
+
+    Borrow useful presentation techniques,
+    but write your own forecast and
+    give credit to your information sources.
+
+  </p>
+
+  <div class="actions">
+
+    <a class="primary" href="toolkit.html">
+
+      Prepare my forecast →
+
+    </a>
+
+    <a class="secondary" href="field-station.html">
+
+      Find presentation tools
+
+    </a>
+
+  </div>
+
 </section>
 
 <section class="actions">
-  <a class="secondary" href="index.html">← Explore the Library</a>
-  <a class="primary" href="data.html">Weather Observatory →</a>
+
+  <a class="secondary" href="index.html">
+
+    ← Explore the Library
+
+  </a>
+
+  <a class="primary" href="data.html">
+
+    Weather Observatory →
+
+  </a>
+
 </section>
 
 <footer>
-  <p>The Atmospheric Engine: Air Masses and Wild Weather</p>
-  <p>Designed by Riley Sellers, MLIS candidate, University of South Carolina.</p>
-  <p>DVD holdings and streaming entitlements have not been confirmed at WKMS.</p>
+
+  <p>
+
+    <strong>
+
+      The Atmospheric Engine:
+      Air Masses and Wild Weather
+
+    </strong>
+
+  </p>
+
+  <p>
+
+    Designed by Riley Sellers, MLIS candidate,
+    University of South Carolina.
+
+  </p>
+
+  <p>
+
+    Independent educational resource.
+
+    DVD holdings, school subscriptions,
+    and individual media accessibility
+    features may vary.
+
+  </p>
+
+  <p>
+
+    The background tornado is a decorative
+    illustration, not a scientific simulation
+    or actual weather warning.
+
+  </p>
+
 </footer>
 
 </main>
 
-<dialog id="mediaDialog" aria-labelledby="dialogTitle">
+</div>
+
+<!-- =====================================
+     RESOURCE INFORMATION POPUP
+     ===================================== -->
+
+<dialog id="mediaDialog"
+  aria-labelledby="dialogTitle">
+
   <div class="dialog-head">
-    <h2 id="dialogTitle">About this resource</h2>
-    <button id="closeDialog">✕ Close</button>
+
+    <h2 id="dialogTitle">
+
+      About this resource
+
+    </h2>
+
+    <button id="closeDialog">
+
+      ✕ Close
+
+    </button>
+
   </div>
-  <div id="dialogContent"></div>
+
+  <div id="dialogContent"
+    class="dialog-body"></div>
+
 </dialog>
 
 <script>
+
+"use strict";
+
 const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-function get(k,d){try{return localStorage.getItem(k)??d}catch{return d}}
-function set(k,v){try{localStorage.setItem(k,v)}catch{}}
+
+const esc=s=>String(s??"").replace(
+
+  /[&<>"']/g,
+
+  c=>({
+
+    "&":"&amp;",
+
+    "<":"&lt;",
+
+    ">":"&gt;",
+
+    '"':"&quot;",
+
+    "'":"&#39;"
+
+  })[c]
+);
+
+function get(k,d){
+
+  try{
+
+    return localStorage.getItem(k)??d;
+
+  }catch{
+
+    return d;
+  }
+}
+
+function set(k,v){
+
+  try{
+
+    localStorage.setItem(k,v);
+
+    return true;
+
+  }catch{
+
+    return false;
+  }
+}
+
+/* ======================================
+   MEDIA COLLECTION
+
+   Stable resource IDs prevent saved items
+   from changing when the collection changes.
+   ====================================== */
 
 const media=[
-{
- title:"Science Kids: Hurricanes, Tornadoes, Bomb Cyclones, Atmospheric Rivers, Floods, and Extreme Weather",
- source:"Wonderscape Entertainment · 2023",type:"DVD",access:"Library borrowing",icon:"🌪️",
- duration:"20 minutes",features:"Closed captions listed in catalog metadata.",
- desc:"Explore extreme weather events and the science behind them.",
- task:"Identify one weather hazard and explain what conditions contribute to it.",
- url:"https://search.worldcat.org/title/1393494254"
-},
-{
- title:"Oceans of the World: Currents, the Gulf Stream and Climate Change",
- source:"Wonderscape Entertainment · 2021",type:"DVD",access:"Library borrowing",icon:"🌊",
- duration:"22 minutes",features:"Closed captions listed in catalog metadata.",
- desc:"Investigate ocean circulation and connections between moving water and climate.",
- task:"Identify how ocean currents move heat from one region to another.",
- url:"https://search.worldcat.org/title/1287024733"
-},
-{
- title:"Earth from Orbit",source:"NOAA NESDIS",type:"Video collection",access:"Public website",icon:"🛰️",
- duration:"Varies by video",features:"Companion articles are provided; check individual videos for captions.",
- desc:"Observe weather and environmental events through satellite imagery.",
- task:"Choose a satellite observation and describe what it reveals.",
- url:"https://scijinks.gov/imagery/collections/earth-orbit"
-},
-{
- title:"Severe Weather Educational Resources",source:"NOAA NESDIS",type:"Video collection",access:"Public website",icon:"⛈️",
- duration:"Varies by activity",features:"Includes written material, video and interactive resources.",
- desc:"Explore tornadoes, hurricanes and the technology used to observe them.",
- task:"Find a technology that helps meteorologists monitor dangerous weather.",
- url:"https://scijinks.gov/about/k-12-education/severe-weather-educational-resources"
-},
-{
- title:"Geostationary Satellite Videos and Animations",source:"NOAA NESDIS",type:"Video collection",access:"Public website",icon:"📡",
- duration:"Varies by video",features:"Check the selected resource for captions and descriptions.",
- desc:"Watch satellite observations of Earth's atmosphere and weather.",
- task:"Explain something you can observe from space that is difficult to see from the ground.",
- url:"https://scijinks.gov/imagery/media-stills-animation/geostationary-satellite-videos-animations"
-},
-{
- title:"Live Hurricane Tracker",source:"NOAA NESDIS",type:"Interactive",access:"Public website",icon:"🌀",
- duration:"Explore at your own pace",features:"Interactive imagery; use linked written information as an alternative.",
- desc:"Explore tropical storm tracks and satellite imagery.",
- task:"Observe how a storm moves and identify the information needed to predict its path.",
- url:"https://scijinks.gov/imagery/hurricanes/live-hurricane-tracker"
-},
-{
- title:"Weather-Related Resources",source:"South Carolina ETV",type:"Video collection",access:"Public website",icon:"📺",
- duration:"Varies by resource",features:"Check each resource for captioning and access requirements.",
- desc:"Discover weather-related educational media collected by SCETV.",
- task:"Choose a resource that connects to your research question.",
- url:"https://www.scetv.org/education/services-school-districts/elearning/weather-related-resources-scetv"
-},
-{
- title:"KnowItAll.org",source:"South Carolina ETV",type:"Streaming library",access:"Public website",icon:"▶️",
- duration:"Varies by video",features:"Accessibility options vary by resource.",
- desc:"Explore South Carolina educational videos and multimedia.",
- task:"Search for weather, climate, meteorologists or severe storms.",
- url:"https://www.knowitall.org/"
-},
-{
- title:"PBS LearningMedia",source:"PBS",type:"Streaming library",access:"Public website",icon:"🎬",
- duration:"Varies by video",features:"Check individual resources for captions, transcripts and supporting materials.",
- desc:"Search for science videos, visual explanations and interactive lessons.",
- task:"Search for air masses, convection or ocean currents.",
- url:"https://www.pbslearningmedia.org/"
-},
-{
- title:"Learn360",source:"SC DISCUS",type:"Streaming library",access:"School access",icon:"🎥",
- duration:"Varies by video",features:"Check each item's captioning and transcript information.",
- desc:"Find educational videos through the DISCUS collection.",
- task:"Search for weather fronts, hurricanes or forecasting technology.",
- url:"https://scdiscus.org/discus-resources"
-}
+
+  {
+
+    id:"fronts",
+
+    title:"What's With Weather Fronts?",
+
+    source:"UCAR Center for Science Education",
+
+    type:"Video",
+
+    topic:"Weather basics",
+
+    access:"Public website",
+
+    icon:"🌦️",
+
+    duration:"Short animation",
+
+    features:
+
+      "A written transcript is provided on the resource page.",
+
+    desc:
+
+      "Watch what happens when different air masses meet and form weather fronts.",
+
+    best:
+
+      "Understanding warm fronts, cold fronts and changing weather conditions.",
+
+    task:
+
+      "Explain what happens when a colder air mass meets warmer air.",
+
+    url:
+
+      "https://scied.ucar.edu/video/whats-weather-fronts"
+
+  },
+
+  {
+
+    id:"wind",
+
+    title:"Why the Wind Blows",
+
+    source:"UCAR Center for Science Education",
+
+    type:"Video",
+
+    topic:"Weather basics",
+
+    access:"Public website",
+
+    icon:"💨",
+
+    duration:"Short animation",
+
+    features:
+
+      "Check the resource page for its transcript and available playback controls.",
+
+    desc:
+
+      "Discover how differences in atmospheric pressure cause air to move.",
+
+    best:
+
+      "Connecting wind, air pressure and atmospheric movement.",
+
+    task:
+
+      "Explain why air moves from an area of higher pressure toward lower pressure.",
+
+    url:
+
+      "https://scied.ucar.edu/video/why-wind-blows"
+
+  },
+
+  {
+
+    id:"clouds",
+
+    title:"Making Clouds",
+
+    source:"UCAR Center for Science Education",
+
+    type:"Video",
+
+    topic:"Weather basics",
+
+    access:"Public website",
+
+    icon:"☁️",
+
+    duration:"Short animation",
+
+    features:
+
+      "A written transcript is available on the resource page.",
+
+    desc:
+
+      "Explore how rising air, cooling and condensation contribute to cloud formation.",
+
+    best:
+
+      "Understanding clouds, humidity and precipitation.",
+
+    task:
+
+      "Describe what can happen to moist air as it rises and cools.",
+
+    url:
+
+      "https://scied.ucar.edu/video/making-clouds"
+
+  },
+
+  {
+
+    id:"meet-hurricane",
+
+    title:"Meet a Hurricane",
+
+    source:"UCAR Center for Science Education",
+
+    type:"Video",
+
+    topic:"Severe weather",
+
+    access:"Public website",
+
+    icon:"🌀",
+
+    duration:"Short animation",
+
+    features:
+
+      "A written transcript is provided on the resource page.",
+
+    desc:
+
+      "Learn about hurricanes, their characteristics and the hazards they can produce.",
+
+    best:
+
+      "Understanding tropical storms and their effects on communities.",
+
+    task:
+
+      "Identify two hazards associated with hurricanes.",
+
+    url:
+
+      "https://scied.ucar.edu/video/meet-hurricane"
+
+  },
+
+  {
+
+    id:"different-hurricanes",
+
+    title:"No Two Hurricanes Are Alike",
+
+    source:"UCAR Center for Science Education",
+
+    type:"Video",
+
+    topic:"Severe weather",
+
+    access:"Public website",
+
+    icon:"🌧️",
+
+    duration:"Short animation",
+
+    features:
+
+      "A written transcript is available on the resource page.",
+
+    desc:
+
+      "Discover why hurricanes with similar wind speeds can still create very different hazards.",
+
+    best:
+
+      "Understanding why weather hazards require more than a single measurement.",
+
+    task:
+
+      "Explain why hurricane category alone does not describe every danger associated with a storm.",
+
+    url:
+
+      "https://scied.ucar.edu/video/no-two-hurricanes-are-alike"
+
+  },
+
+  {
+
+    id:"global-weather",
+
+    title:"Simulation of Global Weather",
+
+    source:"UCAR / NSF NCAR",
+
+    type:"Video",
+
+    topic:"Oceans and climate",
+
+    access:"Public website",
+
+    icon:"🌎",
+
+    duration:"Scientific visualization",
+
+    features:
+
+      "A visual scientific model with an accompanying written explanation.",
+
+    desc:
+
+      "Watch a computer model visualize the movement of clouds and weather systems across Earth.",
+
+    best:
+
+      "Observing large-scale atmospheric motion and weather patterns.",
+
+    task:
+
+      "Look for patterns in the movement of clouds and weather systems across different regions.",
+
+    url:
+
+      "https://scied.ucar.edu/video/global-cloud-resolving-weather-model"
+
+  },
+
+  {
+
+    id:"orbit",
+
+    title:"Earth from Orbit",
+
+    source:"NOAA NESDIS",
+
+    type:"Video",
+
+    topic:"Weather technology",
+
+    access:"Public website",
+
+    icon:"🛰️",
+
+    duration:"Varies by video",
+
+    features:
+
+      "Each featured video has an accompanying article. Check individual videos for captions.",
+
+    desc:
+
+      "Explore real weather events and environmental changes as observed by NOAA satellites.",
+
+    best:
+
+      "Understanding how satellite technology helps scientists observe Earth.",
+
+    task:
+
+      "Choose a weather event and explain what scientists can observe from space.",
+
+    url:
+
+      "https://www.nesdis.noaa.gov/imagery/collections/earth-orbit"
+
+  },
+
+  {
+
+    id:"forecast-hurricane",
+
+    title:"Forecast a Hurricane",
+
+    source:"UCAR Center for Science Education",
+
+    type:"Interactive",
+
+    topic:"Severe weather",
+
+    access:"Public website",
+
+    icon:"🗺️",
+
+    duration:"Explore at your own pace",
+
+    features:
+
+      "Interactive model with written instructions. Some interactions may require a pointer or touchscreen.",
+
+    desc:
+
+      "Explore how atmospheric pressure systems influence the movement of a hurricane.",
+
+    best:
+
+      "Connecting weather systems, storm movement and forecasting.",
+
+    task:
+
+      "Change the position of pressure systems and observe how the predicted hurricane path changes.",
+
+    url:
+
+      "https://scied.ucar.edu/index.php/interactive/forecast-hurricane"
+
+  },
+
+  {
+
+    id:"weather-games",
+
+    title:"Weather Games and Simulations",
+
+    source:"UCAR Center for Science Education",
+
+    type:"Interactive",
+
+    topic:"Multiple topics",
+
+    access:"Public website",
+
+    icon:"🎮",
+
+    duration:"Explore at your own pace",
+
+    features:
+
+      "Accessibility and controls vary by activity. Written learning materials are also available through UCAR.",
+
+    desc:
+
+      "Explore interactive science activities, including simulations of hurricanes and other atmospheric processes.",
+
+    best:
+
+      "Investigating what happens when you change conditions in a weather model.",
+
+    task:
+
+      "Choose an activity. Change one variable and record what happens.",
+
+    url:
+
+      "https://scied.ucar.edu/interactive"
+
+  },
+
+  {
+
+    id:"make-tornado",
+
+    title:"Make a Tornado",
+
+    source:"UCAR Center for Science Education",
+
+    type:"Interactive",
+
+    topic:"Severe weather",
+
+    access:"Public website",
+
+    icon:"🌪️",
+
+    duration:"Hands-on activity",
+
+    features:
+
+      "Written activity instructions. This is a physical modeling activity rather than an online game.",
+
+    desc:
+
+      "Explore how a rotating vortex can be modeled using an everyday science demonstration.",
+
+    best:
+
+      "Visualizing rotating motion and discussing the limitations of scientific models.",
+
+    task:
+
+      "With teacher approval, explore the model. Explain one way it resembles a tornado and one way it differs from a real tornado.",
+
+    url:
+
+      "https://scied.ucar.edu/activity/make-tornado"
+
+  },
+
+  {
+
+    id:"dvd-weather",
+
+    title:"Science Kids: Hurricanes, Tornadoes, Bomb Cyclones, Atmospheric Rivers, Floods, and Extreme Weather",
+
+    source:"Wonderscape Entertainment",
+
+    year:"2023",
+
+    type:"DVD",
+
+    topic:"Severe weather",
+
+    access:"Library borrowing",
+
+    icon:"💿",
+
+    duration:"20 minutes",
+
+    features:
+
+      "Closed captions listed in the catalog metadata.",
+
+    desc:
+
+      "Explore several kinds of extreme weather and the scientific processes associated with them.",
+
+    best:
+
+      "Comparing weather hazards and the conditions that contribute to them.",
+
+    task:
+
+      "Choose one weather hazard and identify the atmospheric conditions that help produce it.",
+
+    url:
+
+      "https://search.worldcat.org/title/1393494254"
+
+  },
+
+  {
+
+    id:"dvd-oceans",
+
+    title:"Oceans of the World: Currents, the Gulf Stream and Climate Change",
+
+    source:"Wonderscape Entertainment",
+
+    year:"2021",
+
+    type:"DVD",
+
+    topic:"Oceans and climate",
+
+    access:"Library borrowing",
+
+    icon:"🌊",
+
+    duration:"22 minutes",
+
+    features:
+
+      "Closed captions listed in the catalog metadata.",
+
+    desc:
+
+      "Investigate ocean circulation, the Gulf Stream, and connections between ocean movement and climate.",
+
+    best:
+
+      "Understanding how ocean currents move heat and influence regional climates.",
+
+    task:
+
+      "Explain how ocean currents can transport heat from one region to another.",
+
+    url:
+
+      "https://search.worldcat.org/title/1287024733"
+
+  },
+
+  {
+
+    id:"scetv",
+
+    title:"Weather-Related Resources",
+
+    source:"South Carolina ETV",
+
+    type:"Streaming library",
+
+    topic:"Multiple topics",
+
+    access:"Public website",
+
+    icon:"📺",
+
+    duration:"Varies by resource",
+
+    features:
+
+      "The resource directory identifies grade ranges and available supporting materials. Check individual videos for accessibility features.",
+
+    desc:
+
+      "Explore South Carolina ETV's collection of educational weather resources, including videos and interactive materials.",
+
+    best:
+
+      "Finding weather resources appropriate for grades 6–8.",
+
+    task:
+
+      "Look for resources marked for grades 6–8 and choose one that relates to your question.",
+
+    url:
+
+      "https://www.scetv.org/education/services-school-districts/elearning/weather-related-resources-scetv"
+
+  },
+
+  {
+
+    id:"knowitall",
+
+    title:"KnowItAll.org",
+
+    source:"South Carolina ETV",
+
+    type:"Streaming library",
+
+    topic:"Multiple topics",
+
+    access:"Public website",
+
+    icon:"▶️",
+
+    duration:"Varies by resource",
+
+    features:
+
+      "Check individual videos for captions, transcripts and supporting materials.",
+
+    desc:
+
+      "Explore educational multimedia from South Carolina ETV.",
+
+    best:
+
+      "Connecting science learning with South Carolina examples and careers.",
+
+    task:
+
+      "Search for weather, meteorologists, hurricanes or climate.",
+
+    url:
+
+      "https://www.knowitall.org/"
+
+  },
+
+  {
+
+    id:"pbs",
+
+    title:"PBS LearningMedia",
+
+    source:"PBS",
+
+    type:"Streaming library",
+
+    topic:"Multiple topics",
+
+    access:"Public website",
+
+    icon:"🎬",
+
+    duration:"Varies by resource",
+
+    features:
+
+      "Some resources offer captions, transcripts and supporting lesson materials. Access varies.",
+
+    desc:
+
+      "Find educational science videos, visual explanations and interactive resources.",
+
+    best:
+
+      "Exploring weather through different media formats and grade-level collections.",
+
+    task:
+
+      "Search for air masses, weather fronts, convection or ocean currents. Filter for middle school materials where possible.",
+
+    url:
+
+      "https://www.pbslearningmedia.org/"
+
+  },
+
+  {
+
+    id:"discus-media",
+
+    title:"Explore DISCUS Media Resources",
+
+    source:"SC DISCUS",
+
+    type:"Streaming library",
+
+    topic:"Multiple topics",
+
+    access:"School access",
+
+    icon:"🎥",
+
+    duration:"Varies by resource",
+
+    features:
+
+      "Media accessibility features and database access vary by subscription.",
+
+    desc:
+
+      "Browse South Carolina's virtual library for available educational multimedia and digital learning resources.",
+
+    best:
+
+      "Finding additional school-accessible resources with help from your librarian.",
+
+    task:
+
+      "Ask your librarian which streaming resources are available. Search for weather fronts, atmospheric circulation or forecasting technology.",
+
+    url:
+
+      "https://scdiscus.org/"
+
+  }
+
 ];
 
+/* ======================================
+   MEDIA GROUPS
+   ====================================== */
+
+const groupInfo={
+
+  Video:{
+
+    title:"Watch the weather",
+
+    icon:"🎬",
+
+    description:
+
+      "Short videos, animations and scientific visualizations."
+
+  },
+
+  Interactive:{
+
+    title:"Explore and experiment",
+
+    icon:"🎮",
+
+    description:
+
+      "Change conditions, test ideas and explore scientific models."
+
+  },
+
+  DVD:{
+
+    title:"Documentary shelf",
+
+    icon:"💿",
+
+    description:
+
+      "Physical media that a librarian may be able to help you borrow."
+
+  },
+
+  "Streaming library":{
+
+    title:"Explore more media",
+
+    icon:"📺",
+
+    description:
+
+      "Larger educational collections to search for additional resources."
+
+  }
+
+};
+
+function find(id){
+
+  return media.find(m=>m.id===id);
+}
+
+/* ======================================
+   SAVED VIEWING LIST
+
+   New IDs are used because the old media
+   collection contained numeric indexes.
+   ====================================== */
+
+const SAVED_KEY="weatherMediaSavedV2";
+
 let saved=[];
-try{saved=JSON.parse(get("weatherMediaSaved","[]"))}catch{}
+
+try{
+
+  saved=JSON.parse(
+
+    get(SAVED_KEY,"[]")
+
+  );
+
+}catch{}
+
 if(!Array.isArray(saved))saved=[];
 
-function render(){
-  const q=$("search").value.toLowerCase(),t=$("type").value,a=$("access").value;
-  const list=media.map((m,i)=>({m,i})).filter(({m})=>
-    (t==="All"||m.type===t)&&(a==="All"||m.access===a)&&
-    Object.values(m).join(" ").toLowerCase().includes(q));
-  $("count").textContent=list.length+" media resources";
-  $("mediaGrid").innerHTML=list.map(({m,i})=>`
-    <article class="media-card">
-      <button class="thumbnail" data-open="${i}" aria-label="About ${esc(m.title)}">${m.icon}</button>
-      <div class="card-body">
-        <div class="eyebrow">${esc(m.source)}</div>
-        <h3>${esc(m.title)}</h3>
-        <div><span class="tag">${esc(m.type)}</span><span class="tag">${esc(m.access)}</span></div>
-        <p>${esc(m.desc)}</p>
-        <p class="small">${esc(m.duration)}</p>
-        <div class="actions">
-          <button data-open="${i}">Explore</button>
-          <button data-save="${i}" aria-pressed="${saved.includes(i)}">${saved.includes(i)?"✓ Saved":"Save"}</button>
-        </div>
-      </div>
-    </article>`).join("")||"<p>No matching resources.</p>";
-  $("savedList").innerHTML=saved.filter(i=>media[i]).map(i=>`<p><a href="${media[i].url}" target="_blank" rel="noopener noreferrer">${esc(media[i].title)}</a></p>`).join("")||"<p>No media saved yet.</p>";
+/* Preserve equivalent resources from the
+   previous version when possible. */
+
+if(get(SAVED_KEY,null)===null){
+
+  try{
+
+    const old=JSON.parse(
+
+      get("weatherMediaSaved","[]")
+
+    );
+
+    const migration={
+
+      0:"dvd-weather",
+
+      1:"dvd-oceans",
+
+      2:"orbit",
+
+      6:"scetv",
+
+      7:"knowitall",
+
+      8:"pbs",
+
+      9:"discus-media"
+
+    };
+
+    if(Array.isArray(old)){
+
+      saved=[...new Set(
+
+        old.map(i=>migration[i]).filter(Boolean)
+
+      )];
+
+      set(SAVED_KEY,JSON.stringify(saved));
+    }
+
+  }catch{}
 }
+
+saved=saved.filter(id=>find(id));
+
+/* ======================================
+   MEDIA CARD RENDERING
+   ====================================== */
+
+function card(m){
+
+  const on=saved.includes(m.id);
+
+  return `
+
+    <article class="media-card">
+
+      <button class="thumbnail"
+
+        data-type="${esc(m.type)}"
+
+        data-open="${m.id}"
+
+        aria-label="About ${esc(m.title)}">
+
+        <span aria-hidden="true">
+
+          ${m.icon}
+
+        </span>
+
+        <span class="play-mark"
+
+          aria-hidden="true">
+
+          ${m.type==="Interactive"?"↗":"▶"}
+
+        </span>
+
+      </button>
+
+      <div class="card-body">
+
+        <div class="eyebrow">
+
+          ${esc(m.source)}
+
+        </div>
+
+        <h3>${esc(m.title)}</h3>
+
+        <div>
+
+          <span class="tag">
+
+            ${esc(m.type)}
+
+          </span>
+
+          <span class="tag">
+
+            ${esc(m.access)}
+
+          </span>
+
+        </div>
+
+        <p class="description">
+
+          ${esc(m.desc)}
+
+        </p>
+
+        <p class="small">
+
+          ${esc(m.duration)}
+
+          ${m.year?" · "+m.year:""}
+
+        </p>
+
+        <div class="actions">
+
+          <button data-open="${m.id}">
+
+            About resource
+
+          </button>
+
+          <button data-save="${m.id}"
+
+            aria-pressed="${on}"
+
+            aria-label="${on?"Remove":"Save"} ${esc(m.title)}">
+
+            ${on?"✓ Saved":"🔖 Save"}
+
+          </button>
+
+        </div>
+
+        <a class="primary"
+
+          style="margin-top:12px"
+
+          href="${esc(m.url)}"
+
+          target="_blank"
+
+          rel="noopener noreferrer">
+
+          ${
+
+            m.type==="DVD"
+
+              ?"Find in WorldCat"
+
+              :m.type==="Video"
+
+                ?"Watch video"
+
+                :m.type==="Interactive"
+
+                  ?"Explore activity"
+
+                  :"Browse collection"
+
+          } ↗
+
+        </a>
+
+      </div>
+
+    </article>
+
+  `;
+}
+
+function render(){
+
+  const q=$("search").value
+
+    .toLowerCase().trim();
+
+  const t=$("type").value;
+
+  const topic=$("topic").value;
+
+  const access=$("access").value;
+
+  const list=media.filter(m=>
+
+    (t==="All"||m.type===t)
+
+    &&
+
+    (topic==="All"||m.topic===topic)
+
+    &&
+
+    (access==="All"||m.access===access)
+
+    &&
+
+    Object.values(m).join(" ")
+
+      .toLowerCase().includes(q)
+
+  );
+
+  $("count").textContent=
+
+    list.length+" of "+media.length+
+
+    " media resources";
+
+  $("mediaGroups").innerHTML=
+
+    Object.keys(groupInfo)
+
+      .filter(type=>
+
+        list.some(m=>m.type===type)
+
+      )
+
+      .map(type=>`
+
+        <section>
+
+          <h2 class="topic-heading">
+
+            <span aria-hidden="true">
+
+              ${groupInfo[type].icon}
+
+            </span>
+
+            ${groupInfo[type].title}
+
+          </h2>
+
+          <p class="intro">
+
+            ${groupInfo[type].description}
+
+          </p>
+
+          <div class="grid">
+
+            ${list.filter(m=>m.type===type)
+
+              .map(card).join("")}
+
+          </div>
+
+        </section>
+
+      `).join("")
+
+      ||
+
+      "<p>No matching media. Try another search or filter.</p>";
+
+  renderSaved();
+}
+
+["search","type","topic","access"]
+
+  .forEach(id=>{
+
+    $(id).addEventListener(
+
+      "input",
+
+      render
+
+    );
+  });
+
+$("resetFilters").onclick=()=>{
+
+  $("search").value="";
+
+  $("type").value="All";
+
+  $("topic").value="All";
+
+  $("access").value="All";
+
+  render();
+};
+
+document.querySelectorAll("[data-filter-link]")
+
+  .forEach(link=>{
+
+    link.addEventListener("click",()=>{
+
+      $("search").value="";
+
+      $("topic").value="All";
+
+      $("access").value="All";
+
+      $("type").value=
+
+        link.dataset.filterLink;
+
+      render();
+
+    });
+  });
+
+/* ======================================
+   MEDIA POPUP
+   ====================================== */
 
 let lastFocus;
-function openMedia(i){
-  const m=media[i];
+
+function openMedia(id){
+
+  const m=find(id);
+
+  if(!m)return;
+
   lastFocus=document.activeElement;
+
   $("dialogTitle").textContent=m.title;
+
   $("dialogContent").innerHTML=`
-    <p class="small">${esc(m.source)} · ${esc(m.type)}</p>
+
+    <div class="eyebrow">
+
+      ${esc(m.source)}
+
+    </div>
+
+    <p class="small">
+
+      ${esc(m.type)}
+
+      ${m.year?" · "+m.year:""}
+
+    </p>
+
     <p>${esc(m.desc)}</p>
-    <div class="panel"><strong>While exploring:</strong><p>${esc(m.task)}</p></div>
-    <p><strong>Length:</strong> ${esc(m.duration)}</p>
-    <p><strong>Accessibility:</strong> ${esc(m.features)}</p>
-    <p><strong>Access:</strong> ${esc(m.access)}</p>
-    ${m.type==="DVD"?'<p class="small">This is a physical DVD catalog record, not a streaming link. Ask a librarian about borrowing it.</p>':""}
+
+    <div class="info">
+
+      <h3>When should I use it?</h3>
+
+      <p>${esc(m.best)}</p>
+
+    </div>
+
+    <div class="info">
+
+      <h3>Something to investigate</h3>
+
+      <p>${esc(m.task)}</p>
+
+    </div>
+
+    <p>
+
+      <strong>Length:</strong>
+
+      ${esc(m.duration)}
+
+    </p>
+
+    <p>
+
+      <strong>Accessibility:</strong>
+
+      ${esc(m.features)}
+
+    </p>
+
+    <p>
+
+      <strong>Access:</strong>
+
+      ${esc(m.access)}
+
+    </p>
+
+    ${m.type==="DVD"?`
+
+      <div class="tip">
+
+        <strong>Library borrowing</strong>
+
+        <p>
+
+          This is a physical DVD catalog record,
+          not a streaming link.
+
+          Ask a librarian whether the DVD
+          can be borrowed.
+
+        </p>
+
+      </div>
+
+    `:""}
+
     <div class="actions">
-      <a class="primary" href="${m.url}" target="_blank" rel="noopener noreferrer">${m.type==="DVD"?"Find DVD in WorldCat":"Open media resource"} ↗</a>
-      <button data-read="${i}">🔊 Listen</button>
-      <button data-save="${i}">Save / remove</button>
-    </div>`;
+
+      <a class="primary"
+
+        href="${esc(m.url)}"
+
+        target="_blank"
+
+        rel="noopener noreferrer">
+
+        ${m.type==="DVD"
+
+          ?"Find DVD in WorldCat"
+
+          :"Open resource"} ↗
+
+      </a>
+
+      <button data-read="${m.id}">
+
+        🔊 Listen to description
+
+      </button>
+
+      <button data-copy-source="${m.id}">
+
+        Copy source details
+
+      </button>
+
+      <button data-save="${m.id}"
+
+        aria-pressed="${saved.includes(m.id)}">
+
+        ${saved.includes(m.id)?"✓ Saved":"🔖 Save"}
+
+      </button>
+
+    </div>
+
+    <div class="tip">
+
+      <strong>Found something useful?</strong>
+
+      <p>
+
+        Record it as an individual finding.
+        Include a timestamp or section
+        so you can locate the information again.
+
+      </p>
+
+      <button data-start-note="${m.id}">
+
+        Add a viewing note
+
+      </button>
+
+    </div>
+
+    <p id="dialogStatus"
+
+      class="small"
+
+      role="status"></p>
+
+  `;
+
   $("mediaDialog").showModal();
+
+  $("closeDialog").focus();
 }
 
-$("closeDialog").onclick=()=>$("mediaDialog").close();
-$("mediaDialog").onclose=()=>{stop();if(lastFocus&&document.contains(lastFocus))lastFocus.focus()};
-["search","type","access"].forEach(id=>$(id).addEventListener("input",render));
+$("closeDialog").onclick=()=>
 
-$("copyList").onclick=async()=>{
-  const text=saved.filter(i=>media[i]).map(i=>[media[i].title,media[i].source,media[i].url].join("\n")).join("\n\n");
-  try{await navigator.clipboard.writeText(text);$("status").textContent="Copied media sources."}
-  catch{$("status").textContent="Copy unavailable. Select the source information manually."}
+  $("mediaDialog").close();
+
+$("mediaDialog").onclose=()=>{
+
+  stop();
+
+  if(lastFocus&&document.contains(lastFocus)){
+
+    lastFocus.focus();
+  }
 };
-$("clearList").onclick=()=>{saved=[];set("weatherMediaSaved","[]");render()};
+
+/* ======================================
+   SOURCE INFORMATION
+   ====================================== */
+
+function sourceText(m){
+
+  return [
+
+    m.title,
+
+    "Creator or organization: "+m.source,
+
+    "Publication year: "+(m.year||"Check original resource"),
+
+    "Format: "+m.type,
+
+    "Link: "+m.url
+
+  ].join("\n");
+}
+
+/* ======================================
+   SAVED MEDIA
+   ====================================== */
+
+function renderSaved(){
+
+  $("savedList").innerHTML=
+
+    saved.map(id=>{
+
+      const m=find(id);
+
+      if(!m)return "";
+
+      return `
+
+        <div class="saved-row">
+
+          <div>
+
+            <a href="${esc(m.url)}"
+
+              target="_blank"
+
+              rel="noopener noreferrer">
+
+              ${esc(m.title)}
+
+            </a>
+
+            <p class="small">
+
+              ${esc(m.source)}
+
+            </p>
+
+          </div>
+
+          <button data-save="${m.id}"
+
+            aria-label="Remove ${esc(m.title)}">
+
+            Remove
+
+          </button>
+
+        </div>
+
+      `;
+
+    }).join("")
+
+    ||
+
+    '<p class="small">No media saved yet.</p>';
+}
+
+function toggleSaved(id){
+
+  if(!find(id))return;
+
+  saved=saved.includes(id)
+
+    ?saved.filter(x=>x!==id)
+
+    :[...saved,id];
+
+  const success=set(
+
+    SAVED_KEY,
+
+    JSON.stringify(saved)
+
+  );
+
+  document.querySelectorAll("[data-save]")
+
+    .forEach(button=>{
+
+      if(
+
+        button.dataset.save===id
+
+        &&button.hasAttribute("aria-pressed")
+
+      ){
+
+        const on=saved.includes(id);
+
+        button.setAttribute(
+
+          "aria-pressed",
+
+          String(on)
+
+        );
+
+        button.textContent=
+
+          on?"✓ Saved":"🔖 Save";
+
+        button.setAttribute(
+
+          "aria-label",
+
+          (on?"Remove ":"Save ")+find(id).title
+
+        );
+      }
+    });
+
+  renderSaved();
+
+  const message=!success
+
+    ?"Storage unavailable. Copy your list before leaving."
+
+    :saved.includes(id)
+
+      ?"Added to your viewing list."
+
+      :"Removed from your viewing list.";
+
+  $("status").textContent=message;
+
+  if($("dialogStatus")){
+
+    $("dialogStatus").textContent=message;
+  }
+}
+
+$("copyList").onclick=()=>{
+
+  if(!saved.length){
+
+    $("status").textContent=
+
+      "Save a resource first.";
+
+    return;
+  }
+
+  copy(
+
+    saved.map(find)
+
+      .filter(Boolean)
+
+      .map(sourceText)
+
+      .join("\n\n"),
+
+    "status"
+
+  );
+};
+
+$("clearList").onclick=()=>{
+
+  if(!confirm("Clear your saved viewing list?")){
+
+    return;
+  }
+
+  saved=[];
+
+  set(SAVED_KEY,"[]");
+
+  render();
+
+  $("status").textContent=
+
+    "Viewing list cleared.";
+};
+
+/* ======================================
+   VIEWING NOTEBOOK
+   ====================================== */
+
+const NOTES_KEY="weatherMediaNotes";
+
+let notes=[];
+
+try{
+
+  notes=JSON.parse(
+
+    get(NOTES_KEY,"[]")
+
+  );
+
+}catch{}
+
+if(!Array.isArray(notes))notes=[];
+
+$("noteSource").innerHTML=
+
+  '<option value="">Choose a resource</option>'
+
+  +
+
+  media.map(m=>`
+
+    <option value="${m.id}">
+
+      ${esc(m.title)}
+
+    </option>
+
+  `).join("")
+
+  +
+
+  '<option value="other">Another resource</option>';
+
+function updateCustomSource(){
+
+  const other=
+
+    $("noteSource").value==="other";
+
+  $("customSourceField").hidden=!other;
+
+  $("customSource").required=other;
+}
+
+$("noteSource").onchange=
+
+  updateCustomSource;
+
+function noteText(){
+
+  if(!notes.length){
+
+    return "No findings recorded yet.";
+  }
+
+  return [
+
+    "MEDIA VIEWING NOTES",
+
+    ...notes.map((n,i)=>[
+
+      "FINDING "+(i+1),
+
+      "Source: "+n.source,
+
+      "Timestamp or section: "+
+
+        (n.time||"Not recorded"),
+
+      "Topic: "+n.topic,
+
+      "What I learned:",
+
+      n.finding,
+
+      "Connection to my research question:",
+
+      n.connection,
+
+      "How I could verify it:",
+
+      n.verification
+
+    ].join("\n"))
+
+  ].join("\n\n");
+}
+
+function renderNotes(){
+
+  $("noteList").innerHTML=
+
+    notes.map((n,i)=>`
+
+      <article class="observation">
+
+        <div class="eyebrow">
+
+          Finding ${i+1}
+
+        </div>
+
+        <h3>
+
+          ${esc(n.topic||"Media finding")}
+
+        </h3>
+
+        <p>${esc(n.finding)}</p>
+
+        <p class="small">
+
+          <strong>Source:</strong><br>
+
+          ${esc(n.source)}
+
+        </p>
+
+        <p class="small">
+
+          <strong>Timestamp or section:</strong>
+
+          ${esc(n.time||"Not recorded")}
+
+        </p>
+
+        <details>
+
+          <summary>Research connection</summary>
+
+          <p>${esc(n.connection||"Not recorded")}</p>
+
+          <h4>How I could verify it</h4>
+
+          <p>${esc(n.verification||"Not recorded")}</p>
+
+        </details>
+
+        <div class="actions">
+
+          <button data-copy-note="${i}">
+
+            Copy finding
+
+          </button>
+
+          <button data-remove-note="${i}">
+
+            Remove
+
+          </button>
+
+        </div>
+
+      </article>
+
+    `).join("")
+
+    ||
+
+    '<p class="small">No findings recorded yet.</p>';
+
+  $("notePreview").textContent=
+
+    noteText();
+}
+
+$("noteForm").onsubmit=e=>{
+
+  e.preventDefault();
+
+  const id=$("noteSource").value;
+
+  const resource=find(id);
+
+  const source=id==="other"
+
+    ?$("customSource").value.trim()
+
+    :resource
+
+      ?sourceText(resource)
+
+      :"";
+
+  const finding=$("finding").value.trim();
+
+  if(!source||!finding){
+
+    $("noteStatus").textContent=
+
+      "Choose a source and enter a finding.";
+
+    return;
+  }
+
+  notes.push({
+
+    source,
+
+    time:$("noteTime").value.trim(),
+
+    topic:$("noteTopic").value.trim(),
+
+    finding,
+
+    connection:$("connection").value.trim(),
+
+    verification:$("verification").value.trim()
+
+  });
+
+  const success=set(
+
+    NOTES_KEY,
+
+    JSON.stringify(notes)
+
+  );
+
+  /* Keep the selected source so that
+     students can add several notes
+     from the same resource. */
+
+  $("finding").value="";
+
+  $("connection").value="";
+
+  $("verification").value="";
+
+  $("noteTime").value="";
+
+  renderNotes();
+
+  $("noteStatus").textContent=
+
+    success
+
+      ?"Finding saved. You can add another finding from this resource."
+
+      :"Finding saved for this session. Copy your notes before leaving.";
+
+  $("finding").focus();
+};
+
+$("copyNotes").onclick=()=>{
+
+  if(!notes.length){
+
+    $("noteStatus").textContent=
+
+      "Record a finding first.";
+
+    return;
+  }
+
+  copy(noteText(),"noteStatus");
+};
+
+$("clearNotes").onclick=()=>{
+
+  if(!confirm("Clear all viewing notes? Copy them first if you want to keep them.")){
+
+    return;
+  }
+
+  notes=[];
+
+  set(NOTES_KEY,"[]");
+
+  renderNotes();
+
+  $("noteStatus").textContent=
+
+    "Viewing notes cleared.";
+};
+
+/* ======================================
+   CLIPBOARD
+   ====================================== */
+
+async function copy(text,statusId){
+
+  try{
+
+    await navigator.clipboard.writeText(text);
+
+    $(statusId).textContent=
+
+      "Copied. Paste this into your Inquiry Log.";
+
+  }catch{
+
+    $(statusId).textContent=
+
+      "Copying is unavailable. Select the information manually.";
+  }
+}
+
+/* ======================================
+   INTERACTIONS
+   ====================================== */
 
 document.addEventListener("click",e=>{
-  const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.open!==undefined)openMedia(Number(b.dataset.open));
-  else if(b.dataset.read!==undefined)speak(media[b.dataset.read].desc+" "+media[b.dataset.read].task);
-  else if(b.dataset.save!==undefined){
-    const i=Number(b.dataset.save);
-    saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];
-    set("weatherMediaSaved",JSON.stringify(saved));render();
+
+  const b=e.target.closest("button");
+
+  if(!b)return;
+
+  const d=b.dataset;
+
+  if(d.open){
+
+    openMedia(d.open);
+
+  }else if(d.save){
+
+    toggleSaved(d.save);
+
+  }else if(d.read){
+
+    const m=find(d.read);
+
+    speak(
+
+      m.title+". "+m.desc+" "+
+
+      m.best+" "+m.task
+
+    );
+
+  }else if(d.copySource){
+
+    copy(
+
+      sourceText(find(d.copySource)),
+
+      "dialogStatus"
+
+    );
+
+  }else if(d.startNote){
+
+    $("noteSource").value=d.startNote;
+
+    updateCustomSource();
+
+    $("mediaDialog").close();
+
+    $("mediaNotes").scrollIntoView({
+
+      block:"start"
+
+    });
+
+    $("noteSource").focus({
+
+      preventScroll:true
+
+    });
+
+  }else if(d.removeNote!==undefined){
+
+    if(confirm("Remove this finding?")){
+
+      notes.splice(
+
+        Number(d.removeNote),
+
+        1
+
+      );
+
+      set(
+
+        NOTES_KEY,
+
+        JSON.stringify(notes)
+
+      );
+
+      renderNotes();
+
+      $("noteStatus").textContent=
+
+        "Finding removed.";
+
+    }
+
+  }else if(d.copyNote!==undefined){
+
+    const n=notes[Number(d.copyNote)];
+
+    copy(
+
+      [
+
+        "Source: "+n.source,
+
+        "Timestamp or section: "+n.time,
+
+        "Topic: "+n.topic,
+
+        "Finding: "+n.finding,
+
+        "Connection: "+n.connection,
+
+        "Verification: "+n.verification
+
+      ].join("\n"),
+
+      "noteStatus"
+
+    );
   }
 });
 
-let size=Number(get("weatherFontSize",100))||100;
-function font(n){size=Math.max(90,Math.min(150,n));document.documentElement.style.fontSize=size+"%";set("weatherFontSize",size)}
+/* ======================================
+   TEXT SIZE
+   ====================================== */
+
+let size=Number(
+
+  get("weatherFontSize",100)
+
+)||100;
+
+function font(n){
+
+  size=Math.max(90,Math.min(150,n));
+
+  document.documentElement.style.fontSize=
+
+    size+"%";
+
+  document.documentElement.classList.toggle(
+
+    "large-text",
+
+    size>=120
+
+  );
+
+  set("weatherFontSize",size);
+}
+
 font(size);
+
 $("smaller").onclick=()=>font(size-10);
+
 $("normal").onclick=()=>font(100);
+
 $("larger").onclick=()=>font(size+10);
-[["contrast","high-contrast","weatherContrast"],["motion","no-motion","weatherMotion"],["simple","simple","weatherSimple"]].forEach(([id,cls,key])=>{
-  function apply(on){document.body.classList.toggle(cls,on);$(id).setAttribute("aria-pressed",String(on));set(key,on);if(id==="motion")$(id).textContent=on?"Resume motion":"Pause motion"}
-  apply(get(key,"false")==="true"||(id==="motion"&&matchMedia("(prefers-reduced-motion:reduce)").matches));
-  $(id).onclick=()=>apply(!document.body.classList.contains(cls));
+
+/* ======================================
+   ACCESSIBILITY SETTINGS
+   ====================================== */
+
+[
+
+  ["contrast","high-contrast","weatherContrast"],
+
+  ["motion","no-motion","weatherMotion"],
+
+  ["simple","simple","weatherSimple"]
+
+].forEach(([id,cls,key])=>{
+
+  function apply(on){
+
+    document.body.classList.toggle(cls,on);
+
+    $(id).setAttribute(
+
+      "aria-pressed",
+
+      String(on)
+
+    );
+
+    set(key,on);
+
+    if(id==="motion"){
+
+      document.documentElement.classList.toggle(
+
+        "no-motion",
+
+        on
+
+      );
+
+      $(id).textContent=
+
+        on?"Resume motion":"Pause motion";
+    }
+
+    if(id==="simple"){
+
+      document.documentElement.classList.toggle(
+
+        "simple",
+
+        on
+
+      );
+    }
+  }
+
+  apply(
+
+    get(key,"false")==="true"
+
+    ||
+
+    (
+
+      id==="motion"
+
+      &&matchMedia(
+
+        "(prefers-reduced-motion:reduce)"
+
+      ).matches
+
+    )
+
+  );
+
+  $(id).onclick=()=>apply(
+
+    !document.body.classList.contains(cls)
+
+  );
 });
+
+/* ======================================
+   READ ALOUD
+   ====================================== */
+
 let utterance;
-function speak(t){if(!("speechSynthesis"in window))return alert("Read aloud unavailable.");speechSynthesis.cancel();utterance=new SpeechSynthesisUtterance(t);utterance.rate=.9;speechSynthesis.speak(utterance)}
-function stop(){if("speechSynthesis"in window)speechSynthesis.cancel()}
+
+function speak(text){
+
+  if(!("speechSynthesis"in window)){
+
+    alert(
+
+      "Read aloud is unavailable in this browser."
+
+    );
+
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  utterance=new SpeechSynthesisUtterance(text);
+
+  utterance.lang="en-US";
+
+  utterance.rate=.9;
+
+  speechSynthesis.speak(utterance);
+}
+
+function stop(){
+
+  if("speechSynthesis"in window){
+
+    speechSynthesis.cancel();
+  }
+}
+
 $("stop").onclick=stop;
-$("listenIntro").onclick=()=>speak("Welcome to the Media Tornado. Explore videos, animations and documentaries about weather. Pause or replay information as needed, and record the source and timestamp of useful findings.");
+
+$("listenIntro").onclick=()=>speak(
+
+  "Welcome to the Media Tornado. "+
+
+  "Explore videos, animations, interactive weather models, "+
+
+  "and documentaries. "+
+
+  "Choose a resource that connects to your research question. "+
+
+  "Pause or replay information as needed, "+
+
+  "and record useful findings in your viewing notebook. "+
+
+  "Remember to record where your information came from."
+
+);
+
 window.addEventListener("pagehide",stop);
+
+/* ======================================
+   BACKGROUND WIND TRAILS
+   ====================================== */
+
+for(let i=0;i<15;i++){
+
+  const trail=document.createElement("span");
+
+  trail.className="wind-trail";
+
+  trail.style.top=
+
+    (i*19%100)+"%";
+
+  trail.style.width=
+
+    (100+i%5*60)+"px";
+
+  trail.style.animationDelay=
+
+    (-i*1.7)+"s";
+
+  trail.style.animationDuration=
+
+    (13+i%5*3)+"s";
+
+  $("stormBackground").appendChild(trail);
+}
+
+/* ======================================
+   INITIALIZE
+   ====================================== */
+
+updateCustomSource();
+
 render();
+
+renderNotes();
+
 </script>
+
 </body>
 </html>
