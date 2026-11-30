@@ -686,5 +686,435 @@ window.addEventListener("pagehide",stop);
 renderEquipment();
 renderObservations();
 </script>
+  
+<style>
+#equipment .project-progress{
+  height:10px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:20px;
+  overflow:hidden;
+  margin:15px 0 8px;
+}
+
+#equipment .project-fill{
+  height:100%;
+  width:0;
+  background:var(--accent);
+  transition:width .3s ease;
+}
+
+#equipment .project-step{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  padding:18px 0;
+  border-bottom:1px solid var(--border);
+}
+
+#equipment .project-step input{
+  width:24px;
+  height:24px;
+  min-height:24px;
+  flex-shrink:0;
+  accent-color:var(--accent);
+  margin-top:4px;
+}
+
+#equipment .step-content{
+  flex:1;
+  min-width:0;
+}
+
+#equipment .step-content label{
+  cursor:pointer;
+  font-size:1.05rem;
+}
+
+#equipment .step-content p{
+  color:var(--muted);
+  font-size:.9rem;
+  margin:5px 0 10px;
+}
+
+#equipment .step-content a{
+  display:inline-block;
+  font-size:.85rem;
+  margin:4px 12px 4px 0;
+}
+
+#equipment .project-step.complete label{
+  text-decoration:line-through;
+}
+
+#equipment .phase{
+  color:var(--accent);
+  font-size:.78rem;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  margin-top:25px;
+  font-weight:bold;
+}
+
+body.no-motion .project-fill,
+body.simple .project-fill{
+  transition:none!important;
+}
+
+@media(prefers-reduced-motion:reduce){
+  #equipment .project-fill{
+    transition:none!important;
+  }
+}
+</style>
+
+<script>
+(function(){
+
+  const section=document.getElementById("equipment");
+
+  if(!section)return;
+
+  const steps=[
+
+    {
+      phase:"Research",
+      title:"Develop my research question",
+      description:"Decide what you need to understand about weather, air masses, circulation, or a weather hazard.",
+      links:[
+        ["Question Builder","toolkit.html"]
+      ]
+    },
+
+    {
+      phase:"Research",
+      title:"Explore the pathfinder",
+      description:"Find books, articles, videos, and weather data that help answer your question.",
+      links:[
+        ["Ocean of Books","library.html"],
+        ["Research Rain","databases.html"],
+        ["Media Tornado","media.html"],
+        ["Weather Observatory","data.html"]
+      ]
+    },
+
+    {
+      phase:"Research",
+      title:"Complete my Meteorologist's Inquiry Log",
+      description:"Record useful information, evaluate your sources, and keep track of where each piece of evidence came from.",
+      links:[
+        ["Research Satellite Lab","toolkit.html"]
+      ]
+    },
+
+    {
+      phase:"Create",
+      title:"Create my digital weather map",
+      description:"Show South Carolina, relevant air masses, weather fronts, pressure systems, and your area of concern. Include a map legend.",
+      links:[
+        ["Weather Map Decoder","data.html#symbols"],
+        ["Google Slides","https://slides.google.com/"],
+        ["Google Drawings","https://drawings.google.com/"]
+      ]
+    },
+
+    {
+      phase:"Create",
+      title:"Develop my circulation model",
+      description:"Show how unequal heating and Earth's rotation influence atmospheric and ocean circulation and regional climates.",
+      links:[
+        ["Circulation Lab","data.html#circulation"]
+      ]
+    },
+
+    {
+      phase:"Create",
+      title:"Write my forecast script",
+      description:"Explain current or expected weather conditions using the evidence you collected. Make sure your audience can follow your explanation.",
+      links:[
+        ["Research Satellite Lab","toolkit.html"],
+        ["Google Docs","https://docs.google.com/"]
+      ]
+    },
+
+    {
+      phase:"Create",
+      title:"Give credit to my sources",
+      description:"Include citations for your information and prepare a reference list. Check that your evidence matches your sources.",
+      links:[
+        ["Citation and research tools","toolkit.html"]
+      ]
+    },
+
+    {
+      phase:"Create",
+      title:"Explain a weather hazard",
+      description:"Identify a possible weather hazard and explain how technology can help people prepare for it or reduce its effects.",
+      links:[
+        ["Weather instruments","#instruments"],
+        ["Weather safety","https://www.weather.gov/safety/"]
+      ]
+    },
+
+    {
+      phase:"Present",
+      title:"Practice my forecast",
+      description:"Rehearse your 2–3 minute presentation. Practice pointing to your map, explaining your model, and speaking clearly.",
+      links:[]
+    },
+
+    {
+      phase:"Present",
+      title:"Present my forecast to the class",
+      description:"Use your digital map, model, and script to deliver your live weather forecast. Explain what you predict and why.",
+      links:[]
+    }
+
+  ];
+
+  const key="weatherBroadcastRoadmap";
+
+  let completed=[];
+
+  try{
+    completed=JSON.parse(localStorage.getItem(key)||"[]");
+  }catch{}
+
+  if(!Array.isArray(completed))completed=[];
+
+  completed=[...new Set(completed)]
+    .filter(i=>Number.isInteger(i)&&i>=0&&i<steps.length);
+
+  section.innerHTML=`
+
+    <div class="eyebrow">From research to forecast</div>
+
+    <h2>Prepare your weather broadcast</h2>
+
+    <p>
+      You will present a live weather forecast
+      to your class. Use this checklist to keep
+      track of your progress from your first
+      research question to presentation day.
+    </p>
+
+    <div class="project-progress" aria-hidden="true">
+      <div class="project-fill" id="projectFill"></div>
+    </div>
+
+    <p id="projectStatus" class="small" role="status"></p>
+
+    <div id="projectSteps"></div>
+
+    <div class="actions" style="margin-top:20px">
+      <button id="copyProject">Copy my checklist</button>
+      <button id="resetProject">Reset checklist</button>
+    </div>
+
+    <p id="projectMessage" class="small" role="status"></p>
+
+    <div class="note">
+      <h3>What do I need for presentation day?</h3>
+      <ul>
+        <li>Completed Meteorologist's Inquiry Log</li>
+        <li>Digital weather map</li>
+        <li>Atmospheric and ocean circulation model</li>
+        <li>Written forecast script</li>
+        <li>Citations and reference list</li>
+        <li>Access to the classroom display</li>
+      </ul>
+      <p>
+        Your forecast will be presented in person.
+        You do not need to record or edit a video.
+      </p>
+    </div>
+
+    <p class="small">
+      Your progress is saved in this browser when
+      storage is available. Keep a separate copy
+      of your actual assignment materials.
+    </p>
+  `;
+
+  const list=document.getElementById("projectSteps");
+
+  let previousPhase="";
+
+  steps.forEach((step,i)=>{
+
+    if(step.phase!==previousPhase){
+
+      const heading=document.createElement("h3");
+      heading.className="phase";
+      heading.textContent=step.phase;
+      list.appendChild(heading);
+
+      previousPhase=step.phase;
+    }
+
+    const row=document.createElement("div");
+    row.className="project-step";
+
+    row.innerHTML=`
+      <input type="checkbox"
+        id="projectStep${i}"
+        data-project-step="${i}">
+
+      <div class="step-content">
+
+        <label for="projectStep${i}">
+          ${step.title}
+        </label>
+
+        <p>${step.description}</p>
+
+        ${step.links.map(([name,url])=>`
+          <a href="${url}"
+            ${url.startsWith("https")
+              ?'target="_blank" rel="noopener noreferrer"'
+              :""}>
+            ${name} →
+          </a>
+        `).join("")}
+
+      </div>
+    `;
+
+    list.appendChild(row);
+
+  });
+
+  function update(){
+
+    document.getElementById("projectFill")
+      .style.width=
+      (completed.length/steps.length*100)+"%";
+
+    document.getElementById("projectStatus")
+      .textContent=
+      completed.length+" of "+steps.length+
+      " project steps completed.";
+
+    document.querySelectorAll("[data-project-step]")
+      .forEach(input=>{
+
+        const on=completed.includes(
+          Number(input.dataset.projectStep)
+        );
+
+        input.checked=on;
+
+        input.closest(".project-step")
+          .classList.toggle("complete",on);
+
+      });
+
+    try{
+      localStorage.setItem(key,JSON.stringify(completed));
+    }catch{
+      document.getElementById("projectMessage")
+        .textContent="Progress is saved for this session only.";
+    }
+  }
+
+  list.addEventListener("change",e=>{
+
+    if(e.target.dataset.projectStep===undefined)return;
+
+    const i=Number(e.target.dataset.projectStep);
+
+    completed=e.target.checked
+      ?[...new Set([...completed,i])]
+      :completed.filter(n=>n!==i);
+
+    update();
+
+  });
+
+  document.getElementById("resetProject").onclick=()=>{
+
+    if(!confirm("Reset your project checklist?"))return;
+
+    completed=[];
+    update();
+
+  };
+
+  document.getElementById("copyProject").onclick=async()=>{
+
+    const text=[
+      "MY WEATHER BROADCAST CHECKLIST",
+      "",
+      ...steps.map((step,i)=>
+        (completed.includes(i)?"[x] ":"[ ] ")+step.title
+      )
+    ].join("\n");
+
+    try{
+
+      await navigator.clipboard.writeText(text);
+
+      document.getElementById("projectMessage")
+        .textContent="Checklist copied.";
+
+    }catch{
+
+      document.getElementById("projectMessage")
+        .textContent="Clipboard access is unavailable.";
+
+    }
+
+  };
+
+  /* Update the Weather Van compartment. */
+
+  document.querySelectorAll('[data-area="equipment"]')
+    .forEach(button=>{
+
+      if(button.classList.contains("hotspot")){
+        button.textContent="Project checklist";
+      }
+
+      const card=button.closest(".card");
+
+      if(card){
+
+        const title=card.querySelector("h3");
+        const desc=card.querySelector("p");
+        const icon=card.querySelector(".icon");
+
+        if(title)title.textContent="Project checklist";
+
+        if(desc)desc.textContent=
+          "Keep track of your research, map, model, script, and live presentation.";
+
+        if(icon)icon.textContent="📋";
+
+      }
+
+    });
+
+  /* Update the digital tools introduction. */
+
+  const digital=document.getElementById("digital");
+
+  if(digital){
+
+    const heading=digital.querySelector("h2");
+    const intro=digital.querySelector(".intro");
+
+    if(heading)heading.textContent=
+      "Create your forecast materials";
+
+    if(intro)intro.textContent=
+      "Use these tools to create your digital weather map, circulation model, Inquiry Log, and written forecast script. Follow your teacher's directions and use school-approved accounts.";
+
+  }
+
+  update();
+
+})();
+</script>
+
 </body>
 </html>
