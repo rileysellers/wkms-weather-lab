@@ -1,99 +1,473 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="WKMS Weather Lab Data Center: interactive meteorological maps, observations, and evidence analysis for sixth-grade weather inquiry.">
-<title>Data Center | WKMS Weather Lab</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weather Observatory | The Atmospheric Engine</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--night:#020914;--deep:#041522;--panel:#071d2d;--cyan:#67e8ff;--blue:#75bfff;--green:#62efb2;--amber:#ffd166;--red:#ff6f6f;--white:#f7fbff;--soft:#d1e2ec;--muted:#92adbc;--line:rgba(103,232,255,.23)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6;background:linear-gradient(180deg,#03131f,#020914 58%,#01060b)}
-a{color:inherit}button{font:inherit}a:focus-visible,button:focus-visible{outline:4px solid var(--amber);outline-offset:4px}.skip{position:fixed;top:-100px;left:20px;z-index:9999;padding:12px 18px;background:var(--amber);color:#00131f;font-weight:900;border-radius:0 0 8px 8px}.skip:focus{top:0}
-.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(circle at 72% 25%,#0c4c5b44,transparent 26%),radial-gradient(circle at 25% 70%,#1a325244,transparent 30%)}.grid{position:absolute;inset:0;opacity:.09;background-image:linear-gradient(#67e8ff33 1px,transparent 1px),linear-gradient(90deg,#67e8ff33 1px,transparent 1px);background-size:48px 48px}.radar-bg{position:absolute;width:900px;height:900px;right:-260px;top:-250px;border:1px solid #67e8ff20;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 12%,#67e8ff13 12.2% 12.5%),conic-gradient(#62efb217,transparent 45deg);animation:spin 15s linear infinite}.radar-bg:before,.radar-bg:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#67e8ff18}.radar-bg:after{left:0;right:0;top:50%;width:auto;height:1px}.scanline{position:absolute;left:0;right:0;height:120px;top:-130px;background:linear-gradient(transparent,#67e8ff0b,transparent);animation:scan 8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes scan{to{top:110%}}@keyframes pulse{50%{opacity:.45}}@keyframes sweep{to{transform:translate(-50%,-50%) rotate(360deg)}}@keyframes moveFront{to{transform:translateX(50px)}}
-.wrap{position:relative;z-index:2;width:min(1420px,100%);margin:auto;padding:24px clamp(18px,4vw,70px) 70px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #ffffff22}.crumb{font-size:.7rem;font-weight:900;letter-spacing:1.6px;color:var(--cyan)}.crumb a{text-decoration:none}.controls{display:flex;gap:8px}.control{min-height:42px;padding:8px 13px;border:1px solid var(--line);border-radius:8px;background:#ffffff0c;color:var(--white);font-weight:800;cursor:pointer}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center;min-height:590px;padding:58px 0}.eyebrow{font-size:.72rem;font-weight:900;letter-spacing:3px;color:var(--cyan)}.hero h1{margin:10px 0 20px;font-size:clamp(4rem,9vw,8rem);line-height:.82;letter-spacing:-5px;text-transform:uppercase}.hero h1 span{color:var(--cyan)}.hero p{max-width:690px;color:var(--soft);font-size:1.15rem}.tag{display:inline-flex;margin-top:15px;padding:7px 11px;border:1px solid #62efb255;border-radius:999px;color:var(--green);font:800 .68rem "Courier New",monospace;letter-spacing:1px;background:#62efb20b}
-.command{padding:18px;border:1px solid #67e8ff44;border-radius:18px;background:#04121eee;box-shadow:0 30px 70px #0008}.command-top{display:flex;justify-content:space-between;gap:10px;color:var(--green);font:800 .66rem "Courier New",monospace;letter-spacing:1px}.map-screen{position:relative;min-height:370px;margin-top:14px;overflow:hidden;border:1px solid #67e8ff44;border-radius:8px;background:radial-gradient(circle at 50% 50%,#0b3340,#04131d 68%)}.map-screen:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#67e8ff18 1px,transparent 1px),linear-gradient(90deg,#67e8ff18 1px,transparent 1px);background-size:35px 35px}.state{position:absolute;left:50%;top:50%;width:210px;height:170px;transform:translate(-50%,-50%) rotate(-5deg);clip-path:polygon(7% 10%,72% 4%,98% 43%,78% 92%,42% 100%,18% 72%,0 42%);background:#67e8ff12;border:2px solid var(--cyan);filter:drop-shadow(0 0 12px #67e8ff55)}.radar-sweep{position:absolute;left:50%;top:50%;width:430px;height:430px;transform:translate(-50%,-50%);border-radius:50%;background:conic-gradient(#62efb244,transparent 50deg);animation:sweep 4s linear infinite}.blob{position:absolute;border-radius:50%;filter:blur(4px);opacity:.75}.b1{width:75px;height:50px;left:52%;top:36%;background:#62efb2}.b2{width:48px;height:70px;left:42%;top:48%;background:#ffd166}.b3{width:36px;height:42px;left:60%;top:55%;background:#ff6f6f}.readout{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font:700 .65rem "Courier New",monospace}
-.nav{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:60px}.nav a{padding:9px 13px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--cyan);font-size:.68rem;font-weight:900;letter-spacing:1px;background:#67e8ff0a}
-.section-head{margin:70px 0 26px}.section-code{color:var(--cyan);font-size:.67rem;font-weight:900;letter-spacing:2px}.section-head h2{font-size:clamp(2rem,4vw,3.4rem);margin:4px 0 8px}.section-head p{max-width:850px;margin:0;color:var(--muted)}
-.data-wall{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.feed{position:relative;min-height:290px;padding:20px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#09273aee,#03111cee);overflow:hidden}.feed:after{content:"";position:absolute;left:0;right:0;top:-60px;height:55px;background:linear-gradient(transparent,#67e8ff0d,transparent);animation:scan 5s linear infinite}.feed-id{color:var(--green);font:900 .64rem "Courier New",monospace;letter-spacing:1px}.feed h3{margin:16px 0 7px}.feed p{color:var(--muted);font-size:.84rem}.feed .best{display:block;margin-top:16px;padding-top:12px;border-top:1px solid #ffffff17;color:var(--amber);font-size:.7rem;font-weight:900}.open-feed{position:relative;z-index:2;width:100%;margin-top:14px;padding:9px;border:1px solid var(--cyan);border-radius:5px;background:transparent;color:var(--cyan);font-weight:900;cursor:pointer}.open-feed:hover{background:var(--cyan);color:#00131f}
-.analysis-lab{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;padding:27px;border:1px solid #62efb244;border-radius:18px;background:#041522ee}.weather-map{position:relative;min-height:420px;overflow:hidden;border:1px solid #67e8ff44;border-radius:10px;background:linear-gradient(145deg,#0b3447,#061725)}.weather-map:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#67e8ff18 1px,transparent 1px),linear-gradient(90deg,#67e8ff18 1px,transparent 1px);background-size:40px 40px}.front{position:absolute;left:9%;right:8%;top:48%;height:5px;background:var(--blue);transform:rotate(-13deg);transition:.5s}.front:after{content:"▲  ▲  ▲  ▲  ▲  ▲";position:absolute;left:10px;top:-18px;color:var(--blue);font-size:22px;letter-spacing:12px}.pressure{position:absolute;display:grid;place-items:center;width:64px;height:64px;border:2px solid;border-radius:50%;font-size:2rem;font-weight:900}.high{left:18%;top:20%;color:var(--blue)}.low{right:20%;bottom:18%;color:var(--red)}.airmass{position:absolute;padding:7px 10px;border:1px solid #ffffff33;border-radius:6px;background:#020a11aa;font:800 .65rem "Courier New",monospace}.am1{left:12%;bottom:18%}.am2{right:12%;top:18%}.analysis-controls{display:flex;flex-direction:column;gap:10px}.analysis-controls button{padding:13px;text-align:left;border:1px solid #67e8ff33;border-radius:8px;background:#ffffff08;color:var(--white);font-weight:800;cursor:pointer}.analysis-controls button.active{border-color:var(--green);background:#62efb214;color:var(--green)}.evidence-box{margin-top:8px;padding:18px;border-left:4px solid var(--amber);background:#01090f;color:var(--soft)}.evidence-box strong{display:block;color:var(--amber);font:900 .7rem "Courier New",monospace;margin-bottom:7px}
-.challenge{padding:28px;border:1px solid #ffd16655;border-radius:18px;background:#ffd1660a}.challenge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.choice{padding:18px;border:1px solid #ffffff1c;border-radius:9px;background:#ffffff08;color:#fff;text-align:left;cursor:pointer}.choice:hover{border-color:var(--cyan)}.choice.correct{border-color:var(--green);background:#62efb214}.choice.wrong{border-color:var(--red);background:#ff6f6f10}.feedback{min-height:56px;margin-top:16px;padding:14px;border-radius:7px;background:#01090f;color:var(--soft)}
-.rule{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin-top:65px;padding:27px;border:1px solid #ffd16655;border-radius:14px;background:#ffd1660d}.rule-num{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:var(--amber);color:#07131e;font-weight:900}.rule small{color:var(--amber);font-weight:900;letter-spacing:1.4px}.rule h2{margin:3px 0}.rule p{margin:0;color:var(--muted)}
-.return{text-align:center;margin-top:60px}.return a{display:inline-block;padding:12px 18px;border-radius:7px;background:var(--cyan);color:#00131f;text-decoration:none;font-weight:900;font-size:.72rem;letter-spacing:1px}footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:55px;padding-top:20px;border-top:1px solid #ffffff18;color:#7895a6;font-size:.65rem;font-weight:800;letter-spacing:1px}
-body.reading{font-size:118%;background:#071827}body.reading .bg{display:none}body.paused *,body.paused *:before,body.paused *:after{animation-play-state:paused!important;transition:none!important}
-@media(max-width:1050px){.hero,.analysis-lab{grid-template-columns:1fr}.data-wall{grid-template-columns:1fr 1fr}.challenge-grid{grid-template-columns:1fr}.command{max-width:700px}}@media(max-width:650px){.wrap{padding:18px 16px 50px}.hero{min-height:auto;padding:60px 0}.hero h1{font-size:clamp(3.5rem,18vw,5.2rem);letter-spacing:-3px}.data-wall{grid-template-columns:1fr}.controls{width:100%}.control{flex:1}.rule{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+:root{
+  --bg:#071921;--panel:#102d37;--text:#effcfb;
+  --muted:#bed9da;--accent:#8de6bc;--gold:#ffda85;--border:#3d6c76
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Atkinson Hyperlegible",Arial,sans-serif;line-height:1.6}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;min-height:44px;padding:10px 14px;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:9px;font-weight:700}
+button:hover{border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--accent);color:#071921}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.skip{position:fixed;top:-100px;left:12px;background:var(--gold);color:#000;padding:12px;z-index:100}
+.skip:focus{top:10px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding:14px max(16px,calc((100vw - 1200px)/2))}
+header a{font-weight:700;text-decoration:none}
+.controls,.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.controls button{font-size:.82rem}
+main{width:min(1200px,100% - 32px);margin:auto}
+section{margin:35px 0}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center;padding:20px 0}
+.eyebrow{color:var(--accent);font-size:.78rem;letter-spacing:2px;font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(3rem,8vw,5.4rem);margin:12px 0;letter-spacing:-2px}
+h1 span{color:var(--accent)}
+.hero p,.intro{color:var(--muted)}
+.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 16px;border-radius:9px;text-decoration:none;font-weight:700}
+.primary{background:var(--accent);color:#071921}
+.secondary{border:1px solid var(--border);color:var(--text)}
+.radar-box{padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:20px;text-align:center}
+.radar{
+  width:min(260px,100%);aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;margin:20px auto;
+  border:1px solid #8de6bc80;background:
+  repeating-radial-gradient(circle,transparent 0 19%,#8de6bc33 19.5% 20%),
+  linear-gradient(90deg,transparent 49.5%,#8de6bc33 50%,transparent 50.5%),
+  linear-gradient(transparent 49.5%,#8de6bc33 50%,transparent 50.5%),#061c22
+}
+.radar::before{content:"";position:absolute;inset:0;background:conic-gradient(#8de6bc70,transparent 65deg);animation:sweep 8s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.echo{position:absolute;width:18px;height:18px;background:#8de6bc80;border-radius:50%;box-shadow:0 0 18px #8de6bc50}
+.panel{padding:clamp(16px,4vw,28px);background:var(--panel);border:1px solid var(--border);border-radius:16px}
+.small{color:var(--muted);font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.readings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+.reading{padding:17px;background:var(--bg);border:1px solid var(--border);border-radius:12px}
+.reading strong{display:block;color:var(--accent);font-family:"Space Grotesk",sans-serif;font-size:1.9rem}
+.reading small{color:var(--muted)}
+label{display:block;font-weight:700;margin-bottom:7px}
+input,select,textarea{width:100%;min-height:46px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:12px}
+textarea{min-height:95px;resize:vertical}
+.resource{padding:18px;background:var(--panel);border:1px solid var(--border);border-radius:13px;display:flex;flex-direction:column}
+.resource h3{margin:10px 0}
+.resource p{color:var(--muted);font-size:.92rem;flex:1}
+.resource .icon{font-size:2rem}
+.model{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:20px}
+.model svg{width:100%;background:var(--bg);border-radius:12px;border:1px solid var(--border)}
+.flow{stroke-dasharray:12 7;animation:flow 3s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-57}}
+.model.equal .flow{opacity:.2;animation:none}
+.model.equal .hotspot{opacity:.1}
+.model.equal .coldspot{opacity:.1}
+.symbol{
+  min-height:115px;padding:12px;background:var(--bg);
+  border:1px solid var(--border);border-radius:9px;text-align:center
+}
+.symbol svg{display:block;width:100%;height:55px}
+.symbol p{font-size:.85rem;color:var(--muted);margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:12px 8px;text-align:left;border-bottom:1px solid var(--border)}
+.table-wrap{overflow:auto}
+footer{border-top:1px solid var(--border);padding:25px 0;color:var(--muted);font-size:.85rem}
+body.high-contrast{--bg:#000;--panel:#111;--text:#fff;--muted:#fff;--accent:#ffff66;--gold:#ffff66;--border:#fff}
+body.high-contrast .radar,body.simple .radar-box{display:none}
+body.simple .hero{grid-template-columns:1fr}
+body.no-motion *,body.simple *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:850px){.hero,.model{grid-template-columns:1fr}.readings,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.grid{grid-template-columns:1fr}.reading strong{font-size:1.4rem}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to main content</a>
-<div class="bg" aria-hidden="true"><div class="grid"></div><div class="radar-bg"></div><div class="scanline"></div></div>
-<main class="wrap" id="main">
-<nav class="topbar" aria-label="Weather Lab navigation"><div class="crumb"><a href="index.html">WKMS WEATHER LAB</a> / STATION 04 / DATA CENTER</div><div class="controls"><button class="control" id="reading" type="button" aria-pressed="false">Aa Reading Mode</button><button class="control" id="motion" type="button" aria-pressed="false">Pause Motion</button></div></nav>
 
-<header class="hero">
-<div><div class="eyebrow">STATION 04 // ATMOSPHERIC SURVEILLANCE</div><h1>DATA<br><span>CENTER</span></h1><p>The atmosphere leaves clues. Enter the analysis room to examine weather maps, radar, observations, and patterns. Your job is to turn raw weather information into evidence you can explain.</p><span class="tag">MISSION // READ THE ATMOSPHERE</span></div>
-<aside class="command" aria-label="Animated weather data display"><div class="command-top"><span>WKMS RADAR ARRAY // SC SECTOR</span><span>DATA STREAM // ACTIVE</span></div><div class="map-screen"><div class="radar-sweep"></div><div class="state"></div><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div><div class="readout"><span>RADAR // SIMULATION</span><span>MAP // TRAINING DISPLAY</span><span>FORECAST MODE // ANALYZE</span></div></aside>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+<a href="index.html">← Explore the Library</a>
+<div class="controls">
+  <button id="smaller" aria-label="Decrease text size">A−</button>
+  <button id="normal" aria-label="Reset text size">A</button>
+  <button id="larger" aria-label="Increase text size">A+</button>
+  <button id="contrast" aria-pressed="false">High contrast</button>
+  <button id="motion" aria-pressed="false">Pause motion</button>
+  <button id="simple" aria-pressed="false">Simple view</button>
+  <button id="stop">Stop audio</button>
+</div>
 </header>
 
-<nav class="nav" aria-label="Data Center sections"><a href="#feeds">DATA FEEDS</a><a href="#lab">ANALYSIS LAB</a><a href="#challenge">PATTERN CHALLENGE</a><a href="#rule">DATA RULE</a></nav>
+<main id="main" tabindex="-1">
 
-<section id="feeds" aria-labelledby="feedsTitle">
-<div class="section-head"><div class="section-code">LIVE DESK // VERIFIED WEATHER SOURCES</div><h2 id="feedsTitle">Choose a Data Feed</h2><p>This station will connect students to trusted weather websites and data tools. The final links and annotations will be added after each resource is verified. The displays below are interface placeholders, not live weather observations.</p></div>
-<div class="data-wall">
-<article class="feed"><div class="feed-id">FEED 01 // RADAR</div><h3>Radar & Precipitation</h3><p>Reserved for a verified source students can use to observe precipitation location, movement, and intensity.</p><span class="best">BEST FOR // WHERE IS THE WEATHER?</span><button class="open-feed" type="button" data-msg="Radar can help you observe where precipitation is occurring and how it is moving. Final verified resource link will be added here.">INSPECT FEED</button></article>
-<article class="feed"><div class="feed-id">FEED 02 // SURFACE MAP</div><h3>Fronts & Pressure</h3><p>Reserved for a verified surface-analysis map showing fronts, pressure systems, and other atmospheric features.</p><span class="best">BEST FOR // WHAT SYSTEMS ARE INTERACTING?</span><button class="open-feed" type="button" data-msg="Surface maps can help you locate fronts and pressure systems and connect them to changing weather. Final verified resource link will be added here.">INSPECT FEED</button></article>
-<article class="feed"><div class="feed-id">FEED 03 // OBSERVATIONS</div><h3>Weather Observations</h3><p>Reserved for current or archived observations such as temperature, pressure, wind, humidity, and precipitation.</p><span class="best">BEST FOR // WHAT CONDITIONS ARE BEING MEASURED?</span><button class="open-feed" type="button" data-msg="Observations provide measured conditions that can become evidence in your forecast. Final verified resource link will be added here.">INSPECT FEED</button></article>
-<article class="feed"><div class="feed-id">FEED 04 // HAZARDS</div><h3>Hazard Data</h3><p>Reserved for a trusted source showing severe-weather hazards, watches, warnings, or historical hazard information.</p><span class="best">BEST FOR // WHAT HAZARD PATTERNS MATTER?</span><button class="open-feed" type="button" data-msg="Hazard information can help you investigate patterns and connect forecast evidence to community safety. Final verified resource link will be added here.">INSPECT FEED</button></article>
-</div>
-<div class="feedback" id="feedFeedback" aria-live="polite">SELECT A DATA FEED TO OPEN ITS ANALYSIS NOTE.</div>
+<section class="hero">
+  <div>
+    <div class="eyebrow">Maps · Models · Observations</div>
+    <h1>Weather <span>Observatory</span></h1>
+    <p>
+      Meteorologists do more than look at the sky.
+      They collect measurements, compare observations,
+      study patterns, and use models to predict
+      what might happen next.
+    </p>
+    <div class="actions">
+      <a href="#conditions" class="primary">Explore current conditions</a>
+      <a href="#circulation" class="secondary">Explore circulation</a>
+      <button id="listenIntro">🔊 Listen</button>
+    </div>
+  </div>
+  <div class="radar-box">
+    <strong>Weather radar illustration</strong>
+    <div class="radar" aria-hidden="true">
+      <span class="echo" style="top:30%;left:20%"></span>
+      <span class="echo" style="top:63%;left:55%;width:35px"></span>
+      <span class="echo" style="top:18%;left:65%"></span>
+    </div>
+    <p class="small">Decorative demonstration, not live radar.</p>
+    <a href="https://radar.weather.gov/" target="_blank" rel="noopener noreferrer">View official radar ↗</a>
+  </div>
 </section>
 
-<section id="lab" aria-labelledby="labTitle">
-<div class="section-head"><div class="section-code">ANALYSIS BAY // TRAINING SIMULATION</div><h2 id="labTitle">Build the Weather Picture</h2><p>Practice isolating different pieces of a weather map. The display is a learning simulation—not a real forecast. Toggle the evidence layers and think about what each one contributes to your interpretation.</p></div>
-<div class="analysis-lab">
-<div class="weather-map" aria-label="Simulated weather map"><div class="front" id="front"></div><div class="pressure high" id="high">H</div><div class="pressure low" id="low">L</div><div class="airmass am1" id="am1">WARM / MOIST</div><div class="airmass am2" id="am2">COOL / DRY</div></div>
-<div class="analysis-controls">
-<button type="button" class="active" data-layer="front">FRONTAL BOUNDARY // ON</button>
-<button type="button" class="active" data-layer="pressure">PRESSURE SYSTEMS // ON</button>
-<button type="button" class="active" data-layer="airmass">AIR MASSES // ON</button>
-<div class="evidence-box"><strong>ANALYSIS PROMPT</strong><span id="analysisPrompt">What patterns do you notice when the air masses, pressure systems, and frontal boundary are viewed together?</span></div>
-</div>
-</div>
+<section class="panel" id="conditions">
+  <div class="eyebrow">South Carolina weather</div>
+  <h2>What is happening right now?</h2>
+  <p>
+    Compare modeled current conditions in different
+    parts of South Carolina. Think about how temperature,
+    humidity, wind and pressure can help you
+    interpret the weather.
+  </p>
+
+  <label for="city">Choose a location</label>
+  <select id="city">
+    <option value="Lexington">Lexington</option>
+    <option value="Columbia">Columbia</option>
+    <option value="Greenville">Greenville</option>
+    <option value="Charleston">Charleston</option>
+    <option value="Myrtle Beach">Myrtle Beach</option>
+  </select>
+
+  <div class="actions" style="margin-top:12px">
+    <button id="loadWeather" class="primary">Load conditions</button>
+    <button id="recordWeather">Record this reading</button>
+  </div>
+
+  <p id="weatherStatus" class="small" role="status">Choose a city to begin.</p>
+
+  <div class="readings">
+    <div class="reading"><small>Temperature</small><strong id="temperature">—</strong></div>
+    <div class="reading"><small>Humidity</small><strong id="humidity">—</strong></div>
+    <div class="reading"><small>Wind speed</small><strong id="wind">—</strong></div>
+    <div class="reading"><small>Sea-level pressure</small><strong id="pressure">—</strong></div>
+  </div>
+
+  <p class="small">
+    Source: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.
+    These are modeled current conditions, not direct
+    measurements from a school weather station.
+    For official forecasts and warnings, visit
+    <a href="https://www.weather.gov/cae/" target="_blank" rel="noopener noreferrer">NWS Columbia</a>.
+  </p>
+
+  <h3>My comparison table</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Location</th><th>Time</th><th>Temp.</th><th>Humidity</th><th>Wind</th><th>Pressure</th></tr></thead>
+      <tbody id="observations"></tbody>
+    </table>
+  </div>
+
+  <div class="actions" style="margin-top:15px">
+    <button id="copyObservations">Copy my data</button>
+    <button id="clearObservations">Clear table</button>
+  </div>
+  <p id="observationStatus" role="status"></p>
 </section>
 
-<section id="challenge" aria-labelledby="challengeTitle">
-<div class="section-head"><div class="section-code">PATTERN RECOGNITION // QUICK CHECK</div><h2 id="challengeTitle">Which Evidence Would You Check?</h2><p>You notice that weather conditions are changing as a frontal boundary approaches. Which data source would most directly help you examine the location of the front and nearby pressure systems?</p></div>
-<div class="challenge"><div class="challenge-grid">
-<button class="choice" type="button" data-correct="false">A precipitation radar image only</button>
-<button class="choice" type="button" data-correct="true">A surface analysis map showing fronts and pressure systems</button>
-<button class="choice" type="button" data-correct="false">A general article explaining the water cycle</button>
-</div><div class="feedback" id="challengeFeedback" aria-live="polite">SELECT THE EVIDENCE SOURCE THAT BEST MATCHES THE QUESTION.</div></div>
+<section id="maps">
+  <h2>Explore real weather maps</h2>
+  <p class="intro">
+    Look at the location, time, symbols and units.
+    Two different maps can tell you different things
+    about the same weather system.
+  </p>
+  <div class="grid" id="resourceGrid"></div>
 </section>
 
-<aside class="rule" id="rule"><div class="rule-num">04</div><div><small>METEOROLOGIST'S DATA RULE</small><h2>A map shows information. A meteorologist explains what the information means.</h2><p>Look for patterns, connect multiple pieces of evidence, and document how the data supports—or changes—your forecast in your Meteorologist's Inquiry Log.</p></div></aside>
+<section class="panel" id="circulation">
+  <div class="eyebrow">Build a mental model</div>
+  <h2>Why do air and water move?</h2>
+  <p>
+    Unequal heating helps create differences in
+    temperature and density. These differences
+    can produce circulation. Earth's rotation
+    also affects the direction of large-scale motion.
+  </p>
 
-<div class="return"><a href="index.html">← RETURN TO WEATHER LAB</a></div>
-<footer><span>WKMS WEATHER LAB</span><span>STATION 04 // ATMOSPHERIC SURVEILLANCE</span><span>DATA CENTER</span></footer>
+  <div class="model" id="model">
+    <svg viewBox="0 0 480 320" role="img" aria-labelledby="modelTitle modelDesc">
+      <title id="modelTitle">Simplified convection model</title>
+      <desc id="modelDesc">Warmer fluid rises at the left and cooler fluid sinks at the right, forming a circulation loop.</desc>
+      <defs>
+        <marker id="redArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0 0 L6 3 L0 6Z" fill="#ffad92"/>
+        </marker>
+        <marker id="blueArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0 0 L6 3 L0 6Z" fill="#8ed9ff"/>
+        </marker>
+      </defs>
+      <rect x="25" y="45" width="430" height="225" rx="15" fill="#12343e" stroke="#507882"/>
+      <ellipse class="hotspot" cx="110" cy="245" rx="75" ry="17" fill="#ffad9250"/>
+      <ellipse class="coldspot" cx="360" cy="68" rx="75" ry="17" fill="#8ed9ff50"/>
+      <g fill="none" stroke-width="6">
+        <path class="flow" d="M110 220 Q65 150 120 80" stroke="#ffad92" marker-end="url(#redArrow)"/>
+        <path class="flow" d="M145 80 Q240 48 340 80" stroke="#ffad92" marker-end="url(#redArrow)"/>
+        <path class="flow" d="M365 95 Q410 150 365 220" stroke="#8ed9ff" marker-end="url(#blueArrow)"/>
+        <path class="flow" d="M340 230 Q240 260 140 230" stroke="#8ed9ff" marker-end="url(#blueArrow)"/>
+      </g>
+      <g font-family="Arial" font-size="18" text-anchor="middle" font-weight="bold">
+        <text x="115" y="28" fill="#ffad92">Warm side</text>
+        <text x="360" y="28" fill="#8ed9ff">Cool side</text>
+        <text x="112" y="156" fill="#fff">Rises</text>
+        <text x="365" y="156" fill="#fff">Sinks</text>
+        <text x="240" y="303" fill="#c2dde0">Simplified convection loop</text>
+      </g>
+    </svg>
+
+    <div>
+      <h3>Change the heating conditions</h3>
+      <label for="heating">Model condition</label>
+      <select id="heating">
+        <option value="unequal">Unequal heating</option>
+        <option value="equal">Equal heating</option>
+      </select>
+      <p id="modelExplanation" style="margin-top:15px">
+        Heating and cooling can help drive a circulation loop.
+      </p>
+      <p class="small">
+        This is a conceptual demonstration.
+        It does not calculate actual fluid motion,
+        wind speed or global circulation.
+      </p>
+    </div>
+  </div>
+
+  <h3>What about Earth's rotation?</h3>
+  <p>
+    The Coriolis effect describes the apparent
+    deflection of moving air and water when
+    viewed from Earth's rotating surface.
+    In general, movement is deflected to the
+    right in the Northern Hemisphere and to
+    the left in the Southern Hemisphere.
+  </p>
+
+  <div class="actions">
+    <a class="primary" href="https://www.noaa.gov/jetstream/global/global-atmospheric-circulations" target="_blank" rel="noopener noreferrer">Explore global circulation ↗</a>
+    <a class="secondary" href="https://oceanservice.noaa.gov/facts/current.html" target="_blank" rel="noopener noreferrer">Learn about ocean currents ↗</a>
+  </div>
+</section>
+
+<section class="panel" id="symbols">
+  <h2>Weather map decoder</h2>
+
+  <div class="grid">
+    <div class="symbol">
+      <svg viewBox="0 0 140 55" aria-hidden="true">
+        <path d="M5 17 H135" stroke="#77bfff" stroke-width="4"/>
+        <g fill="#77bfff"><path d="M15 17 H35 L25 35Z M60 17 H80 L70 35Z M105 17 H125 L115 35Z"/></g>
+      </svg>
+      <strong>Cold front</strong>
+      <p>Advancing cold air.</p>
+    </div>
+    <div class="symbol">
+      <svg viewBox="0 0 140 55" aria-hidden="true">
+        <path d="M5 35 H135" stroke="#ff9b85" stroke-width="4"/>
+        <g fill="#ff9b85"><path d="M15 35 A10 10 0 0 1 35 35Z M60 35 A10 10 0 0 1 80 35Z M105 35 A10 10 0 0 1 125 35Z"/></g>
+      </svg>
+      <strong>Warm front</strong>
+      <p>Advancing warm air.</p>
+    </div>
+    <div class="symbol">
+      <svg viewBox="0 0 140 55" aria-hidden="true">
+        <path d="M5 27 H135" stroke="#77bfff" stroke-width="3"/>
+        <g fill="#77bfff"><path d="M15 27 H35 L25 43Z M85 27 H105 L95 43Z"/></g>
+        <g fill="#ff9b85"><path d="M45 27 A10 10 0 0 1 65 27Z M110 27 A10 10 0 0 1 130 27Z"/></g>
+      </svg>
+      <strong>Stationary front</strong>
+      <p>A boundary moving very little.</p>
+    </div>
+    <div class="symbol"><div style="font-size:2.6rem;color:#77bfff">H</div><strong>High pressure</strong><p>Often clearer weather.</p></div>
+    <div class="symbol"><div style="font-size:2.6rem;color:#ff9b85">L</div><strong>Low pressure</strong><p>Often associated with clouds or precipitation.</p></div>
+    <div class="symbol"><div style="font-size:2.6rem;color:var(--gold)">!</div><strong>Area of concern</strong><p>A custom symbol for your map. Include a legend.</p></div>
+  </div>
+
+  <p style="margin-top:18px">
+    <a href="https://www.noaa.gov/jetstream/wxmaps" target="_blank" rel="noopener noreferrer">NOAA's guide to reading surface weather maps ↗</a>
+  </p>
+</section>
+
+<section class="panel">
+  <h2>What does the evidence show?</h2>
+  <p>Consider these questions while studying weather data.</p>
+  <ul>
+    <li>Where are temperatures changing?</li>
+    <li>What patterns do you notice in pressure and wind?</li>
+    <li>What might be happening near a weather front?</li>
+    <li>Which observations support your prediction?</li>
+  </ul>
+  <a class="primary" href="toolkit.html">Record and compare my evidence →</a>
+</section>
+
+<section class="actions">
+  <a class="secondary" href="index.html">← Explore the Library</a>
+  <a class="primary" href="field-station.html">Weather Van →</a>
+</section>
+
+<footer>
+  <p>The Atmospheric Engine: Air Masses and Wild Weather</p>
+  <p>Designed by Riley Sellers, MLIS candidate, University of South Carolina.</p>
+  <p>Educational demonstrations are not official weather forecasts. Follow National Weather Service guidance during weather emergencies.</p>
+</footer>
+
 </main>
-
 <script>
-document.querySelectorAll('.open-feed').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById('feedFeedback').textContent=btn.dataset.msg;}));
-const layerMap={front:[document.getElementById('front')],pressure:[document.getElementById('high'),document.getElementById('low')],airmass:[document.getElementById('am1'),document.getElementById('am2')]};
-document.querySelectorAll('[data-layer]').forEach(btn=>btn.addEventListener('click',()=>{
- const key=btn.dataset.layer,active=btn.classList.toggle('active');layerMap[key].forEach(el=>el.style.display=active?'':'none');btn.textContent=btn.textContent.replace(active?'OFF':'ON',active?'ON':'OFF');
- const on=[...document.querySelectorAll('[data-layer].active')].length;
- document.getElementById('analysisPrompt').textContent=on===3?'What patterns do you notice when the air masses, pressure systems, and frontal boundary are viewed together?':on===0?'Turn on a layer. What can that single type of evidence tell you—and what can it not tell you alone?':'How does adding or removing a layer change the weather story you can build from the map?';
-}));
-document.querySelectorAll('.choice').forEach(btn=>btn.addEventListener('click',()=>{
- document.querySelectorAll('.choice').forEach(b=>b.classList.remove('correct','wrong'));
- const good=btn.dataset.correct==='true';btn.classList.add(good?'correct':'wrong');
- document.getElementById('challengeFeedback').textContent=good?'EVIDENCE MATCH // YES. A surface analysis map directly shows frontal boundaries and pressure systems, making it the strongest match for this question.':'TRY ANOTHER FEED // Ask what information the question specifically requires. Which source directly shows both fronts and pressure systems?';
-}));
-const reading=document.getElementById('reading'),motion=document.getElementById('motion');
-reading.addEventListener('click',()=>{const on=document.body.classList.toggle('reading');reading.setAttribute('aria-pressed',String(on));reading.textContent=on?'Aa Standard View':'Aa Reading Mode'});
-motion.addEventListener('click',()=>{const on=document.body.classList.toggle('paused');motion.setAttribute('aria-pressed',String(on));motion.textContent=on?'Resume Motion':'Pause Motion'});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+function get(k,d){try{return localStorage.getItem(k)??d}catch{return d}}
+function set(k,v){try{localStorage.setItem(k,v)}catch{}}
+
+const cities={
+ Lexington:[33.9815,-81.2362],
+ Columbia:[34.0007,-81.0348],
+ Greenville:[34.8526,-82.394],
+ Charleston:[32.7765,-79.9311],
+ "Myrtle Beach":[33.6891,-78.8867]
+};
+
+let current=null;
+let requestNumber=0;
+let observations=[];
+try{observations=JSON.parse(get("weatherObservations","[]"))}catch{}
+if(!Array.isArray(observations))observations=[];
+
+async function loadWeather(){
+  const request=++requestNumber;
+  const city=$("city").value,[lat,lon]=cities[city];
+  current=null;
+  $("recordWeather").disabled=true;
+  ["temperature","humidity","wind","pressure"].forEach(id=>$(id).textContent="—");
+  $("weatherStatus").textContent="Loading modeled conditions for "+city+"...";
+  try{
+    const url="https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+
+      "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,pressure_msl"+
+      "&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York";
+    const response=await fetch(url);
+    if(!response.ok)throw new Error("Request failed");
+    const data=await response.json();
+    if(request!==requestNumber)return;
+    const c=data.current;
+    if(!c)throw new Error("Missing data");
+    current={
+      city,time:c.time,
+      temperature:c.temperature_2m,
+      humidity:c.relative_humidity_2m,
+      wind:c.wind_speed_10m,
+      pressure:c.pressure_msl
+    };
+    $("temperature").textContent=c.temperature_2m+" °F";
+    $("humidity").textContent=c.relative_humidity_2m+"%";
+    $("wind").textContent=c.wind_speed_10m+" mph";
+    $("pressure").textContent=c.pressure_msl+" hPa";
+    $("weatherStatus").textContent=city+" · Model time: "+c.time.replace("T"," ")+" Eastern time";
+    $("recordWeather").disabled=false;
+  }catch(error){
+    if(request!==requestNumber)return;
+    $("weatherStatus").textContent="Weather data is unavailable. Try again or visit NWS Columbia.";
+  }
+}
+
+$("loadWeather").onclick=loadWeather;
+$("city").onchange=loadWeather;
+$("recordWeather").disabled=true;
+
+function renderObservations(){
+  $("observations").innerHTML=observations.map(o=>`
+    <tr><td>${esc(o.city)}</td><td>${esc(o.time)}</td>
+    <td>${esc(o.temperature)} °F</td><td>${esc(o.humidity)}%</td>
+    <td>${esc(o.wind)} mph</td><td>${esc(o.pressure)} hPa</td></tr>`).join("")||
+    '<tr><td colspan="6">No readings recorded yet.</td></tr>';
+}
+$("recordWeather").onclick=()=>{
+  if(!current)return;
+  observations.push({...current});
+  set("weatherObservations",JSON.stringify(observations));
+  renderObservations();
+  $("observationStatus").textContent="Reading recorded.";
+};
+$("copyObservations").onclick=async()=>{
+  const text=["Source: Open-Meteo modeled current conditions (https://open-meteo.com/)",
+    "Location\tModel time (Eastern)\tTemperature °F\tHumidity %\tWind mph\tPressure hPa",
+    ...observations.map(o=>[o.city,o.time,o.temperature,o.humidity,o.wind,o.pressure].join("\t"))].join("\n");
+  try{await navigator.clipboard.writeText(text);$("observationStatus").textContent="Data copied."}
+  catch{$("observationStatus").textContent="Copy unavailable."}
+};
+$("clearObservations").onclick=()=>{
+  if(confirm("Clear recorded readings?")){observations=[];set("weatherObservations","[]");renderObservations()}
+};
+
+const resources=[
+ ["National Weather Service Columbia","📍","Find local forecasts, warnings and weather information for the Midlands.","https://www.weather.gov/cae/"],
+ ["National Weather Service Radar","📡","Explore precipitation and storm movement using official radar maps.","https://radar.weather.gov/"],
+ ["Surface Weather Analysis","🗺️","Study pressure systems and fronts on national weather maps.","https://www.wpc.ncep.noaa.gov/"],
+ ["Satellite Imagery","🛰️","Observe cloud patterns and weather systems from space.","https://scijinks.gov/imagery/satellite-maps"],
+ ["South Carolina Climate Observations","🌡️","Explore current and historical observations from around the state.","https://dnr.sc.gov/climate/sco/Observations/obs.php"],
+ ["Global Atmospheric Circulation","🌎","Explore how unequal heating and rotation influence global winds.","https://www.noaa.gov/jetstream/global/global-atmospheric-circulations"],
+ ["Earth Nullschool","🌬️","Explore visualized atmospheric and ocean model fields. Check the time, units and data source.","https://earth.nullschool.net/"],
+ ["National Hurricane Center","🌀","Explore official tropical weather information and storm forecasts.","https://www.nhc.noaa.gov/"],
+ ["NOAA Climate Resources","🌊","Explore long-term patterns and relationships between weather and climate.","https://www.climate.gov/"]
+];
+
+$("resourceGrid").innerHTML=resources.map(r=>`
+  <article class="resource">
+    <span class="icon" aria-hidden="true">${r[1]}</span>
+    <h3>${esc(r[0])}</h3><p>${esc(r[2])}</p>
+    <a class="primary" href="${r[3]}" target="_blank" rel="noopener noreferrer">Explore ↗</a>
+  </article>`).join("");
+
+$("heating").onchange=()=>{
+  const equal=$("heating").value==="equal";
+  $("model").classList.toggle("equal",equal);
+  $("modelExplanation").textContent=equal?
+    "Without the heating difference in this simplified model, the illustrated thermal circulation is no longer driven in the same way. Other forces can still move real fluids.":
+    "Unequal heating creates temperature and density differences that can help drive a circulation loop.";
+};
+
+let size=Number(get("weatherFontSize",100))||100;
+function font(n){size=Math.max(90,Math.min(150,n));document.documentElement.style.fontSize=size+"%";set("weatherFontSize",size)}
+font(size);
+$("smaller").onclick=()=>font(size-10);
+$("normal").onclick=()=>font(100);
+$("larger").onclick=()=>font(size+10);
+[["contrast","high-contrast","weatherContrast"],["motion","no-motion","weatherMotion"],["simple","simple","weatherSimple"]].forEach(([id,cls,key])=>{
+  function apply(on){document.body.classList.toggle(cls,on);$(id).setAttribute("aria-pressed",String(on));set(key,on);if(id==="motion")$(id).textContent=on?"Resume motion":"Pause motion"}
+  apply(get(key,"false")==="true"||(id==="motion"&&matchMedia("(prefers-reduced-motion:reduce)").matches));
+  $(id).onclick=()=>apply(!document.body.classList.contains(cls));
+});
+let utterance;
+function speak(t){if(!("speechSynthesis"in window))return alert("Read aloud unavailable.");speechSynthesis.cancel();utterance=new SpeechSynthesisUtterance(t);utterance.rate=.9;speechSynthesis.speak(utterance)}
+function stop(){if("speechSynthesis"in window)speechSynthesis.cancel()}
+$("stop").onclick=stop;
+$("listenIntro").onclick=()=>speak("Welcome to the Weather Observatory. Compare weather conditions across South Carolina, explore official weather maps, and learn how unequal heating and Earth's rotation influence atmospheric and ocean circulation.");
+window.addEventListener("pagehide",stop);
+renderObservations();
+loadWeather();
 </script>
 </body>
 </html>
